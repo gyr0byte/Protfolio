@@ -1,0 +1,10 @@
+# Cloudflare Workers Static Assets exclusions
+# Prevents internal docs, config, and repo metadata from being uploaded and served publicly.
+# Note: This applies to Cloudflare deployment only; it does not remove files from Git/GitHub.
+.git/
+.gitignore
+.assetsignore
+AGENTS.md
+PROJECT_CONTEXT.md
+README.md
+wrangler.jsonc

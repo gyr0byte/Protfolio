@@ -37,7 +37,7 @@ function buildProjectVfsEntries() {
             lines.push(`Related: ${p.relatedRepo.name} (${p.relatedRepo.url}) — ${p.relatedRepo.note}`);
         }
         if (p.footnote) lines.push(`Note: ${p.footnote}`);
-        if (p.caseStudyUrl) lines.push(`Case Study: ${p.caseStudyUrl}`);
+        if (p.caseStudyUrl) lines.push(`Case Study: https://www.sirjan-dulal.com.np/${p.caseStudyUrl.replace(/\.html$/, '')}`);
         lines.push(`Repo: ${p.repoUrl}`);
         if (p.sourceUrl) lines.push(`Source: ${p.sourceUrl}`);
         if (p.demoUrl) lines.push(`Demo: ${p.demoUrl}`);
@@ -69,7 +69,7 @@ function formatCliProjectsList() {
             if (p.metric) meta.push(p.metric);
             lines.push(`${num}. ${p.name} — ${meta.join(' | ')}`);
             lines.push(`   ${p.repoUrl}`);
-            if (p.caseStudyUrl) lines.push(`   Case Study: ${p.caseStudyUrl}`);
+            if (p.caseStudyUrl) lines.push(`   Case Study: https://www.sirjan-dulal.com.np/${p.caseStudyUrl.replace(/\.html$/, '')}`);
             if (p.demoUrl) lines.push(`   Demo: ${p.demoUrl}`);
             if (p.relatedRepo) lines.push(`   Related: ${p.relatedRepo.name} — ${p.relatedRepo.url}`);
         });

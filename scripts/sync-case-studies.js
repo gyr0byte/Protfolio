@@ -106,6 +106,55 @@ function renderCaseStudyHtml(cs, project, prevItem, nextItem, tierTitle) {
     const ogImageAlt = cs.ogImageAlt || `${project.name} case study by Sirjan Dulal (gyr0byte)`;
     const pageTitle = cs.seoTitle || `${project.name} — Case Study | Sirjan Dulal (gyr0byte)`;
 
+    const jsonLd = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'CreativeWork',
+                '@id': `${canonicalUrl}#case-study`,
+                url: canonicalUrl,
+                name: project.name,
+                headline: pageTitle,
+                description: cs.metaDescription,
+                inLanguage: 'en',
+                isPartOf: { '@id': 'https://www.sirjan-dulal.com.np/#website' },
+                author: { '@id': 'https://www.sirjan-dulal.com.np/#person' },
+                image: {
+                    '@type': 'ImageObject',
+                    url: ogImageUrl,
+                    width: 1200,
+                    height: 630
+                },
+                keywords: project.tech,
+                codeRepository: project.repoUrl
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${canonicalUrl}#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Home',
+                        item: 'https://www.sirjan-dulal.com.np/'
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Projects',
+                        item: 'https://www.sirjan-dulal.com.np/#projects'
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 3,
+                        name: project.name,
+                        item: canonicalUrl
+                    }
+                ]
+            }
+        ]
+    }, null, 6).replace(/\n/g, '\n    ');
+
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,6 +182,10 @@ function renderCaseStudyHtml(cs, project, prevItem, nextItem, tierTitle) {
     <meta name="twitter:description" content="${escapeHtml(cs.metaDescription)}">
     <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
     <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
+
+    <script type="application/ld+json">
+    ${jsonLd}
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

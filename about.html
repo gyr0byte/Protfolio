@@ -31,51 +31,64 @@
     <meta name="twitter:image" content="https://www.sirjan-dulal.com.np/assets/og/sirjan-dulal-og-v2.png">
     <meta name="twitter:image:alt" content="Sirjan Dulal (gyr0byte) — AI/ML Developer &amp; Computing Student focused on Machine Learning, NLP, Generative AI, and RAG">
 
-    <!-- JSON-LD Person Schema -->
+    <!-- JSON-LD Structured Data (Schema.org @graph) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sirjan Dulal",
-      "alternateName": "gyr0byte",
-      "url": "https://www.sirjan-dulal.com.np/",
-      "image": "https://www.sirjan-dulal.com.np/assets/og-preview.png",
-      "jobTitle": "AI/ML Developer & Computing Student",
-      "affiliation": {
-        "@type": "EducationalOrganization",
-        "name": "Itahari International College (London Metropolitan University)"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Belbari",
-        "addressRegion": "Morang",
-        "addressCountry": "NP"
-      },
-      "sameAs": [
-        "https://www.sirjan-dulal.com.np/",
-        "https://github.com/gyr0byte",
-        "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/"
-      ],
-      "knowsAbout": [
-        "Machine Learning",
-        "Deep Learning",
-        "Natural Language Processing",
-        "Generative AI",
-        "Retrieval-Augmented Generation (RAG)",
-        "Agentic AI",
-        "PyTorch",
-        "Python",
-        "Scikit-learn",
-        "LangChain",
-        "XGBoost",
-        "Stacking Ensembles",
-        "TF-IDF",
-        "LSTM",
-        "Transformers",
-        "Object-Oriented Programming"
-      ],
-      "knowsLanguage": ["English", "Nepali"],
-      "description": "Sirjan Dulal (gyr0byte) is an AI/ML Developer and BSc (Hons) Computing student at Itahari International College (awarded by London Metropolitan University), focused on Machine Learning, Deep Learning, NLP, Generative AI, RAG, and Agentic AI. Open to remote AI/ML internships."
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.sirjan-dulal.com.np/#person",
+          "name": "Sirjan Dulal",
+          "alternateName": "gyr0byte",
+          "url": "https://www.sirjan-dulal.com.np/",
+          "description": "AI/ML Developer and BSc (Hons) Computing student building Machine Learning, Deep Learning, NLP, Generative AI, and RAG applications in Python. Open to remote AI/ML internships.",
+          "affiliation": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Itahari International College",
+              "description": "Attending institution for BSc (Hons) Computing (current student, expected May 2028)"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "London Metropolitan University",
+              "description": "Awarding university for the BSc (Hons) Computing degree programme"
+            }
+          ],
+          "sameAs": [
+            "https://github.com/gyr0byte",
+            "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/"
+          ],
+          "knowsAbout": [
+            "Machine Learning",
+            "Deep Learning",
+            "Natural Language Processing",
+            "Generative AI",
+            "Retrieval-Augmented Generation (RAG)",
+            "Agentic AI",
+            "Python",
+            "PyTorch",
+            "TensorFlow",
+            "Scikit-learn",
+            "LangChain",
+            "Hugging Face Transformers",
+            "ChromaDB",
+            "FastAPI",
+            "Streamlit"
+          ],
+          "knowsLanguage": ["English", "Nepali"]
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://www.sirjan-dulal.com.np/about#profilepage",
+          "url": "https://www.sirjan-dulal.com.np/about",
+          "name": "About Sirjan Dulal (gyr0byte) | AI/ML Projects, Skills & Education",
+          "description": "Profile of Sirjan Dulal (gyr0byte): BSc (Hons) Computing student, AI/ML and Generative AI projects, technical skills, certifications, CV, and remote internship contact.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://www.sirjan-dulal.com.np/#website" },
+          "mainEntity": { "@id": "https://www.sirjan-dulal.com.np/#person" }
+        }
+      ]
     }
     </script>
 
@@ -556,7 +569,7 @@
                 <li>Interactive Streamlit interface delivering English and Romanized Nepali feedback</li>
             </ul>
             <p class="repo-note">Hosted vs. local: Streamlit Cloud demo wakes on demand after inactivity and serves cloud-supported paths; local Ollama/GPU model features require local execution.</p>
-            <p class="repo-links"><a href="projects/coderoast.html">View Case Study</a> · <a href="https://github.com/gyr0byte/CodeRoast">View Repo</a> · <a href="https://coderoast.streamlit.app/">Live Demo (Streamlit)</a></p>
+            <p class="repo-links"><a href="/projects/coderoast">View Case Study</a> · <a href="https://github.com/gyr0byte/CodeRoast">View Repo</a> · <a href="https://coderoast.streamlit.app/">Live Demo (Streamlit)</a></p>
         </li>
     </ul>
 
@@ -572,7 +585,7 @@
                 <li>Explicit architectural separation between deterministic computation and experimental LLM inference; interpretations are not framed as scientifically established prediction</li>
             </ul>
             <p class="repo-note">Status note: Academic prototype with implemented frontend, backend, and demonstration workflows; production deployment, complete practitioner validation, and finished LLM integration are not claimed.</p>
-            <p class="repo-links"><a href="projects/kundali.html">View Case Study</a> · <a href="https://github.com/gyr0byte/Kundali-SYP">View Repo</a></p>
+            <p class="repo-links"><a href="/projects/kundali">View Case Study</a> · <a href="https://github.com/gyr0byte/Kundali-SYP">View Repo</a></p>
         </li>
         <li class="repo-item">
             <div class="repo-header"><strong>03. <a href="https://github.com/gyr0byte/FlyBot-IOT">FlyBot IoT</a></strong></div>
@@ -584,7 +597,7 @@
                 <li>ESP32 firmware written and compiled; software and simulation are implemented while physical hardware integration and robot validation remain pending</li>
             </ul>
             <p class="repo-note">Contribution &amp; status: Developed the software component within a team IoT project; physical robot testing has not yet been completed.</p>
-            <p class="repo-links"><a href="projects/flybot-iot.html">View Case Study</a> · <a href="https://github.com/gyr0byte/FlyBot-IOT">View Repo</a></p>
+            <p class="repo-links"><a href="/projects/flybot-iot">View Case Study</a> · <a href="https://github.com/gyr0byte/FlyBot-IOT">View Repo</a></p>
         </li>
     </ul>
 
@@ -599,7 +612,7 @@
                 <li>Stacking classifier combining Decision Tree, SVC, and Logistic Regression estimators with a Logistic Regression meta-estimator</li>
                 <li>Reported 88.75% test accuracy on the documented evaluation split, served through an interactive Streamlit application</li>
             </ul>
-            <p class="repo-links"><a href="projects/emotion-classification-engine.html">View Case Study</a> · <a href="https://github.com/gyr0byte/Sentimental_Analysis">View Repo</a></p>
+            <p class="repo-links"><a href="/projects/emotion-classification-engine">View Case Study</a> · <a href="https://github.com/gyr0byte/Sentimental_Analysis">View Repo</a></p>
         </li>
         <li class="repo-item">
             <div class="repo-header"><strong>05. <a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG">PDF Question-Answering</a></strong></div>
@@ -610,7 +623,7 @@
                 <li>Maximum Marginal Relevance (MMR) retrieval paired with Mistral language model generation in a Streamlit conversational UI</li>
                 <li>Prompt instructions directing the assistant to abstain when retrieved context does not contain an answer</li>
             </ul>
-            <p class="repo-links"><a href="projects/pdf-question-answering.html">View Case Study</a> · <a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG">View RAG Directory</a> · <a href="https://github.com/gyr0byte/Generative-AI/blob/main/RAG/app.py">View app.py</a></p>
+            <p class="repo-links"><a href="/projects/pdf-question-answering">View Case Study</a> · <a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG">View RAG Directory</a> · <a href="https://github.com/gyr0byte/Generative-AI/blob/main/RAG/app.py">View app.py</a></p>
         </li>
         <li class="repo-item">
             <div class="repo-header"><strong>06. <a href="https://github.com/gyr0byte/Next_Word_Prediction-LSTM-">Next Word Prediction</a></strong></div>
@@ -622,7 +635,7 @@
                 <li>Modular Python inference pipeline accompanied by automated prediction unit tests</li>
             </ul>
             <p class="repo-note">Verified live on Streamlit Cloud (Next Word Studio); sleeps after inactivity and wakes on demand.</p>
-            <p class="repo-links"><a href="projects/next-word-prediction.html">View Case Study</a> · <a href="https://github.com/gyr0byte/Next_Word_Prediction-LSTM-">View Repo</a> · <a href="https://next-word-pred1.streamlit.app/">Live Demo (Streamlit)</a></p>
+            <p class="repo-links"><a href="/projects/next-word-prediction">View Case Study</a> · <a href="https://github.com/gyr0byte/Next_Word_Prediction-LSTM-">View Repo</a> · <a href="https://next-word-pred1.streamlit.app/">Live Demo (Streamlit)</a></p>
         </li>
     </ul>
 

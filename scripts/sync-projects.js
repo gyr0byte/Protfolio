@@ -73,7 +73,8 @@ function renderLinks(project, indent, primaryRepo, compactBtn) {
     if (project.caseStudyUrl) {
         const csClasses = ['btn-link', 'btn-case-study'];
         if (compactBtn) csClasses.push('btn-compact');
-        links.push(`${indent}    <a href="${escapeHtml(project.caseStudyUrl)}" class="${csClasses.join(' ')}">View Case Study →</a>`);
+        const csHref = '/' + project.caseStudyUrl.replace(/\.html$/, '');
+        links.push(`${indent}    <a href="${escapeHtml(csHref)}" class="${csClasses.join(' ')}">View Case Study →</a>`);
     }
     links.push(`${indent}    <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="${repoClasses.join(' ')}">${escapeHtml(project.repoLabel || 'View Repo ↗')}</a>`);
     if (project.sourceUrl) {
@@ -309,7 +310,8 @@ function generateAboutReposHtml() {
             }
             const linkItems = [];
             if (p.caseStudyUrl) {
-                linkItems.push(`<a href="${escapeHtml(p.caseStudyUrl)}">View Case Study</a>`);
+                const csHref = '/' + p.caseStudyUrl.replace(/\.html$/, '');
+                linkItems.push(`<a href="${escapeHtml(csHref)}">View Case Study</a>`);
             }
             linkItems.push(`<a href="${escapeHtml(p.repoUrl)}">${escapeHtml(p.repoLabel.replace(/\s*↗$/, ''))}</a>`);
             if (p.sourceUrl) {

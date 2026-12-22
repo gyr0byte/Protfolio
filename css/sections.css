@@ -1428,7 +1428,305 @@ body.theme-light #projects .project-visual-frame {
     }
 }
 
-/* Section 5: Stats */
+/* Section 5: Education & Certifications */
+#education .education-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.85rem;
+}
+
+#education .education-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+#education .education-subhead {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.7rem;
+    padding-bottom: 0.42rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+#education .education-subhead .prompt-user {
+    color: var(--accent-orange);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+#education .education-subhead-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--white-text);
+    text-transform: uppercase;
+}
+
+#education .education-subhead-note {
+    font-size: 0.75rem;
+    color: var(--secondary-text);
+    margin-left: auto;
+}
+
+#education .education-degree-card {
+    background: linear-gradient(155deg, rgba(63, 185, 80, 0.07) 0%, var(--card-bg) 55%);
+    border: 1px solid rgba(63, 185, 80, 0.5);
+    border-radius: 5px;
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+#education .degree-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#education .degree-status-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 3px;
+    color: var(--terminal-green);
+    background: rgba(63, 185, 80, 0.14);
+    border: 1px solid rgba(63, 185, 80, 0.5);
+}
+
+#education .degree-period {
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+}
+
+#education .degree-title {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--white-text);
+    line-height: 1.25;
+}
+
+#education .degree-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+}
+
+#education .degree-meta-grid dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--secondary-text);
+    margin-bottom: 0.18rem;
+}
+
+#education .degree-meta-grid dd {
+    font-size: 0.92rem;
+    color: var(--white-text);
+    font-weight: 500;
+    margin: 0;
+}
+
+#education .degree-achievement-banner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    padding: 0.75rem 1rem;
+    background: rgba(63, 185, 80, 0.1);
+    border: 1px solid rgba(63, 185, 80, 0.45);
+    border-left: 3px solid var(--terminal-green);
+    border-radius: 4px;
+}
+
+#education .achievement-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--terminal-green);
+    white-space: nowrap;
+}
+
+#education .achievement-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--white-text);
+}
+
+#education .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+#education .cert-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+#education .cert-card-institutional {
+    border-color: rgba(88, 166, 255, 0.48);
+    background: linear-gradient(155deg, rgba(88, 166, 255, 0.06) 0%, var(--card-bg) 58%);
+}
+
+@media (hover: hover) {
+    #education .cert-card:hover {
+        border-color: var(--terminal-green);
+        transform: translateY(-2px);
+    }
+}
+
+#education .cert-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+#education .cert-type-badge {
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: var(--secondary-text);
+    background: rgba(139, 148, 158, 0.12);
+    border: 1px solid rgba(139, 148, 158, 0.42);
+}
+
+#education .cert-type-institutional {
+    color: var(--cyan-blue);
+    background: rgba(88, 166, 255, 0.12);
+    border-color: rgba(88, 166, 255, 0.48);
+}
+
+#education .cert-issued {
+    font-size: 0.75rem;
+    color: var(--secondary-text);
+}
+
+#education .cert-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white-text);
+    line-height: 1.32;
+    margin-top: 0.15rem;
+}
+
+#education .cert-issuer {
+    font-size: 0.82rem;
+    color: var(--secondary-text);
+}
+
+#education .cert-credential-id {
+    font-size: 0.76rem;
+    color: var(--secondary-text);
+    margin-top: 0.15rem;
+    overflow-wrap: anywhere;
+}
+
+#education .cert-credential-id code {
+    color: var(--white-text);
+    background: rgba(48, 54, 61, 0.45);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+#education .cert-actions {
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+#education .cert-verify-link {
+    font-size: 0.78rem;
+}
+
+body.theme-light #education .education-degree-card {
+    background: linear-gradient(155deg, rgba(26, 127, 55, 0.08) 0%, var(--card-bg) 55%);
+    border-color: rgba(26, 127, 55, 0.48);
+}
+
+body.theme-light #education .degree-status-badge {
+    color: #1a7f37;
+    background: rgba(26, 127, 55, 0.1);
+    border-color: rgba(26, 127, 55, 0.45);
+}
+
+body.theme-light #education .degree-achievement-banner {
+    background: rgba(26, 127, 55, 0.09);
+    border-color: rgba(26, 127, 55, 0.42);
+}
+
+body.theme-light #education .cert-card-institutional {
+    background: linear-gradient(155deg, rgba(9, 105, 218, 0.06) 0%, var(--card-bg) 58%);
+    border-color: rgba(9, 105, 218, 0.42);
+}
+
+body.theme-light #education .cert-type-institutional {
+    color: #0969da;
+    background: rgba(9, 105, 218, 0.1);
+    border-color: rgba(9, 105, 218, 0.42);
+}
+
+body.theme-light #education .cert-credential-id code {
+    background: rgba(175, 184, 193, 0.24);
+    border-color: rgba(175, 184, 193, 0.7);
+}
+
+body.theme-light #education .cert-verify-link:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    #education .education-subhead-note {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    #education .education-degree-card,
+    #education .cert-card {
+        padding: 1rem;
+    }
+
+    #education .degree-title {
+        font-size: 1.15rem;
+    }
+
+    #education .degree-meta-grid,
+    #education .certifications-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    #education .cert-verify-link {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Section 6: Stats */
 .counter-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

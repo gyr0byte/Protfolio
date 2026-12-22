@@ -127,7 +127,7 @@
     font-weight: 600;
 }
 
-.hero-pulse-dot {
+.pulse-dot.hero-pulse-dot {
     background-color: var(--terminal-green);
     box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.7);
     animation: hero-pulse 2s infinite;

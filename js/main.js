@@ -108,24 +108,8 @@ window.nextAnimeQuote = nextAnimeQuote;
 window.prevAnimeQuote = prevAnimeQuote;
 
 // Main Application Initialization
-// ─── Dynamic Age & Metadata Calculation ───────────────────────────
-function calculateAge(birthDateStr = '2006-01-15') {
-    const birthDate = new Date(birthDateStr);
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const m = today.getMonth() - birthDate.getMonth();
-    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-        age--;
-    }
-    return age;
-}
-
+// ─── Dynamic Metadata Calculation ──────────────────────────────────
 function initDynamicElements() {
-    const ageEl = document.getElementById('dynamicAge');
-    if (ageEl) {
-        ageEl.textContent = `: ${calculateAge()}`;
-    }
-
     const copyrightEl = document.getElementById('dynamicCopyright');
     if (copyrightEl) {
         const curYear = new Date().getFullYear();

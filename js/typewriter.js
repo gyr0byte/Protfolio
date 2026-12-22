@@ -1,9 +1,9 @@
 // Role Switcher Typewriter Effect
 const roles = [
-    "Machine Learning Engineer_",
-    "AI Researcher_",
-    "Full Stack Developer_",
-    "Problem Solver_"
+    "AI/ML Developer_",
+    "Computing Student_",
+    "NLP & GenAI Builder_",
+    "RAG & Agentic AI Focus_"
 ];
 
 let roleIndex = 0;

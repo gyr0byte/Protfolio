@@ -10,25 +10,21 @@ const virtualFileSystem = {
         children: {
             "whoami.txt": {
                 type: "file",
-                get content() {
-                    const ageVal = typeof calculateAge === 'function' ? calculateAge() : 20;
-                    return `Gaurav Dulal (gyr0byte) | Age ${ageVal} | Belbari-2, Morang, Nepal\nBHons Computing @ IIC / London Met University\nTarget: University of Tübingen MSc Machine Learning (2028 Cohort)\nMotto: "Not a person, a process — always building, never stopping."`;
-                }
+                content: `Sirjan Dulal (gyr0byte) | AI/ML Developer & Computing Student\nLocation: Belbari, Morang, Nepal\nEducation: BSc (Hons) Computing @ Itahari International College (London Metropolitan University)\nStudy Period: Sep 2025 – May 2028 (expected) | Year 2, Semester 1\nAcademic: A grades in all five first-year modules\nFocus: Machine Learning, Deep Learning, NLP, Generative AI, RAG & Agentic AI\nAvailability: Open to remote AI/ML internships`
             },
             "resume.json": {
                 type: "file",
                 get content() {
-                    const ageVal = typeof calculateAge === 'function' ? calculateAge() : 20;
                     const streakVal = window.liveCurrentStreak || (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
-                    return `{\n  "name": "Gaurav Dulal",\n  "alias": "gyr0byte",\n  "age": ${ageVal},\n  "location": "Belbari, Morang, Nepal",\n  "education": {\n    "current": "BHons Computing @ IIC / London Met University",\n    "target": "MSc Machine Learning — University of Tübingen (2028)"\n  },\n  "languages": ["Python", "Java", "JavaScript", "C", "C++", "SQL", "Bash"],\n  "ml_stack": ["PyTorch", "Scikit-Learn", "XGBoost", "TensorFlow", "Keras"],\n  "nlp": ["TF-IDF", "LSTM", "AST Parsing", "Stacking Ensembles", "Transformers"],\n  "tools": ["Git", "Streamlit", "Flask", "Jupyter", "Plotly", "Linux"],\n  "deploy": ["Render", "Streamlit Cloud", "Cloudflare"],\n  "repositories": "32+ public on GitHub",\n  "contributions": "3,784+",\n  "streak": "${streakVal} days",\n  "research": "OOP Purity Quantitative Framework (Journal Submission 2026)",\n  "email": "gqurav69@gmail.com"\n}`;
+                    return `{\n  "name": "Sirjan Dulal",\n  "alias": "gyr0byte",\n  "title": "AI/ML Developer & Computing Student",\n  "location": "Belbari, Morang, Nepal",\n  "education": {\n    "degree": "BSc (Hons) Computing",\n    "institution": "Itahari International College",\n    "awarding_university": "London Metropolitan University",\n    "period": "September 2025 – May 2028 (expected)",\n    "status": "Year 2, Semester 1",\n    "achievement": "A grades in all five first-year modules"\n  },\n  "focus": ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI"],\n  "availability": "Open to remote AI/ML internships",\n  "languages": ["Python", "Java", "JavaScript", "SQL"],\n  "ml_stack": ["PyTorch", "Scikit-learn", "XGBoost", "TensorFlow", "Keras"],\n  "nlp": ["TF-IDF", "LSTM", "AST Parsing", "Stacking Ensembles", "Transformers"],\n  "tools": ["Git", "Streamlit", "FastAPI", "Flask", "Jupyter", "Plotly"],\n  "deploy": ["Render", "Streamlit Cloud", "Cloudflare"],\n  "repositories": "32+ public on GitHub",\n  "contributions": "3,784+",\n  "streak": "${streakVal} days",\n  "research": "OOP Purity Quantitative Framework (Journal Submission 2026)",\n  "linkedin": "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",\n  "email": "gqurav69@gmail.com"\n}`;
                 }
             },
             ".bashrc": {
                 type: "file",
-                content: `# ~/.bashrc — Gaurav Dulal (gyr0byte) environment
+                content: `# ~/.bashrc — Sirjan Dulal (gyr0byte) environment
 export CUDA_VISIBLE_DEVICES=0
 export TORCH_CUDA_ARCH_LIST="8.9;9.0"
-export WANDB_PROJECT="tubingen-msc-ml-2028"
+export WANDB_PROJECT="sirjan-ai-ml"
 export PYTHONPATH="$PYTHONPATH:~/research:~/repositories"
 
 # ML & Engineering Aliases
@@ -45,7 +41,7 @@ alias gitstat='curl github.com/gyr0byte/stats'`
                     "paper.txt": {
                         type: "file",
                         content: `PAPER: A Quantitative Framework for Evaluating Object-Oriented Purity in Modern Programming Languages
-AUTHORS: Gaurav Dulal + 3 collaborators
+AUTHORS: Sirjan Dulal + 3 collaborators
 STATUS: In Progress → Journal Submission (2026)
 CONTRIBUTIONS:
 1. 7-category, 24-subcriterion objective scoring matrix for OOP paradigm compliance.
@@ -145,7 +141,7 @@ let prevVfsPath = '~';
 function updatePromptDisplay() {
     const promptElem = document.getElementById('modalCliPrompt');
     if (promptElem) {
-        promptElem.textContent = `gaurav@gyr0byte:${currentVfsPath}$`;
+        promptElem.textContent = `sirjan@gyr0byte:${currentVfsPath}$`;
     }
 }
 
@@ -243,7 +239,7 @@ function executeCd(targetPath) {
 }
 
 function executePwd() {
-    const fullPath = currentVfsPath === '~' ? '/home/gaurav' : '/home/gaurav/' + currentVfsPath.replace('~/', '');
+    const fullPath = currentVfsPath === '~' ? '/home/sirjan' : '/home/sirjan/' + currentVfsPath.replace('~/', '');
     appendCliOutput(fullPath);
 }
 
@@ -291,7 +287,7 @@ function executeLs(args = []) {
             const styledName = isDir 
                 ? `<span style="color: var(--terminal-green); font-weight: 600;">${e}/</span>` 
                 : `<span style="color: var(--white-text);">${e}</span>`;
-            lines.push(`${perms}  1 gaurav  staff  ${size.padStart(5, ' ')}  Mar 13 18:25  ${styledName}`);
+            lines.push(`${perms}  1 sirjan  staff  ${size.padStart(5, ' ')}  Mar 13 18:25  ${styledName}`);
         });
         appendCliOutputHtml(lines.join('\n'));
     }
@@ -607,7 +603,7 @@ function launchNvtopMonitor() {
 
         container.innerHTML = `
 <div class="nvtop-header-row">
-    <span>⚡ NVTOP v2.8 — GPU &amp; PYTORCH TRAINING TELEMETRY</span>
+    <span>⚡ NVTOP v2.8 — SIMULATED GPU &amp; PYTORCH TRAINING DEMO</span>
     <span style="color: var(--amber-yellow);"><span class="pulse-dot"></span> LIVE POLLING [800ms]</span>
 </div>
 
@@ -742,7 +738,7 @@ function processCommand(rawCmd) {
     commandHistory.push(cmd);
     historyIndex = commandHistory.length;
 
-    appendCliOutput(`gaurav@gyr0byte:${currentVfsPath}$ ${rawCmd}`, 'prompt');
+    appendCliOutput(`sirjan@gyr0byte:${currentVfsPath}$ ${rawCmd}`, 'prompt');
 
     const normalizedCmd = cmd.toLowerCase().replace(/\s+/g, ' ').trim();
     if (typeof btoa === 'function' && btoa(normalizedCmd) === 'aSBsb3ZlIGlzaGFh') {
@@ -822,35 +818,34 @@ function processCommand(rawCmd) {
             const publicRepoDisplay = window.livePublicRepos ? `${window.livePublicRepos} Public Repos` : '29+ Public Repos';
             if (window.innerWidth <= 600) {
                 appendCliOutput(
-`gaurav@gyr0byte
+`sirjan@gyr0byte
 ---------------
 OS: Nepal-OS Linux x86_64 / WebKernel
-Host: IIC / London Met University
+Host: Itahari International College (London Met)
 Uptime: ${currentStreakDisplay}
-Target: Univ of Tübingen MSc ML ('28)
+Status: Open to Remote AI/ML Internships
 Shell: Gyr0shell v2.6.0
-Primary: Python 3.12, PyTorch, C++, SQL
-ML Stack: Scikit-learn, XGBoost, AST, NLP`
+Primary: Python, PyTorch, SQL
+Focus: ML, DL, NLP, GenAI, RAG, Agentic AI`
                 );
             } else {
                 appendCliOutput(
-`       /\\          gaurav@gyr0byte
+`       /\\          sirjan@gyr0byte
       /  \\         ---------------
      / /\\ \\        OS: Nepal-OS Linux x86_64 (WebKernel v2.6)
-    / /  \\ \\       Host: IIC / London Met University
+    / /  \\ \\       Host: Itahari International College (London Met)
    / /____\\ \\      Uptime: ${currentStreakDisplay}
-  /_/        \\_\\   Target: University of Tübingen MSc ML (2028)
+  /_/        \\_\\   Status: Open to Remote AI/ML Internships
                    Shell: Gyr0shell v2.6.0
-                   Primary: Python 3.12, PyTorch, Scikit-Learn
-                   Focus: Applied NLP, Stacking Ensembles, AST
+                   Primary: Python, PyTorch, Scikit-learn
+                   Focus: ML, DL, NLP, GenAI, RAG, Agentic AI
                    Repos: ${publicRepoDisplay} | 3,700+ Commit Contributions`
                 );
             }
             break;
 
         case 'whoami':
-            const profileAge = typeof calculateAge === 'function' ? calculateAge() : 20;
-            appendCliOutput(`Gaurav Dulal (gyr0byte) | Age ${profileAge} | Belbari-2, Morang, Nepal\nBHons Computing @ IIC / London Met | Targeting Tübingen MSc ML 2028\n"Not a person, a process — always building, never stopping."`);
+            appendCliOutput(`Sirjan Dulal (gyr0byte) | AI/ML Developer & Computing Student\nBelbari, Morang, Nepal | BSc (Hons) Computing @ IIC (London Metropolitan University)\nSep 2025 – May 2028 (expected) · Year 2, Sem 1 · A grades in all five first-year modules\nFocus: ML, DL, NLP, Generative AI, RAG & Agentic AI | Open to remote AI/ML internships`);
             document.getElementById('whoami')?.scrollIntoView({ behavior: 'smooth' });
             break;
 
@@ -868,7 +863,7 @@ ML Stack: Scikit-learn, XGBoost, AST, NLP`
             break;
 
         case 'research':
-            appendCliOutput(`PAPER: A Quantitative Framework for Evaluating Object-Oriented Purity in Modern Programming Languages\nAUTHORS: Gaurav Dulal + 3 collaborators\nSTATUS: In Progress → Journal Submission (2026)`);
+            appendCliOutput(`PAPER: A Quantitative Framework for Evaluating Object-Oriented Purity in Modern Programming Languages\nAUTHORS: Sirjan Dulal + 3 collaborators\nSTATUS: In Progress → Journal Submission (2026)`);
             document.getElementById('research')?.scrollIntoView({ behavior: 'smooth' });
             break;
 
@@ -882,7 +877,7 @@ ML Stack: Scikit-learn, XGBoost, AST, NLP`
 
         case 'contact':
         case 'send':
-            appendCliOutput(`Contact endpoint: gqurav69@gmail.com\nGitHub: github.com/gyr0byte\nLinkedIn: linkedin.com/in/gaurav-dulal`);
+            appendCliOutput(`Contact endpoint: gqurav69@gmail.com\nGitHub: github.com/gyr0byte\nLinkedIn: linkedin.com/in/gaurav-dulal-gyrobyte`);
             document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
             break;
 
@@ -914,7 +909,7 @@ ML Stack: Scikit-learn, XGBoost, AST, NLP`
             break;
 
         case 'cowsay':
-            const msg = args.slice(1).join(' ') || 'Always building, never stopping!';
+            const msg = args.slice(1).join(' ') || 'Open to remote AI/ML internships!';
             const border = '-'.repeat(msg.length + 2);
             appendCliOutput(
 ` ${border}
@@ -932,8 +927,8 @@ ML Stack: Scikit-learn, XGBoost, AST, NLP`
             if (args[1]?.toLowerCase() === 'hire') {
                 appendCliOutput(
 `[ACCESS GRANTED] Initiating recruitment sequence...
-> Candidate: Gaurav Dulal (gyr0byte)
-> Alignment: High performance ML / Software Engineering
+> Candidate: Sirjan Dulal (gyr0byte)
+> Alignment: Remote AI/ML, NLP, Generative AI & Agentic AI Internships
 > Email: gqurav69@gmail.com
 > Redirecting to contact form...`
                 );
@@ -981,7 +976,7 @@ function appendCliOutput(text, type = 'normal') {
     line.className = 'cli-output-line';
 
     if (type === 'prompt') {
-        const promptPrefix = `gaurav@gyr0byte:${currentVfsPath}$`;
+        const promptPrefix = `sirjan@gyr0byte:${currentVfsPath}$`;
         const cmdPart = text.startsWith(promptPrefix) ? text.slice(promptPrefix.length).trim() : text;
         line.innerHTML = `<span class="cmd-prompt">${promptPrefix}</span> <span class="cmd-text">${escapeHtml(cmdPart)}</span>`;
     } else if (type === 'error') {

@@ -1,4 +1,4 @@
-# Gaurav Dulal (gyr0byte) — Portfolio
+# Sirjan Dulal (gyr0byte) — Portfolio
 # https://www.sirjan-dulal.com.np
 
 User-agent: *

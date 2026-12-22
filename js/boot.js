@@ -2,10 +2,10 @@
 const initialStreak = (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
 const bootLines = [
     "> Initializing system...",
-    "> Loading profile: <span class='highlight'>Gaurav Dulal</span>...",
-    "> Location: Belbari-2, Morang, Nepal",
-    "> Status: <span class='highlight'>BHons Computing @ IIC | London Met University</span>",
-    "> Mission: <span class='highlight-accent'>MSc Machine Learning → University of Tübingen (2028)</span>",
+    "> Loading profile: <span class='highlight'>Sirjan Dulal</span> (gyr0byte)...",
+    "> Location: Belbari, Morang, Nepal",
+    "> Education: <span class='highlight'>BSc (Hons) Computing @ IIC (London Met) · Year 2, Sem 1</span>",
+    "> Focus: <span class='highlight-accent'>ML, DL, NLP, GenAI, RAG &amp; Agentic AI · Open to Remote Internships</span>",
     `> GitHub streak: <span class='highlight' id='heroStreakVal'>${initialStreak} days and counting...</span>`,
     "> [<span style='color: var(--terminal-green);'>████████████████████</span>] 100% — System ready."
 ];

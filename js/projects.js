@@ -17,7 +17,7 @@ function initProjectsSection() {
     const projectsRoot = document.getElementById('projects');
     if (!projectsRoot) return;
 
-    const actionLinks = projectsRoot.querySelectorAll('.project-links .btn-link');
+    const actionLinks = projectsRoot.querySelectorAll('.project-links .btn-link, .project-related-link');
     actionLinks.forEach((link) => {
         link.addEventListener('click', () => {
             if (typeof playClickSound === 'function') {

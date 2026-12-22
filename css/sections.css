@@ -588,45 +588,135 @@ body.theme-light .graph-filter-btn {
 #projects .projects-showcase {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 2.1rem;
 }
 
-#projects .project-card,
-#projects .experiment-card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    min-width: 0;
-    position: relative;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+#projects .projects-tier {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#projects .projects-tier-other {
+    padding-top: 1.35rem;
+    border-top: 1px dashed var(--border);
+}
+
+#projects .projects-tier-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+#projects .projects-tier-header .prompt-user {
+    color: var(--accent-orange);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+#projects .projects-tier-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--white-text);
+    text-transform: uppercase;
+}
+
+#projects .projects-tier-other .projects-tier-title {
+    color: var(--secondary-text);
+}
+
+#projects .projects-tier-sub {
+    font-size: 0.76rem;
+    color: var(--secondary-text);
+    margin-left: auto;
 }
 
 #projects .project-card {
-    padding: 1.4rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1.35rem;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 @media (hover: hover) {
-    #projects .project-card:hover,
-    #projects .experiment-card:hover {
+    #projects .project-card:hover {
         transform: translateY(-2px);
         border-color: var(--terminal-green);
         box-shadow: 0 6px 24px var(--glow-color);
     }
+
+    #projects .project-card-other:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px rgba(139, 148, 158, 0.14);
+    }
 }
 
-/* Tier 1: Primary Flagship (01 — Physics Lab) */
-#projects .project-featured-primary {
+/* Tier 1: Primary Flagship (01 — CodeRoast) */
+#projects .project-card-flagship {
     border-color: rgba(63, 185, 80, 0.58);
-    background: linear-gradient(155deg, rgba(63, 185, 80, 0.08) 0%, var(--card-bg) 52%);
+    background: linear-gradient(155deg, rgba(63, 185, 80, 0.09) 0%, var(--card-bg) 52%);
     box-shadow: 0 4px 22px rgba(63, 185, 80, 0.14);
     padding: 1.65rem;
 }
 
-/* Tier 2: Secondary Featured (02 — CodeRoast) */
-#projects .project-featured-secondary {
-    border-color: rgba(88, 166, 255, 0.44);
-    background: linear-gradient(155deg, rgba(88, 166, 255, 0.06) 0%, var(--card-bg) 54%);
-    box-shadow: 0 3px 18px rgba(88, 166, 255, 0.1);
+/* Tier 2: Featured Active Projects (02–03) */
+#projects .projects-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+#projects .project-card-featured {
+    border-color: rgba(88, 166, 255, 0.42);
+    background: linear-gradient(155deg, rgba(88, 166, 255, 0.06) 0%, var(--card-bg) 56%);
+    box-shadow: 0 3px 16px rgba(88, 166, 255, 0.08);
+    padding: 1.35rem;
+}
+
+/* Tier 3: Selected AI/ML Applications (04–06) */
+#projects .project-card-selected-lead {
+    border-color: rgba(63, 185, 80, 0.34);
+    background: linear-gradient(155deg, rgba(63, 185, 80, 0.05) 0%, var(--card-bg) 58%);
+    padding: 1.35rem;
+}
+
+#projects .projects-selected-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+#projects .project-card-selected {
+    padding: 1.25rem;
+}
+
+/* Tier 4: Learning & Experimentation (07–08) */
+#projects .projects-learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+#projects .project-card-learning {
+    padding: 1.2rem;
+    border-color: rgba(210, 153, 34, 0.34);
+    background: linear-gradient(155deg, rgba(210, 153, 34, 0.04) 0%, var(--card-bg) 55%);
+}
+
+/* Tier 5: Other Engineering Projects (09 — Physics Lab) */
+#projects .project-card-other {
+    padding: 1.05rem 1.2rem;
+    border-style: dashed;
+    background-color: var(--card-bg);
 }
 
 #projects .project-split {
@@ -634,6 +724,11 @@ body.theme-light .graph-filter-btn {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     gap: 1.5rem;
     align-items: center;
+}
+
+#projects .project-split-compact {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+    gap: 1.25rem;
 }
 
 #projects .project-split-reverse {
@@ -647,6 +742,7 @@ body.theme-light .graph-filter-btn {
 #projects .project-body {
     display: flex;
     flex-direction: column;
+    flex: 1 1 auto;
     min-width: 0;
 }
 
@@ -655,19 +751,27 @@ body.theme-light .graph-filter-btn {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.55rem;
+    gap: 0.45rem 0.6rem;
+    margin-bottom: 0.5rem;
 }
 
 #projects .project-index {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--terminal-green);
 }
 
-#projects .project-featured-secondary .project-index {
+#projects .project-card-featured .project-index {
     color: var(--cyan-blue);
+}
+
+#projects .project-card-learning .project-index {
+    color: var(--amber-yellow);
+}
+
+#projects .project-card-other .project-index {
+    color: var(--secondary-text);
 }
 
 #projects .project-status {
@@ -675,7 +779,7 @@ body.theme-light .graph-filter-btn {
     align-items: center;
     gap: 0.35rem;
     padding: 2px 9px;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     border-radius: 3px;
     letter-spacing: 0.05em;
@@ -684,90 +788,110 @@ body.theme-light .graph-filter-btn {
     white-space: nowrap;
 }
 
-#projects .status-active {
+#projects .status-completed {
     color: var(--terminal-green);
     background: rgba(63, 185, 80, 0.14);
-    border-color: rgba(63, 185, 80, 0.55);
+    border-color: rgba(63, 185, 80, 0.52);
 }
 
-#projects .status-live {
-    color: var(--terminal-green);
-    background: rgba(63, 185, 80, 0.18);
-    border-color: var(--terminal-green);
-}
-
-#projects .status-live::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--terminal-green);
-    box-shadow: 0 0 6px var(--terminal-green);
-}
-
-#projects .status-research {
+#projects .status-prototype {
     color: var(--cyan-blue);
     background: rgba(88, 166, 255, 0.12);
-    border-color: rgba(88, 166, 255, 0.5);
+    border-color: rgba(88, 166, 255, 0.48);
 }
 
-#projects .status-completed,
-#projects .status-idle {
+#projects .status-learning {
     color: var(--amber-yellow);
     background: rgba(210, 153, 34, 0.13);
-    border-color: rgba(210, 153, 34, 0.5);
+    border-color: rgba(210, 153, 34, 0.48);
 }
 
-#projects .status-experiments {
+#projects .status-other {
     color: var(--secondary-text);
     background: rgba(139, 148, 158, 0.12);
     border-color: rgba(139, 148, 158, 0.45);
 }
 
-#projects .status-dev {
-    color: var(--accent-orange);
-    background: rgba(247, 129, 102, 0.12);
-    border-color: rgba(247, 129, 102, 0.5);
-}
-
 .project-name {
-    font-size: 1.25rem;
+    font-size: 1.18rem;
     color: var(--white-text);
     font-weight: 700;
-}
-
-#projects .project-featured-primary .project-name {
-    font-size: 1.48rem;
-    line-height: 1.25;
-}
-
-#projects .project-featured-secondary .project-name {
-    font-size: 1.32rem;
     line-height: 1.28;
 }
 
-#projects .project-compact .project-name {
+#projects .project-card-flagship .project-name {
+    font-size: 1.48rem;
+    line-height: 1.22;
+}
+
+#projects .project-card-featured .project-name,
+#projects .project-card-selected-lead .project-name {
+    font-size: 1.22rem;
+}
+
+#projects .project-card-selected .project-name,
+#projects .project-card-learning .project-name {
     font-size: 1.12rem;
+}
+
+#projects .project-card-other .project-name {
+    font-size: 1.05rem;
+}
+
+#projects .project-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+}
+
+#projects .project-ownership {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--secondary-text);
+    background: rgba(48, 54, 61, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 8px;
+    line-height: 1.3;
+}
+
+#projects .project-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--terminal-green);
+    background: rgba(63, 185, 80, 0.14);
+    border: 1px solid rgba(63, 185, 80, 0.5);
+    border-radius: 3px;
+    padding: 2px 9px;
     line-height: 1.3;
 }
 
 #projects .project-summary {
     color: var(--secondary-text);
-    font-size: 0.91rem;
-    line-height: 1.55;
-    margin-top: 0.45rem;
+    font-size: 0.89rem;
+    line-height: 1.54;
+    margin-top: 0.55rem;
     overflow-wrap: break-word;
 }
 
-#projects .project-featured-primary .project-summary {
-    font-size: 0.95rem;
+#projects .project-card-flagship .project-summary {
+    font-size: 0.94rem;
+}
+
+#projects .project-card-other .project-summary {
+    font-size: 0.85rem;
 }
 
 .tech-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin: 0.85rem 0;
+    margin: 0.8rem 0;
 }
 
 .tag {
@@ -780,7 +904,7 @@ body.theme-light .graph-filter-btn {
 }
 
 #projects .tech-tags .tag {
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     padding: 2px 7px;
 }
 
@@ -806,7 +930,7 @@ body.theme-light .graph-filter-btn {
 
 #projects .project-highlights {
     list-style: none;
-    margin: 0.25rem 0 0.85rem;
+    margin: 0.15rem 0 0.8rem;
     padding: 0;
     color: var(--secondary-text);
 }
@@ -814,10 +938,19 @@ body.theme-light .graph-filter-btn {
 #projects .project-highlights li {
     position: relative;
     padding-left: 1.15rem;
-    margin-bottom: 0.42rem;
-    font-size: 0.86rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.83rem;
     line-height: 1.48;
     overflow-wrap: break-word;
+}
+
+#projects .project-card-flagship .project-highlights li {
+    font-size: 0.87rem;
+}
+
+#projects .project-card-other .project-highlights li {
+    font-size: 0.81rem;
+    margin-bottom: 0.32rem;
 }
 
 #projects .project-highlights li::before {
@@ -827,13 +960,78 @@ body.theme-light .graph-filter-btn {
     color: var(--terminal-green);
 }
 
+#projects .project-card-featured .project-highlights li::before {
+    color: var(--cyan-blue);
+}
+
+#projects .project-card-learning .project-highlights li::before {
+    color: var(--amber-yellow);
+}
+
+#projects .project-card-other .project-highlights li::before {
+    color: var(--secondary-text);
+}
+
+#projects .project-footnote {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--secondary-text);
+    border-left: 2px solid var(--border);
+    padding-left: 0.65rem;
+    margin: 0.15rem 0 0.8rem;
+}
+
+#projects .project-related-note {
+    font-size: 0.76rem;
+    line-height: 1.48;
+    color: var(--secondary-text);
+    background: rgba(48, 54, 61, 0.24);
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    padding: 0.55rem 0.75rem;
+    margin: 0.1rem 0 0.8rem;
+}
+
+#projects .project-related-label {
+    color: var(--white-text);
+    font-weight: 600;
+}
+
+#projects .project-related-link {
+    color: var(--cyan-blue);
+    font-weight: 600;
+    text-decoration: none;
+    margin: 0 0.25rem;
+}
+
+@media (hover: hover) {
+    #projects .project-related-link:hover {
+        text-decoration: underline;
+    }
+}
+
+#projects .project-related-link:focus-visible {
+    outline: 2px solid var(--terminal-green);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
 #projects .project-visual-frame {
     margin: 0;
-    padding: 0.5rem;
+    padding: 0.45rem;
     background: #0b1017;
     border: 1px solid var(--border);
     border-radius: 5px;
     min-width: 0;
+}
+
+#projects .project-visual-compact {
+    padding: 0.35rem;
+}
+
+#projects .project-visual-learning {
+    margin-bottom: 0.9rem;
+    padding: 0.35rem;
 }
 
 #projects .project-visual-frame img {
@@ -846,51 +1044,19 @@ body.theme-light .graph-filter-btn {
 }
 
 #projects .visual-caption {
-    margin-top: 0.45rem;
-    font-size: 0.71rem;
+    margin-top: 0.4rem;
+    font-size: 0.7rem;
     color: #8b949e;
     text-align: right;
     letter-spacing: 0.02em;
 }
 
-/* Tier 3: Compact Primary Row (03–04) */
-#projects .projects-compact-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem;
-}
-
-#projects .project-compact {
-    display: flex;
-    flex-direction: column;
-    padding: 1.15rem;
-}
-
-#projects .project-visual-compact {
-    margin-bottom: 0.9rem;
-    padding: 0.35rem;
-}
-
-#projects .project-compact .project-body {
-    flex: 1 1 auto;
-}
-
-#projects .project-compact .project-summary {
-    font-size: 0.85rem;
-    line-height: 1.5;
-}
-
-#projects .project-compact .project-highlights li {
-    font-size: 0.81rem;
-    margin-bottom: 0.35rem;
-}
-
 #projects .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
+    gap: 0.65rem;
     margin-top: auto;
-    padding-top: 0.55rem;
+    padding-top: 0.45rem;
 }
 
 .btn-link {
@@ -909,15 +1075,14 @@ body.theme-light .graph-filter-btn {
     min-height: 36px;
 }
 
-#projects .btn-link.btn-primary,
-#projects .btn-link.btn-live {
+#projects .btn-link.btn-primary {
     background: rgba(63, 185, 80, 0.14);
     font-weight: 600;
 }
 
 #projects .btn-link.btn-compact {
     padding: 5px 11px;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     min-height: 34px;
 }
 
@@ -934,83 +1099,71 @@ body.theme-light .graph-filter-btn {
     outline-offset: 2px;
 }
 
-/* Tier 4: Secondary Work / Experiments */
-#projects .other-work-section {
-    margin-top: 0.35rem;
-    padding-top: 1.25rem;
-    border-top: 1px dashed var(--border);
-}
-
-#projects .other-work-header {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 0.9rem;
-}
-
-#projects .other-work-title {
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--secondary-text);
-    text-transform: uppercase;
-}
-
-#projects .experiments-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-}
-
-#projects .experiment-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1rem 1.15rem;
-    background-color: var(--card-bg);
-}
-
-#projects .experiment-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--white-text);
-}
-
-#projects .experiment-summary {
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--secondary-text);
-    margin-top: 0.35rem;
-    overflow-wrap: break-word;
-}
-
 /* Light Theme Contrast & Framing Overrides */
-body.theme-light #projects .project-featured-primary {
+body.theme-light #projects .project-card-flagship {
     background: linear-gradient(155deg, rgba(26, 127, 55, 0.08) 0%, var(--card-bg) 52%);
     border-color: rgba(26, 127, 55, 0.55);
+    box-shadow: 0 4px 18px rgba(26, 127, 55, 0.1);
 }
 
-body.theme-light #projects .project-featured-secondary {
-    background: linear-gradient(155deg, rgba(9, 105, 218, 0.07) 0%, var(--card-bg) 54%);
-    border-color: rgba(9, 105, 218, 0.45);
+body.theme-light #projects .project-card-featured {
+    background: linear-gradient(155deg, rgba(9, 105, 218, 0.06) 0%, var(--card-bg) 56%);
+    border-color: rgba(9, 105, 218, 0.42);
+    box-shadow: 0 3px 14px rgba(9, 105, 218, 0.08);
 }
 
-body.theme-light #projects .status-completed,
-body.theme-light #projects .status-idle {
+body.theme-light #projects .project-card-selected-lead {
+    background: linear-gradient(155deg, rgba(26, 127, 55, 0.05) 0%, var(--card-bg) 58%);
+    border-color: rgba(26, 127, 55, 0.36);
+}
+
+body.theme-light #projects .project-card-learning {
+    background: linear-gradient(155deg, rgba(154, 103, 0, 0.05) 0%, var(--card-bg) 56%);
+    border-color: rgba(154, 103, 0, 0.38);
+}
+
+body.theme-light #projects .project-card-other {
+    background-color: #f6f8fa;
+}
+
+body.theme-light #projects .status-completed {
+    color: #1a7f37;
+    background: rgba(26, 127, 55, 0.1);
+    border-color: rgba(26, 127, 55, 0.45);
+}
+
+body.theme-light #projects .status-prototype {
+    color: #0969da;
+    background: rgba(9, 105, 218, 0.1);
+    border-color: rgba(9, 105, 218, 0.42);
+}
+
+body.theme-light #projects .status-learning {
     color: #9a6700;
     background: rgba(212, 167, 44, 0.16);
     border-color: rgba(154, 103, 0, 0.45);
 }
 
-body.theme-light #projects .status-dev {
-    color: #bc4c00;
-    background: rgba(188, 76, 0, 0.1);
-    border-color: rgba(188, 76, 0, 0.42);
-}
-
-body.theme-light #projects .status-experiments {
+body.theme-light #projects .status-other {
     color: #57606a;
     background: rgba(87, 96, 106, 0.1);
-    border-color: rgba(87, 96, 106, 0.35);
+    border-color: rgba(87, 96, 106, 0.38);
+}
+
+body.theme-light #projects .project-ownership {
+    background: rgba(175, 184, 193, 0.22);
+    color: var(--secondary-text);
+    border-color: rgba(175, 184, 193, 0.72);
+}
+
+body.theme-light #projects .project-metric-pill {
+    color: #1a7f37;
+    background: rgba(26, 127, 55, 0.1);
+    border-color: rgba(26, 127, 55, 0.48);
+}
+
+body.theme-light #projects .project-related-note {
+    background: rgba(175, 184, 193, 0.16);
 }
 
 body.theme-light #projects .tech-tags .tag {
@@ -1029,7 +1182,6 @@ body.theme-light #projects .project-visual-frame {
 
 @media (prefers-reduced-motion: reduce) {
     #projects .project-card,
-    #projects .experiment-card,
     #projects .btn-link {
         transition: none;
     }
@@ -1037,6 +1189,7 @@ body.theme-light #projects .project-visual-frame {
 
 @media (max-width: 980px) {
     #projects .project-split,
+    #projects .project-split-compact,
     #projects .project-split-reverse {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.15rem;
@@ -1046,19 +1199,9 @@ body.theme-light #projects .project-visual-frame {
         order: 0;
     }
 
-    #projects .projects-compact-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #projects .project-compact {
-        display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
-        gap: 1.15rem;
-        align-items: start;
-    }
-
-    #projects .project-compact .project-visual-compact {
-        margin-bottom: 0;
+    #projects .projects-tier-sub {
+        margin-left: 0;
+        width: 100%;
     }
 }
 
@@ -1610,26 +1753,34 @@ footer {
     }
 
     /* ── Projects ──────────────────── */
+    #projects .projects-showcase {
+        gap: 1.65rem;
+    }
+
     #projects .project-card,
-    #projects .project-featured-primary {
+    #projects .project-card-flagship,
+    #projects .project-card-featured,
+    #projects .project-card-selected-lead,
+    #projects .project-card-selected,
+    #projects .project-card-learning,
+    #projects .project-card-other {
         padding: 1rem;
     }
 
-    #projects .project-featured-primary .project-name {
+    #projects .project-card-flagship .project-name {
         font-size: 1.24rem;
     }
 
-    #projects .project-featured-secondary .project-name {
-        font-size: 1.15rem;
+    #projects .project-card-featured .project-name,
+    #projects .project-card-selected-lead .project-name {
+        font-size: 1.12rem;
     }
 
-    #projects .project-compact {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 1rem;
-    }
-
-    #projects .experiments-grid {
+    #projects .projects-featured-grid,
+    #projects .projects-selected-grid,
+    #projects .projects-learning-grid {
         grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
     }
 
     .bullets-list li {
@@ -1748,10 +1899,6 @@ footer {
         grid-column: span 2;
     }
 
-    #projects .project-compact {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     #projects .project-links {
         flex-direction: column;
         gap: 0.5rem;
@@ -1774,18 +1921,23 @@ footer {
 
 @media (max-width: 360px) {
     #projects .project-card,
-    #projects .project-featured-primary,
-    #projects .experiment-card {
+    #projects .project-card-flagship,
+    #projects .project-card-featured,
+    #projects .project-card-selected-lead,
+    #projects .project-card-selected,
+    #projects .project-card-learning,
+    #projects .project-card-other {
         padding: 0.85rem;
     }
 
-    #projects .project-featured-primary .project-name {
+    #projects .project-card-flagship .project-name {
         font-size: 1.12rem;
     }
 
     #projects .project-summary,
     #projects .project-highlights li,
-    #projects .experiment-summary {
+    #projects .project-footnote,
+    #projects .project-related-note {
         font-size: 0.8rem;
     }
 }

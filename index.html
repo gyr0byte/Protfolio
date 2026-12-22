@@ -329,19 +329,344 @@
             </div>
 
             <div class="projects-showcase">
+<!-- PROJECTS:START -->
+                <div class="projects-tier projects-tier-flagship">
+                    <div class="projects-tier-header">
+                        <span class="prompt-user" aria-hidden="true">$</span>
+                        <h3 class="projects-tier-title">PRIMARY FLAGSHIP</h3>
+                        <span class="projects-tier-sub">End-to-end AI/ML flagship application</span>
+                    </div>
+                    <!-- 01 — CodeRoast -->
+                    <article class="project-card project-card-flagship" id="project-coderoast">
+                        <div class="project-split">
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">01 // FLAGSHIP</span>
+                                    <span class="project-status status-completed">Completed Application</span>
+                                </div>
+                                <h4 class="project-name">CodeRoast</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Individual Project</span>
+                                </div>
+                                <p class="project-summary">AI-assisted code quality analysis application combining static code analysis, machine learning, deep learning, and LLM-generated feedback in English and Romanized Nepali.</p>
+                                <div class="tech-tags" aria-label="CodeRoast technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">Streamlit</span>
+                                    <span class="tag">Scikit-learn</span>
+                                    <span class="tag">PyTorch</span>
+                                    <span class="tag">CodeBERT</span>
+                                    <span class="tag">Ollama</span>
+                                    <span class="tag">Gemini API</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>Static analysis of source code quality metrics paired with TF-IDF and Random Forest classification</li>
+                                    <li>PyTorch LSTM severity scoring and Hugging Face CodeBERT integration</li>
+                                    <li>Interactive Streamlit interface delivering English and Romanized Nepali feedback</li>
+                                </ul>
+                                <p class="project-footnote">Hosted vs. local: Streamlit Cloud demo wakes on demand after inactivity and serves cloud-supported paths; local Ollama/GPU model features require local execution.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/CodeRoast" target="_blank" rel="noopener noreferrer" class="btn-link btn-primary">View Repo ↗</a>
+                                    <a href="https://coderoast.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-link" title="Hosted on Streamlit Cloud (wakes on demand if idle); local Ollama/GPU model features require local execution">Live Demo (Streamlit) ↗</a>
+                                </div>
+                            </div>
+                            <figure class="project-visual-frame">
+                                <img src="assets/project-previews/coderoast.svg"
+                                     alt="Architecture schematic showing CodeRoast static source analysis, ML and PyTorch LSTM severity scoring, and English/Romanized Nepali feedback generation"
+                                     width="640" height="380" loading="lazy" decoding="async">
+                                <figcaption class="visual-caption">Architecture diagram // Not an application screenshot</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+                </div>
 
-                <!-- 01 — Physics Lab (Primary Flagship) -->
-                <article class="project-card project-featured-primary">
-                    <div class="project-split">
+                <div class="projects-tier projects-tier-featured">
+                    <div class="projects-tier-header">
+                        <span class="prompt-user" aria-hidden="true">$</span>
+                        <h3 class="projects-tier-title">FEATURED ACTIVE PROJECTS</h3>
+                        <span class="projects-tier-sub">Active academic &amp; systems prototypes</span>
+                    </div>
+                    <div class="projects-featured-grid">
+                        <!-- 02 — Kundali -->
+                        <article class="project-card project-card-featured" id="project-kundali">
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">02 // ACTIVE</span>
+                                    <span class="project-status status-prototype">Active Prototype · Academic</span>
+                                </div>
+                                <h4 class="project-name">Kundali</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Individual Academic Project</span>
+                                </div>
+                                <p class="project-summary">Bilingual English/Nepali academic prototype combining deterministic astronomical chart calculations with a rule-and-evidence-grounded assistant.</p>
+                                <div class="tech-tags" aria-label="Kundali technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">FastAPI</span>
+                                    <span class="tag">Next.js</span>
+                                    <span class="tag">Swiss Ephemeris</span>
+                                    <span class="tag">Structured Validation</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>Deterministic astronomical calculation engine backed by a FastAPI backend, Next.js frontend, and structured data validation</li>
+                                    <li>Bilingual English/Nepali workspace with a grounded assistant citing approved evidence via deterministic rules</li>
+                                    <li>Explicit architectural separation between deterministic computation and experimental LLM inference; interpretations are not framed as scientifically established prediction</li>
+                                </ul>
+                                <p class="project-footnote">Status note: Academic prototype with implemented frontend, backend, and demonstration workflows; production deployment, complete practitioner validation, and finished LLM integration are not claimed.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/Kundali-SYP" target="_blank" rel="noopener noreferrer" class="btn-link">View Repo ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                        <!-- 03 — FlyBot IoT -->
+                        <article class="project-card project-card-featured" id="project-flybot-iot">
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">03 // ACTIVE</span>
+                                    <span class="project-status status-prototype">Active Development · Simulated</span>
+                                </div>
+                                <h4 class="project-name">FlyBot IoT</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Team Project · Software Component (Sirjan Dulal)</span>
+                                </div>
+                                <p class="project-summary">Fruit-fly-inspired spiking neural network robot control stack featuring a Python simulator, MQTT messaging, ESP32 firmware, and a real-time web dashboard.</p>
+                                <div class="tech-tags" aria-label="FlyBot IoT technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">Spiking Neural Network</span>
+                                    <span class="tag">MQTT</span>
+                                    <span class="tag">ESP32</span>
+                                    <span class="tag">Next.js</span>
+                                    <span class="tag">SQLite</span>
+                                    <span class="tag">Telegram Bot</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>Fruit-fly-inspired spiking neural network with Python-based simulator and neural controller over MQTT</li>
+                                    <li>Next.js monitoring and control dashboard integrated with SQLite telemetry logging and Telegram notifications</li>
+                                    <li>ESP32 firmware written and compiled; software and simulation are implemented while physical hardware integration and robot validation remain pending</li>
+                                </ul>
+                                <p class="project-footnote">Contribution &amp; status: Developed the software component within a team IoT project; physical robot testing has not yet been completed.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/FlyBot-IOT" target="_blank" rel="noopener noreferrer" class="btn-link">View Repo ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="projects-tier projects-tier-selected">
+                    <div class="projects-tier-header">
+                        <span class="prompt-user" aria-hidden="true">$</span>
+                        <h3 class="projects-tier-title">SELECTED AI/ML APPLICATIONS</h3>
+                        <span class="projects-tier-sub">Implemented NLP, RAG &amp; sequence modeling applications</span>
+                    </div>
+                    <!-- 04 — Emotion Classification Engine -->
+                    <article class="project-card project-card-selected-lead" id="project-emotion-classification-engine">
+                        <div class="project-split project-split-compact">
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">04 // NLP · ENSEMBLE</span>
+                                    <span class="project-status status-completed">Completed Application</span>
+                                </div>
+                                <h4 class="project-name">Emotion Classification Engine</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Individual Project</span>
+                                    <span class="project-metric-pill">88.75% Test Accuracy</span>
+                                </div>
+                                <p class="project-summary">Six-class text emotion classification application powered by TF-IDF feature extraction, a stacking ensemble classifier, and a Streamlit interface.</p>
+                                <div class="tech-tags" aria-label="Emotion Classification Engine technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">Scikit-learn</span>
+                                    <span class="tag">TF-IDF</span>
+                                    <span class="tag">Stacking Classifier</span>
+                                    <span class="tag">Streamlit</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>Six-class emotion classification trained on 16,000 text samples with a 13,361-feature TF-IDF vectorizer</li>
+                                    <li>Stacking classifier combining Decision Tree, SVC, and Logistic Regression estimators with a Logistic Regression meta-estimator</li>
+                                    <li>Verified 88.75% documented test accuracy served through an interactive Streamlit application</li>
+                                </ul>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/Sentimental_Analysis" target="_blank" rel="noopener noreferrer" class="btn-link">View Repo ↗</a>
+                                </div>
+                            </div>
+                            <figure class="project-visual-frame project-visual-compact">
+                                <img src="assets/project-previews/emotion-classifier.svg"
+                                     alt="Pipeline diagram showing 16,000 text samples, 13,361 TF-IDF features, a stacking classifier of Decision Tree, SVC, and Logistic Regression, and six predicted emotion classes at 88.75% test accuracy"
+                                     width="640" height="380" loading="lazy" decoding="async">
+                                <figcaption class="visual-caption">Architecture diagram // 6-class NLP stacking pipeline</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+                    <div class="projects-selected-grid">
+                        <!-- 05 — PDF Question-Answering -->
+                        <article class="project-card project-card-selected" id="project-pdf-question-answering">
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">05 // AI/ML APP</span>
+                                    <span class="project-status status-completed">Implemented Application</span>
+                                </div>
+                                <h4 class="project-name">PDF Question-Answering</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Individual Project · Inside Generative-AI Repo</span>
+                                </div>
+                                <p class="project-summary">Conversational PDF question-answering Streamlit application implementing vector-based RAG inside the Generative-AI repository.</p>
+                                <div class="tech-tags" aria-label="PDF Question-Answering technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">LangChain</span>
+                                    <span class="tag">PyPDFLoader</span>
+                                    <span class="tag">Sentence-Transformers</span>
+                                    <span class="tag">ChromaDB</span>
+                                    <span class="tag">Mistral</span>
+                                    <span class="tag">Streamlit</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>PDF ingestion via PyPDFLoader, recursive text chunking, Hugging Face sentence-transformer embeddings, and Chroma vector storage</li>
+                                    <li>Maximum Marginal Relevance (MMR) retrieval paired with Mistral language model generation in a Streamlit conversational UI</li>
+                                    <li>Prompt instructions directing the assistant to abstain when retrieved context does not contain an answer</li>
+                                </ul>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View RAG Directory ↗</a>
+                                    <a href="https://github.com/gyr0byte/Generative-AI/blob/main/RAG/app.py" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View app.py ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                        <!-- 06 — Next Word Prediction -->
+                        <article class="project-card project-card-selected" id="project-next-word-prediction">
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">06 // AI/ML APP</span>
+                                    <span class="project-status status-completed">Completed Application</span>
+                                </div>
+                                <h4 class="project-name">Next Word Prediction</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Individual Project</span>
+                                    <span class="project-metric-pill">3,038-Quote Dataset</span>
+                                </div>
+                                <p class="project-summary">LSTM-based next-word prediction application built with TensorFlow/Keras and Streamlit for interactive prompt continuation.</p>
+                                <div class="tech-tags" aria-label="Next Word Prediction technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">TensorFlow</span>
+                                    <span class="tag">Keras</span>
+                                    <span class="tag">LSTM</span>
+                                    <span class="tag">Streamlit</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>TensorFlow/Keras LSTM model trained on a 3,038-quote dataset with saved tokenizer and model artifacts</li>
+                                    <li>Interactive Streamlit interface with adjustable generation length and temperature sampling</li>
+                                    <li>Repository includes an application screenshot at docs/screenshot.png; training/validation loss values are not documented</li>
+                                </ul>
+                                <p class="project-footnote">Verified live on Streamlit Cloud (Next Word Studio); sleeps after inactivity and wakes on demand.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/Next_Word_Prediction-LSTM-" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View Repo ↗</a>
+                                    <a href="https://next-word-pred1.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact" title="Verified live Streamlit Cloud demo (Next Word Studio; wakes on demand after inactivity)">Live Demo (Streamlit) ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="projects-tier projects-tier-learning">
+                    <div class="projects-tier-header">
+                        <span class="prompt-user" aria-hidden="true">$</span>
+                        <h3 class="projects-tier-title">LEARNING AND EXPERIMENTATION</h3>
+                        <span class="projects-tier-sub">Structured study archives &amp; GenAI engineering examples</span>
+                    </div>
+                    <div class="projects-learning-grid">
+                        <!-- 07 — ML-Foundations -->
+                        <article class="project-card project-card-learning" id="project-ml-foundations">
+                            <figure class="project-visual-frame project-visual-learning">
+                                <img src="assets/project-previews/ml-foundations.svg"
+                                     alt="Curriculum progression diagram covering 65 Jupyter notebooks from NumPy, Pandas, and Statistics through Classical ML, Deep Learning, and NLP"
+                                     width="640" height="380" loading="lazy" decoding="async">
+                                <figcaption class="visual-caption">Curriculum schematic // 65 practical notebooks</figcaption>
+                            </figure>
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">07 // LEARNING</span>
+                                    <span class="project-status status-learning">Core Curriculum Complete</span>
+                                </div>
+                                <h4 class="project-name">ML-Foundations</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Individual Learning Portfolio</span>
+                                    <span class="project-metric-pill">65 Jupyter Notebooks</span>
+                                </div>
+                                <p class="project-summary">Structured learning portfolio of 65 practical Jupyter notebooks spanning data foundations, classical machine learning, deep learning, and NLP.</p>
+                                <div class="tech-tags" aria-label="ML-Foundations technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">Jupyter</span>
+                                    <span class="tag">NumPy</span>
+                                    <span class="tag">Pandas</span>
+                                    <span class="tag">Scikit-learn</span>
+                                    <span class="tag">TensorFlow</span>
+                                    <span class="tag">PyTorch</span>
+                                    <span class="tag">Transformers</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>NumPy, pandas, statistics, classical machine learning, feature engineering, and model evaluation</li>
+                                    <li>Ensemble learning, deep learning, NLP, and Transformer fundamentals</li>
+                                    <li>Presented as a structured hands-on curriculum archive rather than a production application</li>
+                                </ul>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/ML-Foundations" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View Repo ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                        <!-- 08 — Generative AI Experiments -->
+                        <article class="project-card project-card-learning" id="project-generative-ai-experiments">
+                            <div class="project-body">
+                                <div class="project-topline">
+                                    <span class="project-index">08 // LEARNING</span>
+                                    <span class="project-status status-learning">Learning Repository · Complete</span>
+                                </div>
+                                <h4 class="project-name">Generative AI Experiments</h4>
+                                <div class="project-meta-row">
+                                    <span class="project-ownership">Individual Learning Repository</span>
+                                </div>
+                                <p class="project-summary">Hands-on Generative AI engineering examples covering chat models, structured outputs, embeddings, vector-based RAG, tool calling, and agent experiments.</p>
+                                <div class="tech-tags" aria-label="Generative AI Experiments technologies">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">LangChain</span>
+                                    <span class="tag">Embeddings</span>
+                                    <span class="tag">RAG</span>
+                                    <span class="tag">ChromaDB</span>
+                                    <span class="tag">Ollama</span>
+                                    <span class="tag">Mistral</span>
+                                    <span class="tag">Gemini API</span>
+                                </div>
+                                <ul class="project-highlights">
+                                    <li>Chat model integrations, prompt templates, structured outputs, output parsers, and conversation history</li>
+                                    <li>Embeddings, vector-based RAG pipelines, and LangChain runnable compositions</li>
+                                    <li>Tool calling, custom tools, autonomous agent experiments, and local/hosted LLM integrations</li>
+                                </ul>
+                                <div class="project-related-note">
+                                    <span class="project-related-label">Related ongoing learning repo (in progress):</span>
+                                    <a href="https://github.com/gyr0byte/Agentic-AI" target="_blank" rel="noopener noreferrer" class="project-related-link">Agentic-AI ↗</a>
+                                    <span class="project-related-detail">— Early-stage study repo; LangGraph, Vectorless RAG, and other planned advanced topics are not yet completed.</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="https://github.com/gyr0byte/Generative-AI" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View Repo ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="projects-tier projects-tier-other">
+                    <div class="projects-tier-header">
+                        <span class="prompt-user" aria-hidden="true">$</span>
+                        <h3 class="projects-tier-title">OTHER ENGINEERING PROJECTS</h3>
+                        <span class="projects-tier-sub">Additional non-AI/ML software engineering</span>
+                    </div>
+                    <!-- 09 — Physics Lab -->
+                    <article class="project-card project-card-other" id="project-physics-lab">
                         <div class="project-body">
                             <div class="project-topline">
-                                <span class="project-index">01 // FLAGSHIP</span>
-                                <span class="project-status status-active">ACTIVE DEVELOPMENT</span>
+                                <span class="project-index">09 // ENGINEERING</span>
+                                <span class="project-status status-other">Active Development</span>
                             </div>
-                            <h3 class="project-name">Physics Lab</h3>
-                            <p class="project-summary">
-                                An offline-first interactive physics simulation laboratory designed for Nepal's Grade 11 and Grade 12 Physics curriculum. Supports Android TV, desktop browsers and touch devices.
-                            </p>
+                            <h4 class="project-name">Physics Lab</h4>
+                            <div class="project-meta-row">
+                                <span class="project-ownership">Individual Project</span>
+                            </div>
+                            <p class="project-summary">Offline-first interactive physics simulation laboratory for Nepal&#39;s Grade 11 and Grade 12 Physics curriculum across Android TV, desktop browsers, and touch devices.</p>
                             <div class="tech-tags" aria-label="Physics Lab technologies">
                                 <span class="tag">Kotlin</span>
                                 <span class="tag">Jetpack Compose</span>
@@ -351,188 +676,17 @@
                                 <span class="tag">Vitest</span>
                             </div>
                             <ul class="project-highlights">
-                                <li>Four implemented curriculum-aligned simulations: Projectile Motion and Newton's Second Law, Simple Harmonic Motion and Mechanical Resonance, and Work, Energy and Power</li>
+                                <li>Four implemented curriculum-aligned simulations: Projectile Motion &amp; Newton&#39;s Second Law, Simple Harmonic Motion &amp; Mechanical Resonance, and Work, Energy &amp; Power</li>
                                 <li>Interactive physical models with real-time measurements and analytical graphs</li>
-                                <li>D-pad navigation and touch-friendly interaction engineered for large screens, desktop browsers, and touch devices</li>
+                                <li>D-pad navigation and touch-friendly controls built for offline classroom displays and browsers</li>
                             </ul>
                             <div class="project-links">
-                                <a href="https://github.com/gyr0byte/physics-lab" target="_blank" rel="noopener noreferrer" class="btn-link btn-primary">View Repo ↗</a>
-                            </div>
-                        </div>
-
-                        <figure class="project-visual-frame">
-                            <img src="assets/project-previews/physics-lab.svg"
-                                 alt="Vector diagram illustrating 2D projectile motion with velocity vectors on a coordinate grid and a spring-mass oscillator"
-                                 width="640" height="380" loading="lazy" decoding="async">
-                            <figcaption class="visual-caption">Schematic // Kinematics &amp; SHM simulation models</figcaption>
-                        </figure>
-                    </div>
-                </article>
-
-                <!-- 02 — CodeRoast (Secondary Featured) -->
-                <article class="project-card project-featured-secondary">
-                    <div class="project-split project-split-reverse">
-                        <div class="project-body">
-                            <div class="project-topline">
-                                <span class="project-index">02 // FEATURED APP</span>
-                                <span class="project-status status-idle">STREAMLIT · IDLE</span>
-                            </div>
-                            <h3 class="project-name">CodeRoast</h3>
-                            <p class="project-summary">
-                                An AI-assisted code critique application combining static code analysis, machine learning-based severity scoring and LLM-generated feedback.
-                            </p>
-                            <div class="tech-tags" aria-label="CodeRoast technologies">
-                                <span class="tag">Python</span>
-                                <span class="tag">Streamlit</span>
-                                <span class="tag">NLP</span>
-                                <span class="tag">PyTorch</span>
-                                <span class="tag">Scikit-learn</span>
-                                <span class="tag">Transformers</span>
-                            </div>
-                            <ul class="project-highlights">
-                                <li>Static code analysis paired with automated code-quality diagnostics</li>
-                                <li>ML-based severity scoring powered by deep-learning and Transformer components</li>
-                                <li>Interactive web workflow delivering English and Romanized Nepali feedback</li>
-                            </ul>
-                            <div class="project-links">
-                                <a href="https://github.com/gyr0byte/CodeRoast" target="_blank" rel="noopener noreferrer" class="btn-link btn-primary">View Repo ↗</a>
-                                <a href="https://coderoast.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-link" title="Streamlit Cloud demo currently sleeps after inactivity; wakes on demand">Streamlit App (Idle) ↗</a>
-                            </div>
-                        </div>
-
-                        <figure class="project-visual-frame">
-                            <img src="assets/project-previews/coderoast.svg"
-                                 alt="Conceptual terminal-inspired architecture diagram showing source code analysis findings and severity indicators"
-                                 width="640" height="380" loading="lazy" decoding="async">
-                            <figcaption class="visual-caption">Conceptual diagram // Not an application screenshot</figcaption>
-                        </figure>
-                    </div>
-                </article>
-
-                <!-- 03–04 Compact Primary Row -->
-                <div class="projects-compact-grid">
-
-                    <!-- 03 — Emotion Classifier -->
-                    <article class="project-card project-compact">
-                        <figure class="project-visual-frame project-visual-compact">
-                            <img src="assets/project-previews/emotion-classifier.svg"
-                                 alt="Diagram showing TF-IDF extraction with 13,361 features feeding a Stacking Classifier for six emotion classes"
-                                 width="640" height="380" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="project-body">
-                            <div class="project-topline">
-                                <span class="project-index">03</span>
-                                <span class="project-status status-completed">COMPLETED</span>
-                            </div>
-                            <h3 class="project-name">Emotion Classifier</h3>
-                            <p class="project-summary">
-                                A six-class emotion classification application built around TF-IDF vectorization and an ensemble classifier.
-                            </p>
-                            <div class="tech-tags" aria-label="Emotion Classifier technologies">
-                                <span class="tag">Python</span>
-                                <span class="tag">Scikit-learn</span>
-                                <span class="tag">TF-IDF</span>
-                                <span class="tag">Stacking Classifier</span>
-                                <span class="tag">Streamlit</span>
-                            </div>
-                            <ul class="project-highlights">
-                                <li>Six classes (joy, sadness, anger, fear, love, surprise) on 16,000 samples</li>
-                                <li>13,361 TF-IDF features into a Decision Tree, SVC, Logistic Regression stack</li>
-                                <li>Documented 88.75% test-set accuracy behind an interactive Streamlit UI</li>
-                            </ul>
-                            <div class="project-links">
-                                <a href="https://github.com/gyr0byte/Sentimental_Analysis" target="_blank" rel="noopener noreferrer" class="btn-link">View Repo ↗</a>
+                                <a href="https://github.com/gyr0byte/physics-lab" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View Repo ↗</a>
                             </div>
                         </div>
                     </article>
-
-                    <!-- 04 — ML Foundations -->
-                    <article class="project-card project-compact">
-                        <figure class="project-visual-frame project-visual-compact">
-                            <img src="assets/project-previews/ml-foundations.svg"
-                                 alt="Curriculum diagram showing progression across 65 Jupyter notebooks from Python and Math to Machine Learning, Deep Learning, and NLP"
-                                 width="640" height="380" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="project-body">
-                            <div class="project-topline">
-                                <span class="project-index">04</span>
-                                <span class="project-status status-completed">COMPLETED</span>
-                            </div>
-                            <h3 class="project-name">ML Foundations</h3>
-                            <p class="project-summary">
-                                A structured repository of 65 Jupyter notebooks documenting the progression from Python and mathematical foundations through classical Machine Learning, Deep Learning and NLP.
-                            </p>
-                            <div class="tech-tags" aria-label="ML Foundations technologies">
-                                <span class="tag">Python</span>
-                                <span class="tag">Jupyter</span>
-                                <span class="tag">NumPy</span>
-                                <span class="tag">Pandas</span>
-                                <span class="tag">Scikit-learn</span>
-                                <span class="tag">PyTorch</span>
-                                <span class="tag">TensorFlow</span>
-                            </div>
-                            <ul class="project-highlights">
-                                <li>65 notebooks spanning EDA, statistics, classical ML, Deep Learning &amp; NLP</li>
-                                <li>First-principles implementations paired with practical experiments</li>
-                            </ul>
-                            <div class="project-links">
-                                <a href="https://github.com/gyr0byte/ML-Foundations" target="_blank" rel="noopener noreferrer" class="btn-link">View Repo ↗</a>
-                            </div>
-                        </div>
-                    </article>
-
                 </div>
-
-                <!-- Secondary Work / Experiments -->
-                <div class="other-work-section">
-                    <div class="other-work-header">
-                        <span class="prompt-user">$</span>
-                        <h3 class="other-work-title">OTHER WORK / EXPERIMENTS</h3>
-                    </div>
-
-                    <div class="experiments-grid">
-
-                        <article class="experiment-card">
-                            <div class="project-topline">
-                                <h4 class="experiment-name">Generative AI</h4>
-                                <span class="project-status status-experiments">EXPERIMENTS</span>
-                            </div>
-                            <p class="experiment-summary">
-                                A collection of hands-on LangChain experiments and working examples covering prompts, RAG workflows, embeddings, vector retrieval, agents and local LLM usage.
-                            </p>
-                            <div class="tech-tags" aria-label="Generative AI technologies">
-                                <span class="tag">LangChain</span>
-                                <span class="tag">LangGraph</span>
-                                <span class="tag">RAG</span>
-                                <span class="tag">ChromaDB</span>
-                                <span class="tag">Ollama</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/gyr0byte/Generative-AI" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View Repo ↗</a>
-                            </div>
-                        </article>
-
-                        <article class="experiment-card">
-                            <div class="project-topline">
-                                <h4 class="experiment-name">Kundali</h4>
-                                <span class="project-status status-dev">IN DEVELOPMENT</span>
-                            </div>
-                            <p class="experiment-summary">
-                                A Vedic astrology engine under active development. Features an implemented deterministic Swiss Ephemeris astronomical engine and authentication foundations, while the frontend, AI interpretation and remaining modules remain unfinished.
-                            </p>
-                            <div class="tech-tags" aria-label="Kundali technologies">
-                                <span class="tag">Python</span>
-                                <span class="tag">FastAPI</span>
-                                <span class="tag">Swiss Ephemeris</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/gyr0byte/Kundali-SYP" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact">View Repo ↗</a>
-                            </div>
-                        </article>
-
-                    </div>
-                </div>
-
+<!-- PROJECTS:END -->
             </div>
         </section>
 
@@ -751,6 +905,7 @@
     <script src="js/skills.js?v=3.0.0"></script>
     <script src="js/skills-graph.js?v=3.0.0"></script>
     <script src="js/stats.js"></script>
+    <script src="js/projects-data.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/cli.js"></script>
     <script src="js/main.js"></script>

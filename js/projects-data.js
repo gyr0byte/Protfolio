@@ -109,19 +109,19 @@
             status: 'Completed Application',
             statusVariant: 'completed',
             ownership: 'Individual Project',
-            metric: '88.75% Test Accuracy',
+            metric: '88.75% Reported Test Accuracy',
             summary: 'Six-class text emotion classification application powered by TF-IDF feature extraction, a stacking ensemble classifier, and a Streamlit interface.',
             tech: ['Python', 'Scikit-learn', 'TF-IDF', 'Stacking Classifier', 'Streamlit'],
             highlights: [
                 'Six-class emotion classification trained on 16,000 text samples with a 13,361-feature TF-IDF vectorizer',
                 'Stacking classifier combining Decision Tree, SVC, and Logistic Regression estimators with a Logistic Regression meta-estimator',
-                'Verified 88.75% documented test accuracy served through an interactive Streamlit application'
+                'Reported 88.75% test accuracy on the documented evaluation split, served through an interactive Streamlit application'
             ],
             repoUrl: 'https://github.com/gyr0byte/Sentimental_Analysis',
             repoLabel: 'View Repo ↗',
             visual: {
                 src: 'assets/project-previews/emotion-classifier.svg',
-                alt: 'Pipeline diagram showing 16,000 text samples, 13,361 TF-IDF features, a stacking classifier of Decision Tree, SVC, and Logistic Regression, and six predicted emotion classes at 88.75% test accuracy',
+                alt: 'Pipeline diagram showing 16,000 text samples, 13,361 TF-IDF features, a stacking classifier of Decision Tree, SVC, and Logistic Regression, and six predicted emotion classes at documented 88.75% test accuracy',
                 caption: 'Architecture diagram // 6-class NLP stacking pipeline'
             }
         },
@@ -159,9 +159,9 @@
             summary: 'LSTM-based next-word prediction application built with TensorFlow/Keras and Streamlit for interactive prompt continuation.',
             tech: ['Python', 'TensorFlow', 'Keras', 'LSTM', 'Streamlit'],
             highlights: [
-                'TensorFlow/Keras LSTM model trained on a 3,038-quote dataset with saved tokenizer and model artifacts',
-                'Interactive Streamlit interface with adjustable generation length and temperature sampling',
-                'Repository includes an application screenshot at docs/screenshot.png; training/validation loss values are not documented'
+                'TensorFlow/Keras LSTM model trained on a 3,038-quote dataset with saved tokenizer and sequence-length artifacts',
+                'Interactive Streamlit interface with prompt suggestions, adjustable generation length, and temperature sampling',
+                'Modular Python inference pipeline accompanied by automated prediction unit tests'
             ],
             footnote: 'Verified live on Streamlit Cloud (Next Word Studio); sleeps after inactivity and wakes on demand.',
             repoUrl: 'https://github.com/gyr0byte/Next_Word_Prediction-LSTM-',

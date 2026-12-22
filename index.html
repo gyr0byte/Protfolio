@@ -468,7 +468,7 @@
                                 <h4 class="project-name">Emotion Classification Engine</h4>
                                 <div class="project-meta-row">
                                     <span class="project-ownership">Individual Project</span>
-                                    <span class="project-metric-pill">88.75% Test Accuracy</span>
+                                    <span class="project-metric-pill">88.75% Reported Test Accuracy</span>
                                 </div>
                                 <p class="project-summary">Six-class text emotion classification application powered by TF-IDF feature extraction, a stacking ensemble classifier, and a Streamlit interface.</p>
                                 <div class="tech-tags" aria-label="Emotion Classification Engine technologies">
@@ -481,7 +481,7 @@
                                 <ul class="project-highlights">
                                     <li>Six-class emotion classification trained on 16,000 text samples with a 13,361-feature TF-IDF vectorizer</li>
                                     <li>Stacking classifier combining Decision Tree, SVC, and Logistic Regression estimators with a Logistic Regression meta-estimator</li>
-                                    <li>Verified 88.75% documented test accuracy served through an interactive Streamlit application</li>
+                                    <li>Reported 88.75% test accuracy on the documented evaluation split, served through an interactive Streamlit application</li>
                                 </ul>
                                 <div class="project-links">
                                     <a href="https://github.com/gyr0byte/Sentimental_Analysis" target="_blank" rel="noopener noreferrer" class="btn-link">View Repo ↗</a>
@@ -489,7 +489,7 @@
                             </div>
                             <figure class="project-visual-frame project-visual-compact">
                                 <img src="assets/project-previews/emotion-classifier.svg"
-                                     alt="Pipeline diagram showing 16,000 text samples, 13,361 TF-IDF features, a stacking classifier of Decision Tree, SVC, and Logistic Regression, and six predicted emotion classes at 88.75% test accuracy"
+                                     alt="Pipeline diagram showing 16,000 text samples, 13,361 TF-IDF features, a stacking classifier of Decision Tree, SVC, and Logistic Regression, and six predicted emotion classes at documented 88.75% test accuracy"
                                      width="640" height="380" loading="lazy" decoding="async">
                                 <figcaption class="visual-caption">Architecture diagram // 6-class NLP stacking pipeline</figcaption>
                             </figure>
@@ -549,9 +549,9 @@
                                     <span class="tag">Streamlit</span>
                                 </div>
                                 <ul class="project-highlights">
-                                    <li>TensorFlow/Keras LSTM model trained on a 3,038-quote dataset with saved tokenizer and model artifacts</li>
-                                    <li>Interactive Streamlit interface with adjustable generation length and temperature sampling</li>
-                                    <li>Repository includes an application screenshot at docs/screenshot.png; training/validation loss values are not documented</li>
+                                    <li>TensorFlow/Keras LSTM model trained on a 3,038-quote dataset with saved tokenizer and sequence-length artifacts</li>
+                                    <li>Interactive Streamlit interface with prompt suggestions, adjustable generation length, and temperature sampling</li>
+                                    <li>Modular Python inference pipeline accompanied by automated prediction unit tests</li>
                                 </ul>
                                 <p class="project-footnote">Verified live on Streamlit Cloud (Next Word Studio); sleeps after inactivity and wakes on demand.</p>
                                 <div class="project-links">

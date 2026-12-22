@@ -25,19 +25,32 @@
 
 ---
 
-## 2. Planned Roadmap (Phases 2–7)
-- **Phase 2:** Hero and navigation layout refinement.
-- **Phase 3:** Full AI/ML project showcase restructuring (`CodeRoast`, `Kundali`, `FlyBot IoT`, `Emotion Classification Engine`, `PDF Question-Answering`, `Next Word Prediction`, `ML-Foundations`, `Generative AI Experiments`) and relocating **Physics Lab** to Other Engineering Projects.
-- **Phase 4:** Skills directory/graph alignment and dynamic CLI skills sync with `window.SKILLS_DATA`.
-- **Phase 5:** Education and certifications section design.
-- **Phase 6:** Comprehensive accessibility, mobile responsiveness, and performance fixes (e.g. `.chip-btn` collision, light-mode drawer/modal overrides, `var(--text)` bug, duplicate contributions API fetch, off-screen canvas throttling, `prefers-reduced-motion`).
-- **Phase 7:** Replace `assets/og-preview.png` (currently legacy `GAURAV_DULAL` 1024×1024 JPEG with `.png` extension; does not match `1200x630` OG metadata) and add missing project preview visuals; final deployment verification.
+## 2. Completed in Phase 2 (Baseline `286c3d4`)
+- **Hero & Navigation Redesign:** Recruiter-focused navigation bar, professional terminal hero card with `Sirjan Dulal` identity, remote AI/ML internship availability badge, primary CTA buttons (`Explore Projects`, `Download CV`, `GitHub`, `LinkedIn`), responsive drawer/hero polish, and light-theme clarity.
 
 ---
 
-## 3. Key Files Reference
+## 3. Completed in Phase 3 (Dec 2026)
+- **Canonical Project Dataset & Sync Tooling:** Added `js/projects-data.js` (5 tiers, 9 projects) as the single source of truth, plus `scripts/sync-projects.js` (`--check` supported) to deterministically generate static HTML inside marker blocks in `index.html` and `about.html`. Excluded `scripts/` from Cloudflare static uploads via `.assetsignore`.
+- **AI/ML Project Showcase Restructuring:** Reordered `#projects` into Primary Flagship (`CodeRoast`), Featured Active Projects (`Kundali`, `FlyBot IoT`), Selected AI/ML Applications (`Emotion Classification Engine`, `PDF Question-Answering`, `Next Word Prediction`), Learning and Experimentation (`ML-Foundations`, `Generative AI Experiments` with secondary `Agentic-AI` link), and compact Other Engineering Projects (`Physics Lab`).
+- **Card System & Factual Corrections:** Implemented distinct tier layouts, status/ownership badges, verified metric pills (`88.75% Test Accuracy`, `3,038-Quote Dataset`, `65 Jupyter Notebooks`), and dark/light/responsive CSS overrides. Removed stale `LangGraph` tag on Generative AI Experiments, outdated Kundali copy, unverified `sentiment-analysis-me.streamlit.app` URL and inaccurate "gradient boosting" note from `js/cli.js`, and unverified "45 Stars · 8 Forks" / CodeRoast "stacking ensemble" claims from `about.html`. Preserved existing SVG diagrams, Easter egg, and simulated `nvtop` labels.
+- **CLI & Profile Page Synchronization:** Refactored `js/cli.js` (`repositories/` VFS and `projects` command) to read dynamically from `window.PORTFOLIO_PROJECTS` and synced `about.html` with all 5 tiers and 9 projects.
+
+---
+
+## 4. Planned Roadmap (Phases 4–7)
+- **Phase 4:** Skills directory/graph alignment and dynamic CLI skills sync with `window.SKILLS_DATA`.
+- **Phase 5:** Case studies, real application screenshot assets, and education/certifications section design.
+- **Phase 6:** Comprehensive accessibility, mobile responsiveness, and performance fixes (e.g. `.chip-btn` collision, light-mode drawer/modal overrides, `var(--text)` bug, duplicate contributions API fetch, off-screen canvas throttling, `prefers-reduced-motion`).
+- **Phase 7:** Replace `assets/og-preview.png` (currently legacy `GAURAV_DULAL` 1024×1024 JPEG with `.png` extension; does not match `1200x630` OG metadata) and finalize deployment verification.
+
+---
+
+## 5. Key Files Reference
 - `index.html`: Primary landing page (terminal UI, boot sequence, skills, projects, stats, contact form, Gyr0shell modal)
-- `about.html`: Standalone text-based profile page for crawlers & recruiters
+- `about.html`: Standalone text-based profile page for crawlers & recruiters (projects synced via `scripts/sync-projects.js`)
+- `js/projects-data.js`: Single source of truth for the 5-tier, 9-project showcase
+- `scripts/sync-projects.js`: Deterministic HTML generator and drift checker (`node scripts/sync-projects.js --check`)
 - `css/variables.css`: Color tokens and dark/amber/cyan/matrix/light theme definitions
 - `css/sections.css`: Section layouts, project showcase cards, badges, responsive rules
 - `css/terminal.css`: Navigation bar, terminal window chrome, traffic-light dots

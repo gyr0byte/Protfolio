@@ -13,6 +13,7 @@ Live site: https://www.sirjan-dulal.com.np/
 - **Live GitHub & LeetCode Integration**: Fetches commit streak, total contributions, repository count, LeetCode progress, and renders a lazy-loaded contribution heatmap for `@gyr0byte`.
 - **Hero Canvas Particle Network & Boot Sequence**: Lightweight terminal boot sequence, glitch title, role switcher, and canvas particle network.
 - **Dark / Light & Color Themes**: Supports `green` (default dark), `amber`, `cyan`, `matrix`, and `light` themes with zero-flash persistence.
+- **Projects Showcase & Canonical Dataset**: Single-source dataset (`js/projects-data.js`, 5 tiers, 9 projects) deterministically synchronized to static HTML in `index.html` and `about.html` via `scripts/sync-projects.js`, and loaded dynamically by the Gyr0shell CLI (`projects` command and `repositories/` virtual filesystem).
 - **CV Integration**: Direct PDF link (`resume/Sirjan_Dulal_CV.pdf`, labeled `CV.pdf` / `Download CV`) embedded in navigation controls and `about.html`.
 - **Contact System**: Web3Forms-backed contact form with email copy button, internship-oriented subject preset chips, and live character/word/read-time telemetry.
 - **SEO & Social Metadata**: Semantic headings, Open Graph / Twitter metadata, Schema.org `Person` JSON-LD, standalone `about.html`, `robots.txt`, and `sitemap.xml`. *(Note: social preview image `assets/og-preview.png` update is scheduled for Phase 7.)*
@@ -44,6 +45,8 @@ Live site: https://www.sirjan-dulal.com.np/
 │   ├── favicon.svg              # Terminal prompt SVG favicon (>_)
 │   ├── og-preview.png           # Social sharing preview (queued for Phase 7 replacement)
 │   └── project-previews/        # Architecture schematic SVGs for projects
+├── scripts/
+│   └── sync-projects.js         # Deterministic static HTML generator/checker (--check)
 ├── css/
 │   ├── main.css                 # Master stylesheet importer
 │   ├── variables.css            # Design tokens & theme overrides
@@ -59,6 +62,7 @@ Live site: https://www.sirjan-dulal.com.np/
 │   ├── main.js                  # App controller, themes, scroll spy & contact form UI
 │   ├── matrix.js                # Canvas Matrix digital rain effect
 │   ├── particles.js             # Hero canvas particle network
+│   ├── projects-data.js         # Single source of truth for project showcase (5 tiers, 9 projects)
 │   ├── projects.js              # Project link interaction hooks
 │   ├── skills-data.js           # Single source of truth for skills tree & graph
 │   ├── skills.js                # Interactive skills directory tree renderer

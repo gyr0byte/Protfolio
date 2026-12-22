@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyBot IoT — Case Study | Sirjan Dulal (gyr0byte)</title>
+    <meta name="description" content="Technical case study of FlyBot IoT: team IoT project (software component by Sirjan Dulal) combining a spiking neural network, Python simulator, MQTT, SQLite logging, Telegram bot, Next.js dashboard, and compiled ESP32 firmware.">
+    <meta name="author" content="Sirjan Dulal">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/flybot-iot.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FlyBot IoT — Case Study | Sirjan Dulal">
+    <meta property="og:description" content="Technical case study of FlyBot IoT: team IoT project (software component by Sirjan Dulal) combining a spiking neural network, Python simulator, MQTT, SQLite logging, Telegram bot, Next.js dashboard, and compiled ESP32 firmware.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/flybot-iot.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        try {
+            if (localStorage.getItem('portfolio_theme_mode') === 'light') {
+                document.documentElement.classList.add('theme-light');
+            }
+        } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/terminal.css">
+    <link rel="stylesheet" href="../css/case-study.css">
+</head>
+<body class="cs-page">
+    <header class="cs-header">
+        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+            <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="cs-header-nav" aria-label="Case study navigation">
+            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="../about.html" class="cs-nav-link">About</a>
+            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
+        </nav>
+    </header>
+
+    <main class="cs-container">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+            <span class="prompt-user">sirjan@gyr0byte:~$</span>
+            <a href="../index.html">~</a> /
+            <a href="../index.html#projects">projects</a> /
+            <span>flybot-iot.md</span>
+        </nav>
+
+        <header class="cs-hero">
+            <div class="cs-meta-strip">
+                <span class="cs-pill cs-pill-tier">03 // FEATURED ACTIVE PROJECTS</span>
+                <span class="cs-pill cs-pill-status-prototype">Active Development · Simulated</span>
+            </div>
+            <h1 class="cs-title">FlyBot IoT</h1>
+            <p class="cs-ownership">Team Project · Software Component (Sirjan Dulal)</p>
+            <p class="cs-lead">Fruit-fly-inspired spiking neural network robot control stack featuring a Python simulator, MQTT messaging, ESP32 firmware, and a real-time web dashboard.</p>
+            <div class="cs-tags" aria-label="Technologies">
+                <span class="cs-tag">Python</span>
+                <span class="cs-tag">Spiking Neural Network</span>
+                <span class="cs-tag">MQTT</span>
+                <span class="cs-tag">ESP32</span>
+                <span class="cs-tag">Next.js</span>
+                <span class="cs-tag">SQLite</span>
+                <span class="cs-tag">Telegram Bot</span>
+            </div>
+            <div class="cs-actions">
+                <a href="https://github.com/gyr0byte/FlyBot-IOT" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-primary">View Repo ↗</a>
+            </div>
+        </header>
+
+        <figure class="cs-visual-card">
+            <div class="cs-visual-bar">
+                <span class="cs-evidence-badge evidence-diagram">Architecture Diagram</span>
+                <span>assets/project-previews/flybot-iot.svg</span>
+            </div>
+            <div class="cs-visual-frame">
+                <img src="../assets/project-previews/flybot-iot.svg"
+                     alt="FlyBot IoT 20 Hz closed-loop software and simulation architecture diagram connecting Python simulator or compiled ESP32 firmware, Mosquitto MQTT broker, spiking neural network brain, SQLite logger, Telegram bot, and Next.js dashboard"
+                     width="640"
+                     height="380"
+                     decoding="async">
+            </div>
+            <figcaption class="cs-visual-caption">Architecture schematic (not a hardware photo or dashboard screenshot) showing the MQTT-decoupled software stack. ESP32 firmware is written and compiled; physical hardware testing remains pending.</figcaption>
+        </figure>
+
+        <section class="cs-section" id="overview">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <p class="cs-prose">FlyBot IoT is a college Cloud Computing and IoT team project designing a wheeled ESP32 robot whose high-level decisions are driven by a fruit-fly-inspired spiking neural network running off-board over MQTT.</p>
+            <p class="cs-prose">All subsystems communicate strictly through a documented MQTT message contract, allowing a Python robot simulator to stand in identically for the physical ESP32 robot while fast safety reflexes (looming escape, obstacle stop, and Wi-Fi-loss fallback) remain on the edge.</p>
+        </section>
+
+        <section class="cs-section" id="role">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <ul class="cs-list">
+                <li>Team project — Sirjan Dulal (gyr0byte) developed the software component, covering simulation and neural control infrastructure rather than claiming sole ownership of the full team project or physical hardware.</li>
+                <li>Software stack includes the Python spiking neural network controller and simulator, MQTT topic contract, SQLite telemetry logger, Telegram bot commands, Next.js + TypeScript monitoring dashboard, and compiled ESP32 firmware logic.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="architecture">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Python Simulator  [OR]  ESP32 Firmware (written &amp; compiled · NOT flashed yet)
+  │  sensors, events, status, ping, reward (20 Hz)
+  ▼
+Mosquitto MQTT Broker (contract + topic ACLs)
+  ├─► Python Brain Service (spiking network → cmd/motor, brain/state, brain/weights)
+  ├─► SQLite Logger (all topics → local DB, CSV export, read API)
+  ├─► Telegram Bot (alerts, /good, /bad, /stop)
+  └─► Next.js + TS Dashboard (authenticated SSE telemetry → same-origin HTTP controls)</pre>
+            <div class="cs-grid-2">
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Spiking Neural Network &amp; Python Controller</h3>
+                    <p class="cs-card-text">Located in <code>brain/flybot_brain/</code>, including <code>network/engine.py</code>, <code>network/circuit.py</code>, <code>controllers/neural.py</code>, and baseline controllers. Simulates internal states (hunger, fear, sleep) and reward-modulated learning (&quot;good bot / bad bot&quot;) at a 20 Hz control tick, plus opt-in FlyWire-derived circuit extraction tools.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">MQTT Contract &amp; Broker Decoupling</h3>
+                    <p class="cs-card-text">Programs communicate solely through topics defined in <code>docs/message-contract.md</code> with Mosquitto access-control lists deciding publish permissions. Motor commands carry a short time-to-live so the robot falls back to local wandering if the server stops responding.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">SQLite Logger &amp; Telegram Bot</h3>
+                    <p class="cs-card-text">Logger module (<code>brain/flybot_brain/logger/</code>) records every MQTT topic to SQLite with reliability counters, CSV export, and a read API. The Telegram bot (<code>brain/flybot_brain/bot/</code>) handles live alerts and remote training commands (<code>/good</code>, <code>/bad</code>, <code>/stop</code>).</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Next.js Dashboard &amp; ESP32 Firmware</h3>
+                    <p class="cs-card-text">Next.js + TypeScript dashboard provides login, live overview, telemetry charts, brain state view, history, and validated controls over same-origin HTTP backed by authenticated SSE. ESP32 firmware is written and compiled (<code>52%</code> flash, <code>23%</code> RAM per README), porting and cross-checking edge logic against the Python simulator.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cs-section" id="decisions">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <ul class="cs-list">
+                <li>Keeping fast reflexes (looming escape and obstacle stop) on the edge guarantees safety-critical responses never wait on network round trips.</li>
+                <li>Using an identical MQTT contract for both the Python simulator and ESP32 firmware enabled complete development and automated testing (<code>brain/tests/</code>) before physical hardware arrived.</li>
+                <li>Short TTL motor commands and Wi-Fi-loss fallback prevent runaway motion if broker connectivity drops.</li>
+                <li>Streaming browser telemetry over authenticated SSE with same-origin HTTP controls avoids exposing raw MQTT broker credentials to the browser.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="evidence">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <ul class="cs-list">
+                <li>Repository <code>github.com/gyr0byte/FlyBot-IOT</code> contains complete software packages across <code>brain/</code>, <code>analysis/</code>, <code>dashboard/</code>, and <code>firmware/</code>, plus unit tests in <code>brain/tests/</code> (covering baseline, bot, MQTT, designed circuit, FlyWire circuit, learning, lesions, logger, mushroom body, network, plasticity, and refractory behavior).</li>
+                <li>README implementation status records Phase 6 (ESP32 firmware) as written and compiled (<code>52%</code> flash, <code>23%</code> RAM) and cross-checked bit-for-bit against simulator edge logic — <strong>not flashed</strong> due to no hardware yet.</li>
+                <li>Phases 8 (SQLite logger) and 9 (Next.js dashboard) are marked implemented in the repository README.</li>
+            </ul>
+
+            <div class="cs-callout">
+                <strong>Simulation vs. Physical Hardware Validation:</strong> All verified execution to date is <strong>software and simulation only</strong>. The ESP32 firmware has been compiled, but it has <strong>not</strong> been flashed or tested on physical robot hardware. Phase 7 (physical robot integration) remains pending, and this is an engineering team project — not published research.
+            </div>
+        </section>
+
+        <section class="cs-section" id="limitations">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <ul class="cs-list cs-list-muted">
+                <li>Physical hardware assembly, flashing, sensor calibration (MQ-3, HC-SR04, LDR), and real-world robot trials have not been conducted yet.</li>
+                <li>Comparative FlyWire-derived simulation benchmarks remain open in the repository roadmap.</li>
+                <li>Dashboard screenshots require launching the local MQTT broker + Python brain + Next.js stack and were not captured in this static phase.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="links">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <ul class="cs-list">
+                <li><a href="https://github.com/gyr0byte/FlyBot-IOT" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/FlyBot-IOT ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/FlyBot-IOT/tree/main/brain/flybot_brain" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: brain/flybot_brain/ ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/FlyBot-IOT/tree/main/brain/tests" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: brain/tests/ ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/FlyBot-IOT/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: README Status Table ↗</a></li>
+            </ul>
+        </section>
+
+        <nav class="cs-pager" aria-label="Case study pagination">
+            <a href="kundali.html" class="cs-pager-link">
+                <span class="cs-pager-label">← Previous Case Study</span>
+                <span>Kundali</span>
+            </a>
+            <a href="emotion-classification-engine.html" class="cs-pager-link cs-pager-link-next">
+                <span class="cs-pager-label">Next Case Study →</span>
+                <span>Emotion Classification Engine</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="cs-footer">
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+    </footer>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('themeToggleBtn');
+            function applyTheme(isLight) {
+                document.documentElement.classList.toggle('theme-light', isLight);
+                document.body.classList.toggle('theme-light', isLight);
+                if (btn) {
+                    btn.textContent = isLight ? '☀️' : '🌙';
+                    btn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                    btn.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                }
+            }
+            var initialLight = false;
+            try {
+                initialLight = localStorage.getItem('portfolio_theme_mode') === 'light';
+            } catch (e) {}
+            applyTheme(initialLight);
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    var nextLight = !document.body.classList.contains('theme-light');
+                    try {
+                        localStorage.setItem('portfolio_theme_mode', nextLight ? 'light' : 'dark');
+                    } catch (e) {}
+                    applyTheme(nextLight);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

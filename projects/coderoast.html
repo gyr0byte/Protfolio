@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeRoast — Case Study | Sirjan Dulal (gyr0byte)</title>
+    <meta name="description" content="Technical case study of CodeRoast: static AST analysis, TF-IDF + Random Forest classification, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.">
+    <meta name="author" content="Sirjan Dulal">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/coderoast.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CodeRoast — Case Study | Sirjan Dulal">
+    <meta property="og:description" content="Technical case study of CodeRoast: static AST analysis, TF-IDF + Random Forest classification, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/coderoast.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        try {
+            if (localStorage.getItem('portfolio_theme_mode') === 'light') {
+                document.documentElement.classList.add('theme-light');
+            }
+        } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/terminal.css">
+    <link rel="stylesheet" href="../css/case-study.css">
+</head>
+<body class="cs-page">
+    <header class="cs-header">
+        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+            <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="cs-header-nav" aria-label="Case study navigation">
+            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="../about.html" class="cs-nav-link">About</a>
+            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
+        </nav>
+    </header>
+
+    <main class="cs-container">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+            <span class="prompt-user">sirjan@gyr0byte:~$</span>
+            <a href="../index.html">~</a> /
+            <a href="../index.html#projects">projects</a> /
+            <span>coderoast.md</span>
+        </nav>
+
+        <header class="cs-hero">
+            <div class="cs-meta-strip">
+                <span class="cs-pill cs-pill-tier">01 // PRIMARY FLAGSHIP</span>
+                <span class="cs-pill cs-pill-status-completed">Completed Application</span>
+            </div>
+            <h1 class="cs-title">CodeRoast</h1>
+            <p class="cs-ownership">Individual Project</p>
+            <p class="cs-lead">AI-assisted code quality analysis application combining static code analysis, machine learning, deep learning, and LLM-generated feedback in English and Romanized Nepali.</p>
+            <div class="cs-tags" aria-label="Technologies">
+                <span class="cs-tag">Python</span>
+                <span class="cs-tag">Streamlit</span>
+                <span class="cs-tag">Scikit-learn</span>
+                <span class="cs-tag">PyTorch</span>
+                <span class="cs-tag">CodeBERT</span>
+                <span class="cs-tag">Ollama</span>
+                <span class="cs-tag">Gemini API</span>
+            </div>
+            <div class="cs-actions">
+                <a href="https://github.com/gyr0byte/CodeRoast" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-primary">View Repo ↗</a>
+                <a href="https://coderoast.streamlit.app/" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-secondary" title="Hosted on Streamlit Cloud (wakes on demand if idle); local Ollama/GPU model features require local execution">Live Demo (Streamlit) ↗</a>
+            </div>
+        </header>
+
+        <figure class="cs-visual-card">
+            <div class="cs-visual-bar">
+                <span class="cs-evidence-badge evidence-diagram">Architecture Diagram</span>
+                <span>assets/project-previews/coderoast.svg</span>
+            </div>
+            <div class="cs-visual-frame">
+                <img src="../assets/project-previews/coderoast.svg"
+                     alt="Architecture schematic showing CodeRoast static source code analysis, ML and PyTorch LSTM severity scoring, and English/Romanized Nepali feedback output"
+                     width="640"
+                     height="380"
+                     decoding="async">
+            </div>
+            <figcaption class="cs-visual-caption">Architecture schematic (not an application screenshot) illustrating the implemented CodeRoast pipeline from static analysis to ML/DL scoring and bilingual LLM feedback.</figcaption>
+        </figure>
+
+        <section class="cs-section" id="overview">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <p class="cs-prose">CodeRoast is an AI-assisted code quality review application designed to turn dry static checks into clear, memorable feedback. Developers paste a Python, Java, or JavaScript snippet and receive structured quality metrics, severity scoring, visual grade cards, and actionable critique in English or Romanized Nepali.</p>
+            <p class="cs-prose">Instead of relying purely on a single language model prompt, the project pairs deterministic static analysis with classical ML, sequence deep learning, and pretrained Transformer scoring before synthesizing feedback through local or hosted LLM backends.</p>
+        </section>
+
+        <section class="cs-section" id="role">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <ul class="cs-list">
+                <li>Individual project conceived, engineered, trained, and maintained by Sirjan Dulal (gyr0byte).</li>
+                <li>Implemented the static analyzer (<code>src/analyzer/code_analyzer.py</code>), TF-IDF + Random Forest classifier (<code>src/ml/classifier.py</code>), PyTorch LSTM severity scorer (<code>src/ml/lstm_model.py</code>), CodeBERT wrapper (<code>src/ml/codebert_model.py</code>), multi-provider LLM generator (<code>src/roast/llm_generator.py</code>), and Streamlit interface (<code>app.py</code>).</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="architecture">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Source Code (Python / Java / JavaScript)
+  └─► CodeAnalyzer (Python ast + radon; Java/JS regex heuristics; 8 metrics)
+        ├─► CodeQualityClassifier (char_wb TF-IDF 2–4 n-grams, max 5,000 + static metrics → RandomForest)
+        ├─► LSTMSeverityModel (PyTorch: Embed 64 → LSTM 128 → LSTM 64 → Dense 32 → Sigmoid)
+        ├─► CodeBERTScorer (microsoft/codebert-base, 4-class softmax → weighted severity 0.0–1.0)
+        └─► LLMRoastGenerator (Local Ollama llama3.2:3b | Gemini Flash fallback | HF Qwen2.5-Coder | Templates)
+              └─► Streamlit UI (Grade S–F, Plotly radar chart, EN / Romanized Nepali critique)</pre>
+            <div class="cs-grid-2">
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Static Code Analyzer</h3>
+                    <p class="cs-card-text">Extracts 8 code quality metrics via <code>src/analyzer/code_analyzer.py</code> and auto-detects language using marker regexes plus Python <code>ast.parse</code>. Uses full AST and <code>radon</code> complexity checks for Python, and regex-based heuristics for Java and JavaScript.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">TF-IDF + Random Forest Classifier</h3>
+                    <p class="cs-card-text">In <code>src/ml/classifier.py</code>, character n-gram TF-IDF (<code>analyzer=&quot;char_wb&quot;</code>, <code>ngram_range=(2, 4)</code>, <code>max_features=5000</code>) is concatenated with static metrics via <code>np.hstack</code> and classified into 4 quality buckets (<code>Pristine</code>, <code>Acceptable</code>, <code>Concerning</code>, <code>Disaster</code>) with <code>RandomForestClassifier(n_estimators=100, max_depth=20, min_samples_split=5)</code>.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">PyTorch LSTM Severity Scorer</h3>
+                    <p class="cs-card-text">Implemented with lazy PyTorch imports in <code>src/ml/lstm_model.py</code>. Architecture: <code>Embedding(64) → LSTM(128) → Dropout → LSTM(64) → Dropout → Dense(32, ReLU) → Dense(1, Sigmoid)</code> trained with <code>Adam(lr=0.001)</code> and <code>BCELoss</code> to output a continuous severity score in <code>[0.0, 1.0]</code>.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">CodeBERT &amp; LLM Feedback Engine</h3>
+                    <p class="cs-card-text"><code>CodeBERTScorer</code> wraps <code>microsoft/codebert-base</code> (4-label classification with expected severity weights <code>[0.0, 0.33, 0.66, 1.0]</code> and a safe <code>(1, 0.5)</code> fallback when weights cannot load). <code>LLMRoastGenerator</code> adds <code>is_refusal()</code> filtering and routes across local Ollama (<code>llama3.2:3b</code>), Google Gemini Flash fallback, Hugging Face Serverless <code>Qwen2.5-Coder</code> candidates, and <code>NEPALI_ROAST_TEMPLATES</code>.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cs-section" id="decisions">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <ul class="cs-list">
+                <li>Character n-gram TF-IDF (<code>char_wb</code>, 2–4) captures syntax tokens, indentation cues, and operator patterns across multiple programming languages better than whitespace word tokenization.</li>
+                <li>Lazy-importing PyTorch keeps Streamlit startup lightweight when running paths that do not invoke the LSTM scorer.</li>
+                <li>Refusal detection (<code>is_refusal()</code>) prevents canned safety refusals from degrading output quality, enabling automatic fallback across providers or curated templates.</li>
+                <li>Separating deterministic static metrics from generative LLM commentary keeps grading grounded even if an upstream LLM API fails or hits quota limits.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="evidence">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <ul class="cs-list">
+                <li>Public repository structure verified at <code>github.com/gyr0byte/CodeRoast</code> covering <code>app.py</code>, <code>src/analyzer/</code>, <code>src/ml/</code>, <code>src/roast/</code>, <code>src/scoring/</code>, and training notebooks.</li>
+                <li>5-fold cross-validation (<code>cross_val_score(..., cv=5, scoring=&quot;accuracy&quot;)</code>) is implemented inside <code>CodeQualityClassifier.train()</code>, but no verified benchmark accuracy table is published in the repository documentation, so no accuracy percentage is claimed here.</li>
+                <li>Documented Streamlit Cloud demo URL (<code>https://coderoast.streamlit.app/</code>) exists and wakes on demand after inactivity.</li>
+            </ul>
+
+            <div class="cs-callout">
+                <strong>Hosted Demo vs. Local Execution:</strong> The hosted Streamlit Cloud demo serves cloud-supported paths (static analysis, scoring fallbacks, and configured API keys such as Gemini Flash) and sleeps after inactivity. Local GPU features — including local Meta Llama 3.2 3B inference via Ollama and local PyTorch/CodeBERT GPU offload — require running the repository locally.
+            </div>
+        </section>
+
+        <section class="cs-section" id="limitations">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <ul class="cs-list cs-list-muted">
+                <li>Java and JavaScript static analysis relies on regex heuristics rather than full language-specific AST parsers.</li>
+                <li>No independently reproduced or published accuracy/F1 benchmark score is claimed for the quality classifier, LSTM, or CodeBERT components.</li>
+                <li>Genuine hosted application screenshots are pending for a future evidence update (the diagram above is an architecture schematic, not a UI screenshot).</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="links">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <ul class="cs-list">
+                <li><a href="https://github.com/gyr0byte/CodeRoast" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/CodeRoast ↗</a></li>
+                <li><a href="https://coderoast.streamlit.app/" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Demo: https://coderoast.streamlit.app/ ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/CodeRoast/blob/main/src/analyzer/code_analyzer.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: code_analyzer.py ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/CodeRoast/blob/main/src/ml/classifier.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: classifier.py ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/CodeRoast/blob/main/src/ml/lstm_model.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: lstm_model.py ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/CodeRoast/blob/main/src/ml/codebert_model.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: codebert_model.py ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/CodeRoast/blob/main/src/roast/llm_generator.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: llm_generator.py ↗</a></li>
+            </ul>
+        </section>
+
+        <nav class="cs-pager" aria-label="Case study pagination">
+            <a href="../index.html#projects" class="cs-pager-link">
+                <span class="cs-pager-label">← Back</span>
+                <span>All Projects</span>
+            </a>
+            <a href="kundali.html" class="cs-pager-link cs-pager-link-next">
+                <span class="cs-pager-label">Next Case Study →</span>
+                <span>Kundali</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="cs-footer">
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+    </footer>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('themeToggleBtn');
+            function applyTheme(isLight) {
+                document.documentElement.classList.toggle('theme-light', isLight);
+                document.body.classList.toggle('theme-light', isLight);
+                if (btn) {
+                    btn.textContent = isLight ? '☀️' : '🌙';
+                    btn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                    btn.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                }
+            }
+            var initialLight = false;
+            try {
+                initialLight = localStorage.getItem('portfolio_theme_mode') === 'light';
+            } catch (e) {}
+            applyTheme(initialLight);
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    var nextLight = !document.body.classList.contains('theme-light');
+                    try {
+                        localStorage.setItem('portfolio_theme_mode', nextLight ? 'light' : 'dark');
+                    } catch (e) {}
+                    applyTheme(nextLight);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

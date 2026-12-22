@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kundali — Case Study | Sirjan Dulal (gyr0byte)</title>
+    <meta name="description" content="Technical case study of Kundali: individual academic prototype separating deterministic Swiss Ephemeris astronomical computation from evidence-grounded interpretation and experimental LLM pilots.">
+    <meta name="author" content="Sirjan Dulal">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/kundali.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Kundali — Case Study | Sirjan Dulal">
+    <meta property="og:description" content="Technical case study of Kundali: individual academic prototype separating deterministic Swiss Ephemeris astronomical computation from evidence-grounded interpretation and experimental LLM pilots.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/kundali.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        try {
+            if (localStorage.getItem('portfolio_theme_mode') === 'light') {
+                document.documentElement.classList.add('theme-light');
+            }
+        } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/terminal.css">
+    <link rel="stylesheet" href="../css/case-study.css">
+</head>
+<body class="cs-page">
+    <header class="cs-header">
+        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+            <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="cs-header-nav" aria-label="Case study navigation">
+            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="../about.html" class="cs-nav-link">About</a>
+            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
+        </nav>
+    </header>
+
+    <main class="cs-container">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+            <span class="prompt-user">sirjan@gyr0byte:~$</span>
+            <a href="../index.html">~</a> /
+            <a href="../index.html#projects">projects</a> /
+            <span>kundali.md</span>
+        </nav>
+
+        <header class="cs-hero">
+            <div class="cs-meta-strip">
+                <span class="cs-pill cs-pill-tier">02 // FEATURED ACTIVE PROJECTS</span>
+                <span class="cs-pill cs-pill-status-prototype">Active Prototype · Academic</span>
+            </div>
+            <h1 class="cs-title">Kundali</h1>
+            <p class="cs-ownership">Individual Academic Project</p>
+            <p class="cs-lead">Bilingual English/Nepali academic prototype combining deterministic astronomical chart calculations with a rule-and-evidence-grounded assistant.</p>
+            <div class="cs-tags" aria-label="Technologies">
+                <span class="cs-tag">Python</span>
+                <span class="cs-tag">FastAPI</span>
+                <span class="cs-tag">Next.js</span>
+                <span class="cs-tag">Swiss Ephemeris</span>
+                <span class="cs-tag">Structured Validation</span>
+            </div>
+            <div class="cs-actions">
+                <a href="https://github.com/gyr0byte/Kundali-SYP" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-primary">View Repo ↗</a>
+            </div>
+        </header>
+
+        <figure class="cs-visual-card">
+            <div class="cs-visual-bar">
+                <span class="cs-evidence-badge evidence-diagram">Architecture Diagram</span>
+                <span>assets/project-previews/kundali.svg</span>
+            </div>
+            <div class="cs-visual-frame">
+                <img src="../assets/project-previews/kundali.svg"
+                     alt="Three-layer Kundali architecture diagram separating deterministic Swiss Ephemeris calculation, approved-evidence grounded assistant, and isolated experimental LLM evaluation pilots"
+                     width="640"
+                     height="380"
+                     decoding="async">
+            </div>
+            <figcaption class="cs-visual-caption">Architecture schematic (not an application screenshot) reflecting SYSTEM_DESIGN.md and README.md: deterministic computation and approved citations serve ordinary requests, while hosted LLM pilots remain isolated.</figcaption>
+        </figure>
+
+        <section class="cs-section" id="overview">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <p class="cs-prose">Traditional astrology software frequently blurs mathematical astronomical calculation and interpretive commentary inside the same voice. Kundali is an academic prototype built around the principle &quot;Compute First, Interpret Second&quot;: verifiable astronomical chart facts are computed deterministically first, and explanations cite approved traditional reference passages or explicitly abstain.</p>
+            <p class="cs-prose">Targeted at Nepali and South Asian academic demonstration workflows, the platform supports bilingual English and Nepali interfaces as well as Gregorian (AD) and bounded Bikram Sambat (BS) birth-date handling.</p>
+        </section>
+
+        <section class="cs-section" id="role">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <ul class="cs-list">
+                <li>Individual academic project designed and implemented by Sirjan Dulal (gyr0byte).</li>
+                <li>Built the FastAPI backend, deterministic Swiss Ephemeris calculation engine, PostgreSQL/Alembic schema, role-based workspace APIs, grounded assistant selection logic, and bilingual Next.js frontend with North and South Indian SVG chart views.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="architecture">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Bilingual Next.js Frontend (EN / NE · North &amp; South Indian SVG Charts · Placement Table)
+  └─► FastAPI Backend (67 HTTP ops · Pydantic validation · 3 roles: User / Astrologer / Admin)
+        ├─► Deterministic Astronomical Engine (Swiss Ephemeris sidereal, Whole Sign, Vimshottari Dasha)
+        ├─► PostgreSQL + Alembic (19 application tables · encrypted birth profiles · export/erasure)
+        └─► Grounded Ordinary Assistant (deterministic rules + approved citations + abstention)
+              [ISOLATED] Hosted Gemini embedding / generation pilots sit outside ordinary serving</pre>
+            <div class="cs-grid-2">
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Deterministic Astronomical Engine</h3>
+                    <p class="cs-card-text">Computes sidereal planetary positions, Whole Sign houses, nakshatra/pada, AD and bounded BS conversion, three-level Vimshottari Dasha, and transit overlays. Distinguishes exact, approximate, and unknown birth times with separate result modes.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Grounded Ordinary Assistant</h3>
+                    <p class="cs-card-text">Uses local structured rule selection and approved reference citations instead of unconstrained LLM generation. The last connected repository check documented 332 approved revisions covering 163 distinct bilingual targets, with explicit abstention on unsupported questions.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">FastAPI Backend &amp; Data Governance</h3>
+                    <p class="cs-card-text">According to <code>SYSTEM_DESIGN.md</code>, the backend exposes 67 mounted HTTP operations across 19 application tables (plus Alembic bookkeeping), encrypted birth profiles, role-based workflows (user, astrologer, administrator), consent-based review, and bilingual JSON account export and erasure.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Isolated Experimental LLM Pilots</h3>
+                    <p class="cs-card-text">Hosted Gemini embedding and generation evaluation scripts (<code>backend/app/ai/</code>) exist strictly for synthetic offline evaluation experiments and are explicitly isolated from the ordinary user-serving path.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cs-section" id="decisions">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <ul class="cs-list">
+                <li>Separating deterministic computation from interpretation ensures astronomical calculations remain testable and independent from linguistic or generative uncertainty.</li>
+                <li>Defaulting ordinary serving to approved citations and explicit abstention prevents unsupported astrological interpretations from being fabricated as factual claims.</li>
+                <li>Enforcing synthetic-data-only academic demonstration boundaries avoids handling real personal birth records prior to production security audits and practitioner clearance.</li>
+                <li>Supporting explicit exact, approximate, and unknown birth-time modes avoids pretending missing time-of-birth data produces exact ascendant/house calculations.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="evidence">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <ul class="cs-list">
+                <li>Repository docs (<code>README.md</code>, <code>SYSTEM_DESIGN.md</code>, <code>docs/architecture/academic-candidate.md</code>) document the implemented academic release candidate baseline using synthetic data only.</li>
+                <li>Backend architecture specifies 67 HTTP operations, 19 application tables, 3 account roles, and 2 interface languages (English and Nepali).</li>
+                <li>Previous connected repository check recorded 332 approved knowledge revisions covering 163 distinct bilingual targets; hosted evaluation pilot reproduced existing grounded text without expanding live coverage.</li>
+            </ul>
+
+            <div class="cs-callout">
+                <strong>Scientific &amp; Academic Scope Disclaimer:</strong> Traditional astrological interpretations have no established scientific validity for predicting personal outcomes. Kundali is an active academic prototype using synthetic data only — production deployment, real-user records, complete practitioner validation, and finished live LLM integration are NOT claimed.
+            </div>
+        </section>
+
+        <section class="cs-section" id="limitations">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <ul class="cs-list cs-list-muted">
+                <li>Some placement and relationship questions currently return only structured facts or partial explanations because approved bilingual knowledge coverage is still finite.</li>
+                <li>Milan and Panchang features are restricted to academic/flagged development builds; official Panchang agreement and independent practitioner review remain unconfirmed.</li>
+                <li>Transactional email, background schedulers, continuous delivery, and public production deployment are deferred.</li>
+                <li>Application screenshots using synthetic demonstration accounts require running the local PostgreSQL/FastAPI/Next.js prototype stack and were not captured during this static phase.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="links">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <ul class="cs-list">
+                <li><a href="https://github.com/gyr0byte/Kundali-SYP" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/Kundali-SYP ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/Kundali-SYP/blob/main/SYSTEM_DESIGN.md" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: SYSTEM_DESIGN.md ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/Kundali-SYP/blob/main/docs/architecture/academic-candidate.md" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: academic-candidate.md ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/Kundali-SYP/tree/main/backend/app/ai" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: backend/app/ai/ ↗</a></li>
+            </ul>
+        </section>
+
+        <nav class="cs-pager" aria-label="Case study pagination">
+            <a href="coderoast.html" class="cs-pager-link">
+                <span class="cs-pager-label">← Previous Case Study</span>
+                <span>CodeRoast</span>
+            </a>
+            <a href="flybot-iot.html" class="cs-pager-link cs-pager-link-next">
+                <span class="cs-pager-label">Next Case Study →</span>
+                <span>FlyBot IoT</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="cs-footer">
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+    </footer>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('themeToggleBtn');
+            function applyTheme(isLight) {
+                document.documentElement.classList.toggle('theme-light', isLight);
+                document.body.classList.toggle('theme-light', isLight);
+                if (btn) {
+                    btn.textContent = isLight ? '☀️' : '🌙';
+                    btn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                    btn.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                }
+            }
+            var initialLight = false;
+            try {
+                initialLight = localStorage.getItem('portfolio_theme_mode') === 'light';
+            } catch (e) {}
+            applyTheme(initialLight);
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    var nextLight = !document.body.classList.contains('theme-light');
+                    try {
+                        localStorage.setItem('portfolio_theme_mode', nextLight ? 'light' : 'dark');
+                    } catch (e) {}
+                    applyTheme(nextLight);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Classification Engine — Case Study | Sirjan Dulal (gyr0byte)</title>
+    <meta name="description" content="Technical case study of Emotion Classification Engine: six-class NLP emotion classification with 16,000 samples, 13,361 TF-IDF features, Stacking Classifier, and 88.75% reported test accuracy.">
+    <meta name="author" content="Sirjan Dulal">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/emotion-classification-engine.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Emotion Classification Engine — Case Study | Sirjan Dulal">
+    <meta property="og:description" content="Technical case study of Emotion Classification Engine: six-class NLP emotion classification with 16,000 samples, 13,361 TF-IDF features, Stacking Classifier, and 88.75% reported test accuracy.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/emotion-classification-engine.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        try {
+            if (localStorage.getItem('portfolio_theme_mode') === 'light') {
+                document.documentElement.classList.add('theme-light');
+            }
+        } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/terminal.css">
+    <link rel="stylesheet" href="../css/case-study.css">
+</head>
+<body class="cs-page">
+    <header class="cs-header">
+        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+            <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="cs-header-nav" aria-label="Case study navigation">
+            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="../about.html" class="cs-nav-link">About</a>
+            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
+        </nav>
+    </header>
+
+    <main class="cs-container">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+            <span class="prompt-user">sirjan@gyr0byte:~$</span>
+            <a href="../index.html">~</a> /
+            <a href="../index.html#projects">projects</a> /
+            <span>emotion-classification-engine.md</span>
+        </nav>
+
+        <header class="cs-hero">
+            <div class="cs-meta-strip">
+                <span class="cs-pill cs-pill-tier">04 // SELECTED AI/ML APPLICATIONS</span>
+                <span class="cs-pill cs-pill-status-completed">Completed Application</span>
+                <span class="cs-pill cs-pill-metric">88.75% Reported Test Accuracy</span>
+            </div>
+            <h1 class="cs-title">Emotion Classification Engine</h1>
+            <p class="cs-ownership">Individual Project</p>
+            <p class="cs-lead">Six-class text emotion classification application powered by TF-IDF feature extraction, a stacking ensemble classifier, and a Streamlit interface.</p>
+            <div class="cs-tags" aria-label="Technologies">
+                <span class="cs-tag">Python</span>
+                <span class="cs-tag">Scikit-learn</span>
+                <span class="cs-tag">TF-IDF</span>
+                <span class="cs-tag">Stacking Classifier</span>
+                <span class="cs-tag">Streamlit</span>
+            </div>
+            <div class="cs-actions">
+                <a href="https://github.com/gyr0byte/Sentimental_Analysis" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-primary">View Repo ↗</a>
+            </div>
+        </header>
+
+        <figure class="cs-visual-card">
+            <div class="cs-visual-bar">
+                <span class="cs-evidence-badge evidence-diagram">Architecture Diagram</span>
+                <span>assets/project-previews/emotion-classifier.svg</span>
+            </div>
+            <div class="cs-visual-frame">
+                <img src="../assets/project-previews/emotion-classifier.svg"
+                     alt="Pipeline diagram showing 16,000 text samples, 13,361 TF-IDF features, a stacking ensemble of Decision Tree, SVC, and Logistic Regression, and six emotion classes with 88.75% reported test accuracy"
+                     width="640"
+                     height="380"
+                     decoding="async">
+            </div>
+            <figcaption class="cs-visual-caption">Architecture schematic (not an application screenshot) illustrating the 6-class NLP stacking pipeline verified from src/train_pipeline.py, src/text_preprocessor.py, and README.md.</figcaption>
+        </figure>
+
+        <section class="cs-section" id="overview">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <p class="cs-prose">Emotion Classification Engine predicts one of six human emotions — <code>joy</code>, <code>sadness</code>, <code>anger</code>, <code>fear</code>, <code>love</code>, or <code>surprise</code> — from raw English text through an interactive Streamlit web application.</p>
+            <p class="cs-prose">Built as a clean end-to-end classical NLP project, it separates text preprocessing, vectorized feature alignment, model loading, and UI presentation into modular Python scripts alongside the original training notebook.</p>
+        </section>
+
+        <section class="cs-section" id="role">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <ul class="cs-list">
+                <li>Individual project designed, trained, packaged, and documented by Sirjan Dulal (gyr0byte).</li>
+                <li>Implemented the preprocessing module (<code>src/text_preprocessor.py</code>), artifact generation/verification pipeline (<code>src/train_pipeline.py</code>), inference handler (<code>src/model_handler.py</code>), and Streamlit UI (<code>app.py</code>).</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="architecture">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Raw Input Text (data/train.txt · 16,000 semicolon-delimited samples · 6 emotion classes)
+  └─► clean_text() (lowercase → strip punctuation → strip digits → strip non-ASCII → NLTK stopwords)
+        └─► 80/20 train_test_split (random_state=42)
+              └─► TfidfVectorizer() (13,361 sparse features)
+                    └─► StackingClassifier (Decision Tree + SVC + Logistic Regression → Meta: Logistic Regression)
+                          └─► EmotionPredictor → Streamlit Web UI (emotion label + probabilities)</pre>
+            <div class="cs-grid-2">
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Text Preprocessor</h3>
+                    <p class="cs-card-text"><code>src/text_preprocessor.py</code> mirrors training normalization in 5 deterministic steps: lowercasing, punctuation removal (<code>str.maketrans</code>), digit removal, non-ASCII/emoji stripping, and NLTK English stopword filtering.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">TF-IDF Training &amp; Alignment Pipeline</h3>
+                    <p class="cs-card-text"><code>src/train_pipeline.py</code> loads <code>data/train.txt</code>, performs an 80/20 split with <code>random_state=42</code>, fits <code>TfidfVectorizer()</code> on the training split (producing 13,361 features), and explicitly verifies <code>stacking_clf.n_features_in_</code> matches before saving <code>tfidf_vectorizer.pkl</code> and <code>emotion_mapping.pkl</code>.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Stacking Ensemble Classifier</h3>
+                    <p class="cs-card-text">Combines three diverse base estimators — Decision Tree, SVC, and Logistic Regression — feeding a Logistic Regression meta-estimator to balance non-linear splits, high-dimensional margins, and calibrated linear probabilities.</p>
+                </article>
+                <article class="cs-card">
+                    <h3 class="cs-card-title">Inference Handler &amp; Streamlit UI</h3>
+                    <p class="cs-card-text"><code>EmotionPredictor</code> (<code>src/model_handler.py</code>) deserializes the three pickle artifacts, falls back to lowercased input if preprocessing empties a string of pure numbers/punctuation, and serves predicted emotion labels and metadata to <code>app.py</code>.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cs-section" id="decisions">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <ul class="cs-list">
+                <li>Explicitly checking <code>stacking_clf.n_features_in_</code> against <code>X_train_tfidf.shape[1]</code> prevents silent feature-dimension skew when regenerating vectorizer artifacts.</li>
+                <li>Sharing <code>clean_text()</code> between training (<code>train_pipeline.py</code>) and serving (<code>model_handler.py</code>) avoids train/serve preprocessing drift.</li>
+                <li>Using a fallback when <code>clean_text()</code> produces an empty string prevents crashes on emoji-only or punctuation-only user input.</li>
+                <li>Stacking Decision Tree, SVC, and Logistic Regression leverages complementary bias/variance profiles on sparse TF-IDF matrices without GPU requirements.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="evidence">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <ul class="cs-list">
+                <li>Dataset: 16,000 labeled text samples in <code>data/train.txt</code> across 6 emotion classes (<code>joy</code>, <code>sadness</code>, <code>anger</code>, <code>fear</code>, <code>love</code>, <code>surprise</code>).</li>
+                <li>Feature representation: <code>13,361</code> TF-IDF features documented in <code>README.md</code> and enforced by <code>train_pipeline.py</code> feature-count check.</li>
+                <li>Performance: <strong>88.75% reported test accuracy</strong> on the documented 80/20 holdout split (<code>random_state=42</code>). This is reported from the repository documentation and serialized model notes — it was not independently re-executed during this portfolio audit.</li>
+            </ul>
+
+            <div class="cs-callout">
+                <strong>Reported Metric Scope:</strong> No per-class precision/recall/F1 table, confusion matrix image, or independently reproduced evaluation log is added beyond the repository&#39;s documented <strong>88.75% reported test accuracy</strong>. No public Streamlit demo URL is listed because an official live deployment has not been verified.
+            </div>
+        </section>
+
+        <section class="cs-section" id="limitations">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <ul class="cs-list cs-list-muted">
+                <li>Non-ASCII removal discards emojis and non-English scripts that can carry strong emotional signal.</li>
+                <li>No public hosted demo URL is currently verified; the app runs locally via <code>streamlit run app.py</code>.</li>
+                <li>Per-class evaluation metrics (macro-F1, confusion matrix) and live UI screenshots are not yet archived in the repository.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section" id="links">
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <ul class="cs-list">
+                <li><a href="https://github.com/gyr0byte/Sentimental_Analysis" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/Sentimental_Analysis ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/Sentimental_Analysis/blob/main/src/text_preprocessor.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: text_preprocessor.py ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/Sentimental_Analysis/blob/main/src/train_pipeline.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: train_pipeline.py ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/Sentimental_Analysis/blob/main/src/model_handler.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: model_handler.py ↗</a></li>
+                <li><a href="https://github.com/gyr0byte/Sentimental_Analysis/blob/main/app.py" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: app.py ↗</a></li>
+            </ul>
+        </section>
+
+        <nav class="cs-pager" aria-label="Case study pagination">
+            <a href="flybot-iot.html" class="cs-pager-link">
+                <span class="cs-pager-label">← Previous Case Study</span>
+                <span>FlyBot IoT</span>
+            </a>
+            <a href="pdf-question-answering.html" class="cs-pager-link cs-pager-link-next">
+                <span class="cs-pager-label">Next Case Study →</span>
+                <span>PDF Question-Answering</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="cs-footer">
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+    </footer>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('themeToggleBtn');
+            function applyTheme(isLight) {
+                document.documentElement.classList.toggle('theme-light', isLight);
+                document.body.classList.toggle('theme-light', isLight);
+                if (btn) {
+                    btn.textContent = isLight ? '☀️' : '🌙';
+                    btn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                    btn.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                }
+            }
+            var initialLight = false;
+            try {
+                initialLight = localStorage.getItem('portfolio_theme_mode') === 'light';
+            } catch (e) {}
+            applyTheme(initialLight);
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    var nextLight = !document.body.classList.contains('theme-light');
+                    try {
+                        localStorage.setItem('portfolio_theme_mode', nextLight ? 'light' : 'dark');
+                    } catch (e) {}
+                    applyTheme(nextLight);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -3,16 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Next Word Prediction — Case Study | Sirjan Dulal (gyr0byte)</title>
-    <meta name="description" content="Technical case study of Next Word Prediction: TensorFlow/Keras LSTM language model trained on 3,038 quotes with temperature sampling, Streamlit UI (&quot;Next Word Studio&quot;), and genuine app screenshot.">
+    <title>Next Word Prediction: Keras LSTM &amp; Streamlit Case Study | Sirjan Dulal</title>
+    <meta name="description" content="Next Word Prediction case study: TensorFlow/Keras LSTM language model trained on 3,038 quotes with temperature sampling and Streamlit UI.">
     <meta name="author" content="Sirjan Dulal">
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/next-word-prediction.html">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/next-word-prediction">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Next Word Prediction — Case Study | Sirjan Dulal">
-    <meta property="og:description" content="Technical case study of Next Word Prediction: TensorFlow/Keras LSTM language model trained on 3,038 quotes with temperature sampling, Streamlit UI (&quot;Next Word Studio&quot;), and genuine app screenshot.">
-    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/next-word-prediction.html">
+    <meta property="og:site_name" content="Sirjan Dulal (gyr0byte)">
+    <meta property="og:title" content="Next Word Prediction: Keras LSTM &amp; Streamlit Case Study | Sirjan Dulal">
+    <meta property="og:description" content="Next Word Prediction case study: TensorFlow/Keras LSTM language model trained on 3,038 quotes with temperature sampling and Streamlit UI.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/next-word-prediction">
+    <meta property="og:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-next-word-prediction-v1.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Next Word Prediction case study card by Sirjan Dulal (gyr0byte) — TensorFlow/Keras LSTM language model in Streamlit">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Next Word Prediction: Keras LSTM &amp; Streamlit Case Study | Sirjan Dulal">
+    <meta name="twitter:description" content="Next Word Prediction case study: TensorFlow/Keras LSTM language model trained on 3,038 quotes with temperature sampling and Streamlit UI.">
+    <meta name="twitter:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-next-word-prediction-v1.png">
+    <meta name="twitter:image:alt" content="Next Word Prediction case study card by Sirjan Dulal (gyr0byte) — TensorFlow/Keras LSTM language model in Streamlit">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,13 +46,13 @@
 <body class="cs-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="cs-header">
-        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+        <a href="/" class="nav-logo" aria-label="Sirjan Dulal home">
             <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
         </a>
         <nav class="cs-header-nav" aria-label="Case study navigation">
-            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
-            <a href="../about.html" class="cs-nav-link">About</a>
-            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <a href="/#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="/about" class="cs-nav-link">About</a>
+            <a href="/resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
             <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
         </nav>
     </header>
@@ -48,9 +60,9 @@
     <main class="cs-container" id="main-content">
         <nav class="cs-breadcrumb" aria-label="Breadcrumb">
             <span class="prompt-user">sirjan@gyr0byte:~$</span>
-            <a href="../index.html">~</a> /
-            <a href="../index.html#projects">projects</a> /
-            <span>next-word-prediction.md</span>
+            <a href="/">Home</a> /
+            <a href="/#projects">Projects</a> /
+            <span>Next Word Prediction</span>
         </nav>
 
         <header class="cs-hero">
@@ -91,13 +103,13 @@
         </figure>
 
         <section class="cs-section" id="overview">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md <span class="cs-heading-label">// Overview</span></h2>
             <p class="cs-prose">Next Word Prediction (&quot;Next Word Studio&quot;) is an end-to-end sequence modeling application built with TensorFlow/Keras and Streamlit. Given a starting phrase, an LSTM language model predicts word-by-word continuations with user-adjustable generation length and sampling temperature.</p>
             <p class="cs-prose">The project emphasizes clean separation between saved training artifacts, reusable inference code, automated prediction unit tests, and a responsive dark-themed Streamlit frontend.</p>
         </section>
 
         <section class="cs-section" id="role">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md <span class="cs-heading-label">// Role &amp; Contribution</span></h2>
             <ul class="cs-list">
                 <li>Individual project created, trained, tested, and deployed by Sirjan Dulal (gyr0byte).</li>
                 <li>Built the training notebook (<code>notebooks/next_word_pred.ipynb</code>), asset loader (<code>src/model.py</code>), temperature sampling inference module (<code>src/prediction.py</code>), automated unit tests (<code>tests/test_prediction.py</code>), and Streamlit interface (<code>app/app.py</code>).</li>
@@ -105,7 +117,7 @@
         </section>
 
         <section class="cs-section" id="architecture">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md <span class="cs-heading-label">// Architecture</span></h2>
             <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">quote_dataset.csv (3,038 quotes · 100 training epochs)
   └─► Saved Artifacts: lstm_model.h5 + tokenizer.pkl + max_len.pkl
         └─► load_prediction_assets() (src/model.py)
@@ -133,7 +145,7 @@
         </section>
 
         <section class="cs-section" id="decisions">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md <span class="cs-heading-label">// Key Decisions</span></h2>
             <ul class="cs-list">
                 <li>Zeroing out <code>predictions[0] = 0</code> masks the padding token index so it is excluded during sampling.</li>
                 <li>Subtracting <code>np.max(logits)</code> before exponentiation keeps temperature-scaled softmax numerically stable across both low and high temperatures.</li>
@@ -143,7 +155,7 @@
         </section>
 
         <section class="cs-section" id="evidence">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md <span class="cs-heading-label">// Evidence &amp; Results</span></h2>
             <ul class="cs-list">
                 <li>Genuine application screenshot verified at <code>docs/screenshot.png</code> (<code>1920×970</code>, embedded above).</li>
                 <li>Verified live Streamlit Cloud demo: <code>https://next-word-pred1.streamlit.app/</code> (Next Word Studio; wakes on demand after inactivity).</li>
@@ -168,7 +180,7 @@
         </section>
 
         <section class="cs-section" id="limitations">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md <span class="cs-heading-label">// Limitations &amp; Status</span></h2>
             <ul class="cs-list cs-list-muted">
                 <li>Small 3,038-quote training corpus limits vocabulary coverage and long-range grammatical coherence (visible in sample outputs above).</li>
                 <li>Final training loss, validation loss, and perplexity metrics are not yet recorded in the repository README.</li>
@@ -177,7 +189,7 @@
         </section>
 
         <section class="cs-section" id="links">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/ <span class="cs-heading-label">// Repository &amp; Links</span></h2>
             <ul class="cs-list">
                 <li><a href="https://github.com/gyr0byte/Next_Word_Prediction-LSTM-" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/Next_Word_Prediction-LSTM- ↗</a></li>
                 <li><a href="https://next-word-pred1.streamlit.app/" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Demo: https://next-word-pred1.streamlit.app/ ↗</a></li>
@@ -190,11 +202,11 @@
         </section>
 
         <nav class="cs-pager" aria-label="Case study pagination">
-            <a href="pdf-question-answering.html" class="cs-pager-link">
+            <a href="/projects/pdf-question-answering" class="cs-pager-link">
                 <span class="cs-pager-label">← Previous Case Study</span>
                 <span>PDF Question-Answering</span>
             </a>
-            <a href="../index.html#projects" class="cs-pager-link cs-pager-link-next">
+            <a href="/#projects" class="cs-pager-link cs-pager-link-next">
                 <span class="cs-pager-label">Explore More →</span>
                 <span>All Projects</span>
             </a>
@@ -202,7 +214,7 @@
     </main>
 
     <footer class="cs-footer">
-        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="/#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="/about" class="cs-inline-link">Profile</a></p>
     </footer>
 
     <script>

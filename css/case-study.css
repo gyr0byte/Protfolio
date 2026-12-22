@@ -388,6 +388,13 @@ body.theme-light .cs-section {
     color: var(--accent-orange);
 }
 
+.cs-heading-label {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--secondary-text);
+    margin-left: 0.25rem;
+}
+
 .cs-prose {
     font-size: 0.93rem;
     line-height: 1.72;

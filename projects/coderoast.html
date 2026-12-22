@@ -3,16 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeRoast — Case Study | Sirjan Dulal (gyr0byte)</title>
-    <meta name="description" content="Technical case study of CodeRoast: static AST analysis, TF-IDF + Random Forest classification, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.">
+    <title>CodeRoast: AI Code Quality Analyzer Case Study | Sirjan Dulal</title>
+    <meta name="description" content="CodeRoast case study: static AST analysis, TF-IDF + Random Forest, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.">
     <meta name="author" content="Sirjan Dulal">
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/coderoast.html">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/coderoast">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="CodeRoast — Case Study | Sirjan Dulal">
-    <meta property="og:description" content="Technical case study of CodeRoast: static AST analysis, TF-IDF + Random Forest classification, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.">
-    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/coderoast.html">
+    <meta property="og:site_name" content="Sirjan Dulal (gyr0byte)">
+    <meta property="og:title" content="CodeRoast: AI Code Quality Analyzer Case Study | Sirjan Dulal">
+    <meta property="og:description" content="CodeRoast case study: static AST analysis, TF-IDF + Random Forest, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/coderoast">
+    <meta property="og:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-coderoast-v1.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CodeRoast case study card by Sirjan Dulal (gyr0byte) — static AST analysis, PyTorch LSTM, CodeBERT, and bilingual LLM feedback">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CodeRoast: AI Code Quality Analyzer Case Study | Sirjan Dulal">
+    <meta name="twitter:description" content="CodeRoast case study: static AST analysis, TF-IDF + Random Forest, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.">
+    <meta name="twitter:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-coderoast-v1.png">
+    <meta name="twitter:image:alt" content="CodeRoast case study card by Sirjan Dulal (gyr0byte) — static AST analysis, PyTorch LSTM, CodeBERT, and bilingual LLM feedback">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,13 +46,13 @@
 <body class="cs-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="cs-header">
-        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+        <a href="/" class="nav-logo" aria-label="Sirjan Dulal home">
             <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
         </a>
         <nav class="cs-header-nav" aria-label="Case study navigation">
-            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
-            <a href="../about.html" class="cs-nav-link">About</a>
-            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <a href="/#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="/about" class="cs-nav-link">About</a>
+            <a href="/resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
             <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
         </nav>
     </header>
@@ -48,9 +60,9 @@
     <main class="cs-container" id="main-content">
         <nav class="cs-breadcrumb" aria-label="Breadcrumb">
             <span class="prompt-user">sirjan@gyr0byte:~$</span>
-            <a href="../index.html">~</a> /
-            <a href="../index.html#projects">projects</a> /
-            <span>coderoast.md</span>
+            <a href="/">Home</a> /
+            <a href="/#projects">Projects</a> /
+            <span>CodeRoast</span>
         </nav>
 
         <header class="cs-hero">
@@ -92,13 +104,13 @@
         </figure>
 
         <section class="cs-section" id="overview">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md <span class="cs-heading-label">// Overview</span></h2>
             <p class="cs-prose">CodeRoast is an AI-assisted code quality review application designed to turn dry static checks into clear, memorable feedback. Developers paste a Python, Java, or JavaScript snippet and receive structured quality metrics, severity scoring, visual grade cards, and actionable critique in English or Romanized Nepali.</p>
             <p class="cs-prose">Instead of relying purely on a single language model prompt, the project pairs deterministic static analysis with classical ML, sequence deep learning, and pretrained Transformer scoring before synthesizing feedback through local or hosted LLM backends.</p>
         </section>
 
         <section class="cs-section" id="role">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md <span class="cs-heading-label">// Role &amp; Contribution</span></h2>
             <ul class="cs-list">
                 <li>Individual project conceived, engineered, trained, and maintained by Sirjan Dulal (gyr0byte).</li>
                 <li>Implemented the static analyzer (<code>src/analyzer/code_analyzer.py</code>), TF-IDF + Random Forest classifier (<code>src/ml/classifier.py</code>), PyTorch LSTM severity scorer (<code>src/ml/lstm_model.py</code>), CodeBERT wrapper (<code>src/ml/codebert_model.py</code>), multi-provider LLM generator (<code>src/roast/llm_generator.py</code>), and Streamlit interface (<code>app.py</code>).</li>
@@ -106,7 +118,7 @@
         </section>
 
         <section class="cs-section" id="architecture">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md <span class="cs-heading-label">// Architecture</span></h2>
             <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Source Code (Python / Java / JavaScript)
   └─► CodeAnalyzer (Python ast + radon; Java/JS regex heuristics; 8 metrics)
         ├─► CodeQualityClassifier (char_wb TF-IDF 2–4 n-grams, max 5,000 + static metrics → RandomForest)
@@ -135,7 +147,7 @@
         </section>
 
         <section class="cs-section" id="decisions">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md <span class="cs-heading-label">// Key Decisions</span></h2>
             <ul class="cs-list">
                 <li>Character n-gram TF-IDF (<code>char_wb</code>, 2–4) captures syntax tokens, indentation cues, and operator patterns across multiple programming languages better than whitespace word tokenization.</li>
                 <li>Lazy-importing PyTorch keeps Streamlit startup lightweight when running paths that do not invoke the LSTM scorer.</li>
@@ -145,7 +157,7 @@
         </section>
 
         <section class="cs-section" id="evidence">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md <span class="cs-heading-label">// Evidence &amp; Results</span></h2>
             <ul class="cs-list">
                 <li>Public repository structure verified at <code>github.com/gyr0byte/CodeRoast</code> covering <code>app.py</code>, <code>src/analyzer/</code>, <code>src/ml/</code>, <code>src/roast/</code>, <code>src/scoring/</code>, and training notebooks.</li>
                 <li>5-fold cross-validation (<code>cross_val_score(..., cv=5, scoring=&quot;accuracy&quot;)</code>) is implemented inside <code>CodeQualityClassifier.train()</code>, but no verified benchmark accuracy table is published in the repository documentation, so no accuracy percentage is claimed here.</li>
@@ -158,7 +170,7 @@
         </section>
 
         <section class="cs-section" id="limitations">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md <span class="cs-heading-label">// Limitations &amp; Status</span></h2>
             <ul class="cs-list cs-list-muted">
                 <li>Java and JavaScript static analysis relies on regex heuristics rather than full language-specific AST parsers.</li>
                 <li>No independently reproduced or published accuracy/F1 benchmark score is claimed for the quality classifier, LSTM, or CodeBERT components.</li>
@@ -167,7 +179,7 @@
         </section>
 
         <section class="cs-section" id="links">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/ <span class="cs-heading-label">// Repository &amp; Links</span></h2>
             <ul class="cs-list">
                 <li><a href="https://github.com/gyr0byte/CodeRoast" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/CodeRoast ↗</a></li>
                 <li><a href="https://coderoast.streamlit.app/" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Demo: https://coderoast.streamlit.app/ ↗</a></li>
@@ -180,11 +192,11 @@
         </section>
 
         <nav class="cs-pager" aria-label="Case study pagination">
-            <a href="../index.html#projects" class="cs-pager-link">
+            <a href="/#projects" class="cs-pager-link">
                 <span class="cs-pager-label">← Back</span>
                 <span>All Projects</span>
             </a>
-            <a href="kundali.html" class="cs-pager-link cs-pager-link-next">
+            <a href="/projects/kundali" class="cs-pager-link cs-pager-link-next">
                 <span class="cs-pager-label">Next Case Study →</span>
                 <span>Kundali</span>
             </a>
@@ -192,7 +204,7 @@
     </main>
 
     <footer class="cs-footer">
-        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="/#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="/about" class="cs-inline-link">Profile</a></p>
     </footer>
 
     <script>

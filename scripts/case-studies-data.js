@@ -7,7 +7,10 @@
 const caseStudies = [
     {
         projectId: 'coderoast',
-        metaDescription: 'Technical case study of CodeRoast: static AST analysis, TF-IDF + Random Forest classification, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.',
+        seoTitle: 'CodeRoast: AI Code Quality Analyzer Case Study | Sirjan Dulal',
+        metaDescription: 'CodeRoast case study: static AST analysis, TF-IDF + Random Forest, PyTorch LSTM severity scoring, CodeBERT, and bilingual LLM feedback.',
+        ogImage: 'assets/og/case-study-coderoast-v1.png',
+        ogImageAlt: 'CodeRoast case study card by Sirjan Dulal (gyr0byte) — static AST analysis, PyTorch LSTM, CodeBERT, and bilingual LLM feedback',
         visual: {
             kind: 'diagram',
             badge: 'Architecture Diagram',
@@ -82,7 +85,10 @@ const caseStudies = [
     },
     {
         projectId: 'kundali',
-        metaDescription: 'Technical case study of Kundali: individual academic prototype separating deterministic Swiss Ephemeris astronomical computation from evidence-grounded interpretation and experimental LLM pilots.',
+        seoTitle: 'Kundali: Astronomical Computation & Grounded Assistant Case Study | Sirjan Dulal',
+        metaDescription: 'Kundali academic prototype: deterministic Swiss Ephemeris calculations separated from an evidence-grounded bilingual assistant and LLM pilots.',
+        ogImage: 'assets/og/case-study-kundali-v1.png',
+        ogImageAlt: 'Kundali case study card by Sirjan Dulal (gyr0byte) — deterministic Swiss Ephemeris engine and grounded assistant',
         visual: {
             kind: 'diagram',
             badge: 'Architecture Diagram',
@@ -155,7 +161,10 @@ const caseStudies = [
     },
     {
         projectId: 'flybot-iot',
-        metaDescription: 'Technical case study of FlyBot IoT: team IoT project (software component by Sirjan Dulal) combining a spiking neural network, Python simulator, MQTT, SQLite logging, Telegram bot, Next.js dashboard, and compiled ESP32 firmware.',
+        seoTitle: 'FlyBot IoT: Spiking Neural Network & Simulation Case Study | Sirjan Dulal',
+        metaDescription: 'FlyBot IoT case study (software by Sirjan Dulal): spiking neural network, Python simulator, MQTT, SQLite, Next.js dashboard, and ESP32 firmware.',
+        ogImage: 'assets/og/case-study-flybot-iot-v1.png',
+        ogImageAlt: 'FlyBot IoT case study card by Sirjan Dulal (gyr0byte) — spiking neural network simulation and IoT software stack',
         visual: {
             kind: 'diagram',
             badge: 'Architecture Diagram',
@@ -229,7 +238,10 @@ const caseStudies = [
     },
     {
         projectId: 'emotion-classification-engine',
-        metaDescription: 'Technical case study of Emotion Classification Engine: six-class NLP emotion classification with 16,000 samples, 13,361 TF-IDF features, Stacking Classifier, and 88.75% reported test accuracy.',
+        seoTitle: 'Emotion Classification Engine: 6-Class NLP Ensemble Case Study | Sirjan Dulal',
+        metaDescription: 'Emotion Classification Engine: six-class NLP model on 16,000 samples (80/20 split) with 13,361 TF-IDF features and 88.75% reported test accuracy.',
+        ogImage: 'assets/og/case-study-emotion-classification-engine-v1.png',
+        ogImageAlt: 'Emotion Classification Engine case study card by Sirjan Dulal (gyr0byte) — six-class TF-IDF stacking ensemble',
         visual: {
             kind: 'diagram',
             badge: 'Architecture Diagram',
@@ -302,7 +314,10 @@ const caseStudies = [
     },
     {
         projectId: 'pdf-question-answering',
-        metaDescription: 'Technical case study of PDF Question-Answering: conversational RAG Streamlit application inside Generative-AI using PyPDFLoader, RecursiveCharacterTextSplitter, all-MiniLM-L6-v2, Chroma, MMR retrieval, and Mistral.',
+        seoTitle: 'PDF Question-Answering: ChromaDB & Mistral RAG Case Study | Sirjan Dulal',
+        metaDescription: 'PDF Question-Answering RAG case study: PyPDFLoader, recursive chunking, sentence-transformer embeddings, ChromaDB, MMR retrieval, and Mistral.',
+        ogImage: 'assets/og/case-study-pdf-question-answering-v1.png',
+        ogImageAlt: 'PDF Question-Answering case study card by Sirjan Dulal (gyr0byte) — LangChain, ChromaDB, MMR retrieval, and Mistral RAG',
         visual: {
             kind: 'diagram',
             badge: 'Architecture Diagram',
@@ -376,7 +391,10 @@ const caseStudies = [
     },
     {
         projectId: 'next-word-prediction',
-        metaDescription: 'Technical case study of Next Word Prediction: TensorFlow/Keras LSTM language model trained on 3,038 quotes with temperature sampling, Streamlit UI ("Next Word Studio"), and genuine app screenshot.',
+        seoTitle: 'Next Word Prediction: Keras LSTM & Streamlit Case Study | Sirjan Dulal',
+        metaDescription: 'Next Word Prediction case study: TensorFlow/Keras LSTM language model trained on 3,038 quotes with temperature sampling and Streamlit UI.',
+        ogImage: 'assets/og/case-study-next-word-prediction-v1.png',
+        ogImageAlt: 'Next Word Prediction case study card by Sirjan Dulal (gyr0byte) — TensorFlow/Keras LSTM language model in Streamlit',
         visual: {
             kind: 'screenshot',
             badge: 'Application Screenshot',

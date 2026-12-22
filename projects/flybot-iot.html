@@ -3,16 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlyBot IoT — Case Study | Sirjan Dulal (gyr0byte)</title>
-    <meta name="description" content="Technical case study of FlyBot IoT: team IoT project (software component by Sirjan Dulal) combining a spiking neural network, Python simulator, MQTT, SQLite logging, Telegram bot, Next.js dashboard, and compiled ESP32 firmware.">
+    <title>FlyBot IoT: Spiking Neural Network &amp; Simulation Case Study | Sirjan Dulal</title>
+    <meta name="description" content="FlyBot IoT case study (software by Sirjan Dulal): spiking neural network, Python simulator, MQTT, SQLite, Next.js dashboard, and ESP32 firmware.">
     <meta name="author" content="Sirjan Dulal">
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/flybot-iot.html">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/flybot-iot">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="FlyBot IoT — Case Study | Sirjan Dulal">
-    <meta property="og:description" content="Technical case study of FlyBot IoT: team IoT project (software component by Sirjan Dulal) combining a spiking neural network, Python simulator, MQTT, SQLite logging, Telegram bot, Next.js dashboard, and compiled ESP32 firmware.">
-    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/flybot-iot.html">
+    <meta property="og:site_name" content="Sirjan Dulal (gyr0byte)">
+    <meta property="og:title" content="FlyBot IoT: Spiking Neural Network &amp; Simulation Case Study | Sirjan Dulal">
+    <meta property="og:description" content="FlyBot IoT case study (software by Sirjan Dulal): spiking neural network, Python simulator, MQTT, SQLite, Next.js dashboard, and ESP32 firmware.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/flybot-iot">
+    <meta property="og:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-flybot-iot-v1.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FlyBot IoT case study card by Sirjan Dulal (gyr0byte) — spiking neural network simulation and IoT software stack">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FlyBot IoT: Spiking Neural Network &amp; Simulation Case Study | Sirjan Dulal">
+    <meta name="twitter:description" content="FlyBot IoT case study (software by Sirjan Dulal): spiking neural network, Python simulator, MQTT, SQLite, Next.js dashboard, and ESP32 firmware.">
+    <meta name="twitter:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-flybot-iot-v1.png">
+    <meta name="twitter:image:alt" content="FlyBot IoT case study card by Sirjan Dulal (gyr0byte) — spiking neural network simulation and IoT software stack">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,13 +46,13 @@
 <body class="cs-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="cs-header">
-        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+        <a href="/" class="nav-logo" aria-label="Sirjan Dulal home">
             <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
         </a>
         <nav class="cs-header-nav" aria-label="Case study navigation">
-            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
-            <a href="../about.html" class="cs-nav-link">About</a>
-            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <a href="/#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="/about" class="cs-nav-link">About</a>
+            <a href="/resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
             <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
         </nav>
     </header>
@@ -48,9 +60,9 @@
     <main class="cs-container" id="main-content">
         <nav class="cs-breadcrumb" aria-label="Breadcrumb">
             <span class="prompt-user">sirjan@gyr0byte:~$</span>
-            <a href="../index.html">~</a> /
-            <a href="../index.html#projects">projects</a> /
-            <span>flybot-iot.md</span>
+            <a href="/">Home</a> /
+            <a href="/#projects">Projects</a> /
+            <span>FlyBot IoT</span>
         </nav>
 
         <header class="cs-hero">
@@ -91,13 +103,13 @@
         </figure>
 
         <section class="cs-section" id="overview">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md <span class="cs-heading-label">// Overview</span></h2>
             <p class="cs-prose">FlyBot IoT is a college Cloud Computing and IoT team project designing a wheeled ESP32 robot whose high-level decisions are driven by a fruit-fly-inspired spiking neural network running off-board over MQTT.</p>
             <p class="cs-prose">All subsystems communicate strictly through a documented MQTT message contract, allowing a Python robot simulator to stand in identically for the physical ESP32 robot while fast safety reflexes (looming escape, obstacle stop, and Wi-Fi-loss fallback) remain on the edge.</p>
         </section>
 
         <section class="cs-section" id="role">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md <span class="cs-heading-label">// Role &amp; Contribution</span></h2>
             <ul class="cs-list">
                 <li>Team project — Sirjan Dulal (gyr0byte) developed the software component, covering simulation and neural control infrastructure rather than claiming sole ownership of the full team project or physical hardware.</li>
                 <li>Software stack includes the Python spiking neural network controller and simulator, MQTT topic contract, SQLite telemetry logger, Telegram bot commands, Next.js + TypeScript monitoring dashboard, and compiled ESP32 firmware logic.</li>
@@ -105,7 +117,7 @@
         </section>
 
         <section class="cs-section" id="architecture">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md <span class="cs-heading-label">// Architecture</span></h2>
             <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Python Simulator  [OR]  ESP32 Firmware (written &amp; compiled · NOT flashed yet)
   │  sensors, events, status, ping, reward (20 Hz)
   ▼
@@ -135,7 +147,7 @@ Mosquitto MQTT Broker (contract + topic ACLs)
         </section>
 
         <section class="cs-section" id="decisions">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md <span class="cs-heading-label">// Key Decisions</span></h2>
             <ul class="cs-list">
                 <li>Keeping fast reflexes (looming escape and obstacle stop) on the edge is intended to let obstacle-avoidance reflexes execute locally without waiting on network round trips; these behaviors have been exercised in simulation while physical hardware safety remains unverified.</li>
                 <li>Using an identical MQTT contract for both the Python simulator and ESP32 firmware enabled end-to-end software development and unit/simulation testing (<code>brain/tests/</code>) before physical hardware arrived.</li>
@@ -145,7 +157,7 @@ Mosquitto MQTT Broker (contract + topic ACLs)
         </section>
 
         <section class="cs-section" id="evidence">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md <span class="cs-heading-label">// Evidence &amp; Results</span></h2>
             <ul class="cs-list">
                 <li>Repository <code>github.com/gyr0byte/FlyBot-IOT</code> contains complete software packages across <code>brain/</code>, <code>analysis/</code>, <code>dashboard/</code>, and <code>firmware/</code>, plus unit tests in <code>brain/tests/</code> (covering baseline, bot, MQTT, designed circuit, FlyWire circuit, learning, lesions, logger, mushroom body, network, plasticity, and refractory behavior).</li>
                 <li>README implementation status records Phase 6 (ESP32 firmware) as written and compiled (<code>52%</code> flash, <code>23%</code> RAM) and cross-checked bit-for-bit against simulator edge logic — <strong>not flashed</strong> due to no hardware yet.</li>
@@ -158,7 +170,7 @@ Mosquitto MQTT Broker (contract + topic ACLs)
         </section>
 
         <section class="cs-section" id="limitations">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md <span class="cs-heading-label">// Limitations &amp; Status</span></h2>
             <ul class="cs-list cs-list-muted">
                 <li>Physical hardware assembly, flashing, sensor calibration (MQ-3, HC-SR04, LDR), and real-world robot trials have not been conducted yet.</li>
                 <li>Comparative FlyWire-derived simulation benchmarks remain open in the repository roadmap.</li>
@@ -167,7 +179,7 @@ Mosquitto MQTT Broker (contract + topic ACLs)
         </section>
 
         <section class="cs-section" id="links">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/ <span class="cs-heading-label">// Repository &amp; Links</span></h2>
             <ul class="cs-list">
                 <li><a href="https://github.com/gyr0byte/FlyBot-IOT" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/FlyBot-IOT ↗</a></li>
                 <li><a href="https://github.com/gyr0byte/FlyBot-IOT/tree/main/brain/flybot_brain" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: brain/flybot_brain/ ↗</a></li>
@@ -177,11 +189,11 @@ Mosquitto MQTT Broker (contract + topic ACLs)
         </section>
 
         <nav class="cs-pager" aria-label="Case study pagination">
-            <a href="kundali.html" class="cs-pager-link">
+            <a href="/projects/kundali" class="cs-pager-link">
                 <span class="cs-pager-label">← Previous Case Study</span>
                 <span>Kundali</span>
             </a>
-            <a href="emotion-classification-engine.html" class="cs-pager-link cs-pager-link-next">
+            <a href="/projects/emotion-classification-engine" class="cs-pager-link cs-pager-link-next">
                 <span class="cs-pager-label">Next Case Study →</span>
                 <span>Emotion Classification Engine</span>
             </a>
@@ -189,7 +201,7 @@ Mosquitto MQTT Broker (contract + topic ACLs)
     </main>
 
     <footer class="cs-footer">
-        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="/#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="/about" class="cs-inline-link">Profile</a></p>
     </footer>
 
     <script>

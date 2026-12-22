@@ -3,16 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Question-Answering — Case Study | Sirjan Dulal (gyr0byte)</title>
-    <meta name="description" content="Technical case study of PDF Question-Answering: conversational RAG Streamlit application inside Generative-AI using PyPDFLoader, RecursiveCharacterTextSplitter, all-MiniLM-L6-v2, Chroma, MMR retrieval, and Mistral.">
+    <title>PDF Question-Answering: ChromaDB &amp; Mistral RAG Case Study | Sirjan Dulal</title>
+    <meta name="description" content="PDF Question-Answering RAG case study: PyPDFLoader, recursive chunking, sentence-transformer embeddings, ChromaDB, MMR retrieval, and Mistral.">
     <meta name="author" content="Sirjan Dulal">
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/pdf-question-answering.html">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="canonical" href="https://www.sirjan-dulal.com.np/projects/pdf-question-answering">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="PDF Question-Answering — Case Study | Sirjan Dulal">
-    <meta property="og:description" content="Technical case study of PDF Question-Answering: conversational RAG Streamlit application inside Generative-AI using PyPDFLoader, RecursiveCharacterTextSplitter, all-MiniLM-L6-v2, Chroma, MMR retrieval, and Mistral.">
-    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/pdf-question-answering.html">
+    <meta property="og:site_name" content="Sirjan Dulal (gyr0byte)">
+    <meta property="og:title" content="PDF Question-Answering: ChromaDB &amp; Mistral RAG Case Study | Sirjan Dulal">
+    <meta property="og:description" content="PDF Question-Answering RAG case study: PyPDFLoader, recursive chunking, sentence-transformer embeddings, ChromaDB, MMR retrieval, and Mistral.">
+    <meta property="og:url" content="https://www.sirjan-dulal.com.np/projects/pdf-question-answering">
+    <meta property="og:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-pdf-question-answering-v1.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PDF Question-Answering case study card by Sirjan Dulal (gyr0byte) — LangChain, ChromaDB, MMR retrieval, and Mistral RAG">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF Question-Answering: ChromaDB &amp; Mistral RAG Case Study | Sirjan Dulal">
+    <meta name="twitter:description" content="PDF Question-Answering RAG case study: PyPDFLoader, recursive chunking, sentence-transformer embeddings, ChromaDB, MMR retrieval, and Mistral.">
+    <meta name="twitter:image" content="https://www.sirjan-dulal.com.np/assets/og/case-study-pdf-question-answering-v1.png">
+    <meta name="twitter:image:alt" content="PDF Question-Answering case study card by Sirjan Dulal (gyr0byte) — LangChain, ChromaDB, MMR retrieval, and Mistral RAG">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,13 +46,13 @@
 <body class="cs-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="cs-header">
-        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+        <a href="/" class="nav-logo" aria-label="Sirjan Dulal home">
             <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
         </a>
         <nav class="cs-header-nav" aria-label="Case study navigation">
-            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
-            <a href="../about.html" class="cs-nav-link">About</a>
-            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <a href="/#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="/about" class="cs-nav-link">About</a>
+            <a href="/resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
             <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
         </nav>
     </header>
@@ -48,9 +60,9 @@
     <main class="cs-container" id="main-content">
         <nav class="cs-breadcrumb" aria-label="Breadcrumb">
             <span class="prompt-user">sirjan@gyr0byte:~$</span>
-            <a href="../index.html">~</a> /
-            <a href="../index.html#projects">projects</a> /
-            <span>pdf-question-answering.md</span>
+            <a href="/">Home</a> /
+            <a href="/#projects">Projects</a> /
+            <span>PDF Question-Answering</span>
         </nav>
 
         <header class="cs-hero">
@@ -92,13 +104,13 @@
         </figure>
 
         <section class="cs-section" id="overview">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md <span class="cs-heading-label">// Overview</span></h2>
             <p class="cs-prose">PDF Question-Answering (&quot;Chat with your PDF&quot;) is an implemented Retrieval-Augmented Generation (RAG) Streamlit application located in the <code>RAG/</code> directory of the <code>Generative-AI</code> repository.</p>
             <p class="cs-prose">Users upload a PDF document and ask multi-turn questions in a conversational interface. The app chunks and embeds the document locally into an in-memory vector store, retrieves diverse relevant chunks using Maximum Marginal Relevance (MMR), and passes only that context to a hosted Mistral model with instructions to abstain when unsupported.</p>
         </section>
 
         <section class="cs-section" id="role">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md <span class="cs-heading-label">// Role &amp; Contribution</span></h2>
             <ul class="cs-list">
                 <li>Individual project built by Sirjan Dulal (gyr0byte) as part of the hands-on <code>Generative-AI</code> engineering repository.</li>
                 <li>Implemented the full end-to-end ingestion, chunking, embedding, MMR retrieval, prompt template, session caching, and Streamlit chat UI inside <code>RAG/app.py</code>.</li>
@@ -106,7 +118,7 @@
         </section>
 
         <section class="cs-section" id="architecture">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md <span class="cs-heading-label">// Architecture</span></h2>
             <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Uploaded PDF (SHA-256 hash cached in st.session_state[&quot;file_key&quot;])
   └─► PyPDFLoader (via tempfile.TemporaryDirectory)
         └─► RecursiveCharacterTextSplitter (chunk_size=1000, chunk_overlap=200)
@@ -135,7 +147,7 @@
         </section>
 
         <section class="cs-section" id="decisions">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md <span class="cs-heading-label">// Key Decisions</span></h2>
             <ul class="cs-list">
                 <li>SHA-256 file hashing prevents redundant PDF parsing and re-embedding on every Streamlit rerun during multi-turn chat.</li>
                 <li>Using MMR (<code>k=3, fetch_k=10, lambda_mult=0.5</code>) reduces duplicate or near-identical overlapping chunks in the compact context window compared to pure top-k similarity.</li>
@@ -145,7 +157,7 @@
         </section>
 
         <section class="cs-section" id="evidence">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md <span class="cs-heading-label">// Evidence &amp; Results</span></h2>
             <ul class="cs-list">
                 <li>Full 129-line implementation verified directly at <code>github.com/gyr0byte/Generative-AI/blob/main/RAG/app.py</code>.</li>
                 <li>Companion learning scripts in <code>RAG/DocumentLoader/</code>, <code>RAG/TextSplitter/</code>, <code>RAG/VectorStore/</code>, and <code>RAG/retrievers/</code> document each stage individually.</li>
@@ -158,7 +170,7 @@
         </section>
 
         <section class="cs-section" id="limitations">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md <span class="cs-heading-label">// Limitations &amp; Status</span></h2>
             <ul class="cs-list cs-list-muted">
                 <li>No retrieval benchmark metrics, automated grounding evaluation, or inline page/chunk citations are implemented.</li>
                 <li>Scans/image-only PDFs without selectable text fail the readable-text check (no OCR pipeline).</li>
@@ -168,7 +180,7 @@
         </section>
 
         <section class="cs-section" id="links">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/ <span class="cs-heading-label">// Repository &amp; Links</span></h2>
             <ul class="cs-list">
                 <li><a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Repository: https://github.com/gyr0byte/Generative-AI/tree/main/RAG ↗</a></li>
                 <li><a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG" target="_blank" rel="noopener noreferrer" class="cs-inline-link">Source: RAG Directory ↗</a></li>
@@ -178,11 +190,11 @@
         </section>
 
         <nav class="cs-pager" aria-label="Case study pagination">
-            <a href="emotion-classification-engine.html" class="cs-pager-link">
+            <a href="/projects/emotion-classification-engine" class="cs-pager-link">
                 <span class="cs-pager-label">← Previous Case Study</span>
                 <span>Emotion Classification Engine</span>
             </a>
-            <a href="next-word-prediction.html" class="cs-pager-link cs-pager-link-next">
+            <a href="/projects/next-word-prediction" class="cs-pager-link cs-pager-link-next">
                 <span class="cs-pager-label">Next Case Study →</span>
                 <span>Next Word Prediction</span>
             </a>
@@ -190,7 +202,7 @@
     </main>
 
     <footer class="cs-footer">
-        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="/#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="/about" class="cs-inline-link">Profile</a></p>
     </footer>
 
     <script>

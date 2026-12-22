@@ -379,12 +379,19 @@ section[id] {
     margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
     font-weight: 600;
 }
 
 .command-header .prompt-user {
     color: var(--accent-orange);
+}
+
+.heading-context {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--secondary-text);
 }
 
 /* Terminal Window Frame */

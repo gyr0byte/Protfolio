@@ -92,30 +92,47 @@ function renderCaseStudyHtml(cs, project, prevItem, nextItem, tierTitle) {
     ].join('\n');
 
     const prevHtml = prevItem
-        ? `            <a href="${escapeHtml(prevItem.fileName)}" class="cs-pager-link">\n                <span class="cs-pager-label">← Previous Case Study</span>\n                <span>${escapeHtml(prevItem.name)}</span>\n            </a>`
-        : `            <a href="../index.html#projects" class="cs-pager-link">\n                <span class="cs-pager-label">← Back</span>\n                <span>All Projects</span>\n            </a>`;
+        ? `            <a href="/${escapeHtml(prevItem.cleanPath)}" class="cs-pager-link">\n                <span class="cs-pager-label">← Previous Case Study</span>\n                <span>${escapeHtml(prevItem.name)}</span>\n            </a>`
+        : `            <a href="/#projects" class="cs-pager-link">\n                <span class="cs-pager-label">← Back</span>\n                <span>All Projects</span>\n            </a>`;
 
     const nextHtml = nextItem
-        ? `            <a href="${escapeHtml(nextItem.fileName)}" class="cs-pager-link cs-pager-link-next">\n                <span class="cs-pager-label">Next Case Study →</span>\n                <span>${escapeHtml(nextItem.name)}</span>\n            </a>`
-        : `            <a href="../index.html#projects" class="cs-pager-link cs-pager-link-next">\n                <span class="cs-pager-label">Explore More →</span>\n                <span>All Projects</span>\n            </a>`;
+        ? `            <a href="/${escapeHtml(nextItem.cleanPath)}" class="cs-pager-link cs-pager-link-next">\n                <span class="cs-pager-label">Next Case Study →</span>\n                <span>${escapeHtml(nextItem.name)}</span>\n            </a>`
+        : `            <a href="/#projects" class="cs-pager-link cs-pager-link-next">\n                <span class="cs-pager-label">Explore More →</span>\n                <span>All Projects</span>\n            </a>`;
 
-    const canonicalUrl = `https://www.sirjan-dulal.com.np/${project.caseStudyUrl}`;
+    const canonicalPath = '/' + project.caseStudyUrl.replace(/\.html$/, '');
+    const canonicalUrl = `https://www.sirjan-dulal.com.np${canonicalPath}`;
+    const ogImagePath = cs.ogImage || 'assets/og/sirjan-dulal-og-v2.png';
+    const ogImageUrl = `https://www.sirjan-dulal.com.np/${ogImagePath}`;
+    const ogImageAlt = cs.ogImageAlt || `${project.name} case study by Sirjan Dulal (gyr0byte)`;
+    const pageTitle = cs.seoTitle || `${project.name} — Case Study | Sirjan Dulal (gyr0byte)`;
 
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(project.name)} — Case Study | Sirjan Dulal (gyr0byte)</title>
+    <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(cs.metaDescription)}">
     <meta name="author" content="Sirjan Dulal">
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="${escapeHtml(project.name)} — Case Study | Sirjan Dulal">
+    <meta property="og:site_name" content="Sirjan Dulal (gyr0byte)">
+    <meta property="og:title" content="${escapeHtml(pageTitle)}">
     <meta property="og:description" content="${escapeHtml(cs.metaDescription)}">
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+    <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
+    <meta name="twitter:description" content="${escapeHtml(cs.metaDescription)}">
+    <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
+    <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,13 +154,13 @@ function renderCaseStudyHtml(cs, project, prevItem, nextItem, tierTitle) {
 <body class="cs-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="cs-header">
-        <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
+        <a href="/" class="nav-logo" aria-label="Sirjan Dulal home">
             <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
         </a>
         <nav class="cs-header-nav" aria-label="Case study navigation">
-            <a href="../index.html#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
-            <a href="../about.html" class="cs-nav-link">About</a>
-            <a href="../resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
+            <a href="/#projects" class="cs-nav-link cs-nav-link-back">← Projects</a>
+            <a href="/about" class="cs-nav-link">About</a>
+            <a href="/resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="cs-nav-link cs-nav-link-cv">Download CV</a>
             <button type="button" class="cs-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Switch to Light Mode">🌙</button>
         </nav>
     </header>
@@ -151,9 +168,9 @@ function renderCaseStudyHtml(cs, project, prevItem, nextItem, tierTitle) {
     <main class="cs-container" id="main-content">
         <nav class="cs-breadcrumb" aria-label="Breadcrumb">
             <span class="prompt-user">sirjan@gyr0byte:~$</span>
-            <a href="../index.html">~</a> /
-            <a href="../index.html#projects">projects</a> /
-            <span>${escapeHtml(project.id)}.md</span>
+            <a href="/">Home</a> /
+            <a href="/#projects">Projects</a> /
+            <span>${escapeHtml(project.name)}</span>
         </nav>
 
         <header class="cs-hero">
@@ -188,17 +205,17 @@ ${actionButtons.join('\n')}
         </figure>
 
         <section class="cs-section" id="overview">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat overview.md <span class="cs-heading-label">// Overview</span></h2>
 ${cs.overview.map(p => `            <p class="cs-prose">${formatRichText(p)}</p>`).join('\n')}
         </section>
 
         <section class="cs-section" id="role">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat role.md <span class="cs-heading-label">// Role &amp; Contribution</span></h2>
             ${renderList(cs.role)}
         </section>
 
         <section class="cs-section" id="architecture">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md <span class="cs-heading-label">// Architecture</span></h2>
             <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">${escapeHtml(cs.pipeline)}</pre>
             <div class="cs-grid-2">
 ${componentsHtml}
@@ -206,12 +223,12 @@ ${componentsHtml}
         </section>
 
         <section class="cs-section" id="decisions">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md <span class="cs-heading-label">// Key Decisions</span></h2>
             ${renderList(cs.decisions)}
         </section>
 
         <section class="cs-section" id="evidence">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md <span class="cs-heading-label">// Evidence &amp; Results</span></h2>
             ${renderList(cs.evidence)}
 ${tableHtml}
             <div class="cs-callout">
@@ -220,12 +237,12 @@ ${tableHtml}
         </section>
 
         <section class="cs-section" id="limitations">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat limitations.md <span class="cs-heading-label">// Limitations &amp; Status</span></h2>
             ${renderList(cs.limitations, 'cs-list-muted')}
         </section>
 
         <section class="cs-section" id="links">
-            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/</h2>
+            <h2 class="cs-section-heading"><span class="prompt-user">$</span> ls links/ <span class="cs-heading-label">// Repository &amp; Links</span></h2>
             <ul class="cs-list">
 ${sourceLinkItems}
             </ul>
@@ -238,7 +255,7 @@ ${nextHtml}
     </main>
 
     <footer class="cs-footer">
-        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="../index.html#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="../about.html" class="cs-inline-link">Profile</a></p>
+        <p>&copy; 2025–2026 Sirjan Dulal (gyr0byte) · <a href="/#projects" class="cs-inline-link">Back to Portfolio</a> · <a href="/about" class="cs-inline-link">Profile</a></p>
     </footer>
 
     <script>
@@ -300,8 +317,12 @@ function main() {
         if (!fs.existsSync(assetPath)) {
             errors.push(`Missing case study visual asset: ${cs.visual.src} (${cs.projectId})`);
         }
+        if (cs.ogImage && !fs.existsSync(path.join(ROOT, cs.ogImage))) {
+            errors.push(`Missing case study OG preview asset: ${cs.ogImage} (${cs.projectId})`);
+        }
         const fileName = path.basename(project.caseStudyUrl);
-        expectedOutputs.push({ cs, project, fileName, targetPath: path.join(ROOT, project.caseStudyUrl) });
+        const cleanPath = project.caseStudyUrl.replace(/\.html$/, '');
+        expectedOutputs.push({ cs, project, fileName, cleanPath, targetPath: path.join(ROOT, project.caseStudyUrl) });
     }
 
     if (errors.length) {
@@ -326,8 +347,8 @@ function main() {
     let outOfSync = false;
     for (let i = 0; i < expectedOutputs.length; i++) {
         const entry = expectedOutputs[i];
-        const prevItem = i > 0 ? { fileName: expectedOutputs[i - 1].fileName, name: expectedOutputs[i - 1].project.name } : null;
-        const nextItem = i < expectedOutputs.length - 1 ? { fileName: expectedOutputs[i + 1].fileName, name: expectedOutputs[i + 1].project.name } : null;
+        const prevItem = i > 0 ? { cleanPath: expectedOutputs[i - 1].cleanPath, name: expectedOutputs[i - 1].project.name } : null;
+        const nextItem = i < expectedOutputs.length - 1 ? { cleanPath: expectedOutputs[i + 1].cleanPath, name: expectedOutputs[i + 1].project.name } : null;
         const tierTitle = tierTitleMap[entry.project.tier] || entry.project.tier.toUpperCase();
         const html = renderCaseStudyHtml(entry.cs, entry.project, prevItem, nextItem, tierTitle);
 

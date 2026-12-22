@@ -17,7 +17,7 @@ Live site: https://www.sirjan-dulal.com.np/
 - **Projects Showcase & Case Studies**: Single-source dataset (`js/projects-data.js`, 5 tiers, 9 projects) deterministically synchronized to static HTML in `index.html` and `about.html` via `scripts/sync-projects.js`, loaded dynamically by the Gyr0shell CLI (`projects` command and `repositories/` virtual filesystem), and linked to six standalone static case studies (`projects/*.html`) generated from repo-audited evidence via `scripts/sync-case-studies.js`.
 - **CV Integration**: Direct PDF link (`resume/Sirjan_Dulal_CV.pdf`, labeled `CV.pdf` / `Download CV`) embedded in navigation controls and `about.html`.
 - **Contact System**: Web3Forms-backed contact form with email copy button, internship-oriented subject preset chips, and live character/word/read-time telemetry.
-- **SEO & Social Metadata**: Semantic headings, Open Graph / Twitter metadata, Schema.org `Person` JSON-LD, standalone `about.html`, `robots.txt`, and `sitemap.xml`. *(Note: social preview image `assets/og-preview.png` update is scheduled for Phase 7.)*
+- **SEO, Social Previews & Structured Data**: Unique titles/descriptions, verified clean HTTPS canonical URLs (`/`, `/about`, `/projects/<slug>`), complete Open Graph & Twitter large-image cards backed by 7 branded `1200×630` PNGs (`assets/og/`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `CreativeWork`, `BreadcrumbList`), `robots.txt`, and `sitemap.xml`. Validated via `scripts/validate-seo.js`.
 
 ---
 
@@ -44,7 +44,7 @@ Live site: https://www.sirjan-dulal.com.np/
 ├── wrangler.jsonc               # Cloudflare Workers static assets config
 ├── assets/
 │   ├── favicon.svg              # Terminal prompt SVG favicon (>_)
-│   ├── og-preview.png           # Social sharing preview (queued for Phase 7 replacement)
+│   ├── og/                      # Branded 1200×630 PNG social previews (portfolio + 6 case studies)
 │   ├── case-studies/            # Verified genuine application screenshots
 │   └── project-previews/        # Architecture schematic SVGs for projects
 ├── projects/                    # Six standalone static case study pages (no JS required)
@@ -53,6 +53,8 @@ Live site: https://www.sirjan-dulal.com.np/
 │   ├── sync-skills-education.js # Deterministic skills/education generator/checker (--check)
 │   ├── case-studies-data.js     # Repo-audited case study source data (6 priority projects)
 │   ├── sync-case-studies.js     # Deterministic case study generator/checker (--check)
+│   ├── generate-og-previews.ps1 # Generates 7 branded 1200×630 PNG social previews (System.Drawing)
+│   ├── validate-seo.js          # Validates metadata, OG PNGs, JSON-LD, sitemap & robots.txt
 │   └── test-activity-integrity.js # Automated unit/failure-mode tests for js/stats.js
 ├── css/
 │   ├── case-study.css           # Standalone case study styling (dark & light themes)

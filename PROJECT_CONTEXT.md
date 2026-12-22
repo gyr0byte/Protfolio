@@ -64,8 +64,17 @@
 
 ---
 
-## 7. Planned Roadmap (Phase 7)
-- **Phase 7:** Replace `assets/og-preview.png` (currently legacy `GAURAV_DULAL` 1024×1024 JPEG with `.png` extension; does not match `1200x630` OG metadata) and finalize SEO/social preview verification.
+## 7. Completed in Phase 7 (Dec 2026)
+- **Activity Counter & Heatmap Calendar Fix (`js/stats.js`, `css/sections.css`, `scripts/test-activity-integrity.js`):** Removed count-up `requestAnimationFrame` animation from `renderCounterValue()` so validated non-negative activity counts render synchronously (zero negative flicker, `—` on invalid/unavailable values). Added `buildHeatmapCells()` and `.cell.cell-missing` so dates omitted by the contributions API stay aligned to their true UTC weekday and display honestly as unavailable rather than shifting calendar columns. Expanded `scripts/test-activity-integrity.js` from 7 to 9 test groups.
+- **Branded 1200×630 PNG Social Previews (`scripts/generate-og-previews.ps1`, `assets/og/`):** Generated 7 properly encoded `1200×630` PNG previews (`sirjan-dulal-og-v2.png` plus 6 case-study cards `case-study-<slug>-v1.png`, ~42–48 KB each) using built-in Windows `System.Drawing` (`Consolas` + `Segoe UI`), matching the terminal visual identity with zero external installs, logos, or fabricated metrics. Deleted legacy misnamed JPEG `assets/og-preview.png` (`619 KB`, `1024×1024`).
+- **Page Metadata, Social Cards & Readable Headings (`index.html`, `about.html`, `css/terminal.css`, `css/case-study.css`, `scripts/case-studies-data.js`, `scripts/sync-case-studies.js`, `projects/*.html`):** Gave all 8 public HTML pages unique, descriptive AI/ML-focused `<title>` and `<meta name="description">`, complete Open Graph (`og:site_name`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`) and Twitter large-image card tags (no fabricated Twitter handle), subtle `//` recruiter/crawler-readable labels on section `<h2>` headings, favicon on `about.html`, and a direct footer link to `/about`.
+- **Structured Data, Canonical URLs & Sitemap (`index.html`, `about.html`, `scripts/sync-case-studies.js`, `scripts/sync-projects.js`, `js/cli.js`, `sitemap.xml`):** Replaced legacy JSON-LD with consistent `@graph` entities (`Person` `#person`, `WebSite` `#website`, `ProfilePage`, `CreativeWork`, `BreadcrumbList` matching visible `.cs-breadcrumb`), distinguishing Itahari International College (attending institution, current student) and London Metropolitan University (awarding university) without claiming employment, completed degree, or using the banner as a personal photo. Aligned canonical tags, internal links, CLI URLs, and `sitemap.xml` to verified Cloudflare `200 OK` clean URLs (`/`, `/about`, `/projects/<slug>`).
+- **SEO Validation (`scripts/validate-seo.js`):** Automated checks covering all 8 pages, unique titles/descriptions, canonicals, complete OG/Twitter tags, PNG magic bytes & `1200×630` dimensions, strict JSON-LD parsing & forbidden-field guards, `sitemap.xml`, `robots.txt`, zero `noindex`, zero stale `og-preview.png` references, and untouched `resume/Sirjan_Dulal_CV.pdf`.
+
+### Manual Post-Deployment Indexing Steps (Owner Action)
+1. **Google Search Console:** Verify domain/URL-prefix ownership for `https://www.sirjan-dulal.com.np/` if not already verified, submit `https://www.sirjan-dulal.com.np/sitemap.xml`, and run **URL Inspection → Request Indexing** on `/`, `/about`, and `/projects/coderoast` after Cloudflare finishes deploying.
+2. **LinkedIn Post Inspector:** Run `https://www.sirjan-dulal.com.np/`, `/about`, and key case studies through LinkedIn Post Inspector to clear cached previews and confirm `sirjan-dulal-og-v2.png` / project-specific cards render properly.
+3. **Optional X / Slack / Discord Refresh:** Share or test links after propagation; versioned filenames (`-v2`, `-v1`) bypass stale CDN preview caches automatically.
 
 ---
 
@@ -78,6 +87,9 @@
 - `js/skills-data.js`: Single source of truth for skills tree, summary, and neural graph (7 categories, 83 skills)
 - `js/education-data.js`: Single source of truth for degree and 4 verified certifications
 - `scripts/sync-projects.js` / `scripts/sync-skills-education.js` / `scripts/sync-case-studies.js`: Deterministic HTML generators and drift checkers (`--check`)
+- `assets/og/`: Branded `1200×630` PNG social previews for portfolio (`sirjan-dulal-og-v2.png`) and all 6 case studies
+- `scripts/generate-og-previews.ps1`: Reusable `System.Drawing` generator for `assets/og/*.png`
+- `scripts/validate-seo.js`: Automated validator for metadata, OG PNG dimensions, JSON-LD, `sitemap.xml`, and `robots.txt`
 - `scripts/test-activity-integrity.js`: Unit and failure-mode verification script for `js/stats.js`
 - `css/variables.css`: Color tokens and dark/amber/cyan/matrix/light theme definitions
 - `css/sections.css`: Section layouts, project showcase cards, badges, responsive rules

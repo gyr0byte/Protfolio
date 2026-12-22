@@ -98,13 +98,24 @@ function applyStoredTheme() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Mouse Follower Crosshair
+    // 1. Mouse Follower Crosshair (desktop fine-pointer only, rAF-throttled, reduced-motion aware)
     const follower = document.getElementById('cursorFollower');
-    if (follower) {
+    const finePointer = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (follower && finePointer && !reducedMotion) {
+        let mouseX = -100;
+        let mouseY = -100;
+        let cursorRaf = null;
         document.addEventListener('mousemove', (e) => {
-            follower.style.left = e.clientX + 'px';
-            follower.style.top = e.clientY + 'px';
-        });
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!cursorRaf) {
+                cursorRaf = requestAnimationFrame(() => {
+                    follower.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+                    cursorRaf = null;
+                });
+            }
+        }, { passive: true });
     }
 
     // 2. Mobile Navigation Toggle
@@ -172,11 +183,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Scroll Section Active Navigation Tracker
+    // 3. Scroll Section Active Navigation Tracker (rAF-throttled)
     const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+    let scrollTicking = false;
 
-    window.addEventListener('scroll', () => {
+    const updateActiveNav = () => {
         let current = '';
         const scrollPos = window.scrollY;
         sections.forEach(section => {
@@ -190,6 +202,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const matches = current && current !== 'hero' && item.getAttribute('href') === `#${current}`;
             item.classList.toggle('active', Boolean(matches));
         });
+        scrollTicking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateActiveNav);
+        }
     }, { passive: true });
 
     // 4. Contact Form — Native HTML POST to Web3Forms with Interactive Telemetry

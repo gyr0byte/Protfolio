@@ -45,8 +45,12 @@
         } catch(e) {}
     </script>
 
-    <!-- Modular CSS Stylesheets -->
-    <link rel="stylesheet" href="css/main.css">
+    <!-- Modular CSS Stylesheets (loaded in parallel to avoid @import waterfall) -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/terminal.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/cli.css">
 
     <!-- JSON-LD Structured Data (Schema.org Person) for Google Knowledge Graph & AI Crawlers -->
     <script type="application/ld+json">
@@ -1333,21 +1337,21 @@
         </div>
     </div>
 
-    <!-- Modular JS Scripts -->
-    <script src="js/animations.js"></script>
-    <script src="js/particles.js"></script>
-    <script src="js/audio.js"></script>
-    <script src="js/matrix.js"></script>
-    <script src="js/boot.js"></script>
-    <script src="js/typewriter.js"></script>
-    <script src="js/projects-data.js"></script>
-    <script src="js/skills-data.js?v=4.0.0"></script>
-    <script src="js/education-data.js"></script>
-    <script src="js/skills.js?v=4.0.0"></script>
-    <script src="js/skills-graph.js?v=4.0.0"></script>
-    <script src="js/stats.js"></script>
-    <script src="js/projects.js"></script>
-    <script src="js/cli.js"></script>
-    <script src="js/main.js"></script>
+    <!-- Modular JS Scripts (deferred in dependency order so HTML parsing is non-blocking) -->
+    <script defer src="js/animations.js"></script>
+    <script defer src="js/particles.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/matrix.js"></script>
+    <script defer src="js/boot.js"></script>
+    <script defer src="js/typewriter.js"></script>
+    <script defer src="js/projects-data.js"></script>
+    <script defer src="js/skills-data.js?v=4.0.0"></script>
+    <script defer src="js/education-data.js"></script>
+    <script defer src="js/skills.js?v=4.0.0"></script>
+    <script defer src="js/skills-graph.js?v=4.0.0"></script>
+    <script defer src="js/stats.js"></script>
+    <script defer src="js/projects.js"></script>
+    <script defer src="js/cli.js"></script>
+    <script defer src="js/main.js"></script>
 </body>
 </html>

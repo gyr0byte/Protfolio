@@ -1,61 +1,71 @@
-// Intersection Observer for scroll-triggered section reveal animations
-
+// Scroll-triggered section reveal animations (fail-open, reduced-motion aware)
 document.addEventListener('DOMContentLoaded', () => {
-    // Select all non-hero sections that should animate in (hero renders immediately)
-    const revealElements = document.querySelectorAll('section:not(#hero)');
-    
-    // Add the base class for animations
-    revealElements.forEach(el => {
+    const sections = Array.from(document.querySelectorAll('section:not(#hero)'));
+    const dividers = Array.from(document.querySelectorAll('.section-divider'));
+    const reducedMotion = typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function revealElement(el) {
+        el.classList.add('revealed');
+    }
+
+    function revealHashTarget() {
+        if (!window.location.hash) return;
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target && target.tagName === 'SECTION') {
+            revealElement(target);
+        }
+    }
+
+    // Never hide content when reduced motion is preferred or IntersectionObserver is unavailable
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+        sections.forEach(revealElement);
+        dividers.forEach(d => d.classList.add('typed'));
+        return;
+    }
+
+    sections.forEach(el => {
         el.classList.add('reveal');
     });
 
-    const isMobile = window.innerWidth <= 768;
-    const revealOptions = {
-        threshold: isMobile ? 0.05 : 0.15,
-        rootMargin: isMobile ? "0px 0px -20px 0px" : "0px 0px -50px 0px"
-    };
+    // Ensure hash-linked targets are immediately visible
+    revealHashTarget();
+    window.addEventListener('hashchange', revealHashTarget);
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                // Optional: Stop observing once revealed if you only want it to animate once
-                // observer.unobserve(entry.target);
-            }
-        });
-    }, revealOptions);
-
-    revealElements.forEach(el => {
-        revealObserver.observe(el);
-    });
-
-    // Section Divider Typing Animation — triggers once on scroll into view
-    const dividers = document.querySelectorAll('.section-divider');
-    const dividerObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('typed');
-                dividerObserver.unobserve(entry.target);
-                if (typeof playClickSound === 'function') playClickSound(500, 0.012);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    dividers.forEach(d => dividerObserver.observe(d));
-// Staggered reveal for project commit cards
-    const commitCards = document.querySelectorAll('.commit-card');
-    const cardObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
+                revealElement(entry.target);
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
 
-    commitCards.forEach((card, index) => {
-        card.classList.add('reveal');
-        card.style.transitionDelay = `${(index % 2) * 90}ms`;
-        cardObserver.observe(card);
+    sections.forEach(el => {
+        if (!el.classList.contains('revealed')) {
+            revealObserver.observe(el);
+        }
     });
+
+    // Safety fallback: never leave any section stuck invisible if scrolled quickly or observer misses
+    setTimeout(() => {
+        sections.forEach(el => {
+            if (!el.classList.contains('revealed')) {
+                revealElement(el);
+                revealObserver.unobserve(el);
+            }
+        });
+    }, 1800);
+
+    const dividerObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('typed');
+                observer.unobserve(entry.target);
+                if (typeof playClickSound === 'function') playClickSound(500, 0.012);
+            }
+        });
+    }, { threshold: 0.25 });
+
+    dividers.forEach(d => dividerObserver.observe(d));
 });

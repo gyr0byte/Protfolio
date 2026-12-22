@@ -560,31 +560,31 @@ function launchNvtopMonitor() {
 
         container.innerHTML = `
 <div class="nvtop-header-row">
-    <span>⚡ NVTOP v2.8 — SIMULATED GPU &amp; PYTORCH TRAINING DEMO</span>
-    <span style="color: var(--amber-yellow);"><span class="pulse-dot"></span> LIVE POLLING [800ms]</span>
+    <span>⚡ NVTOP v2.8 — SIMULATED GPU &amp; PYTORCH TRAINING DEMO (DEMONSTRATION DATA)</span>
+    <span style="color: var(--amber-yellow);"><span class="pulse-dot"></span> DEMO SIMULATION [800ms]</span>
 </div>
 
 <div class="nvtop-stats-grid">
     <div class="nvtop-stat-card">
-        <div class="nvtop-stat-label">Device &amp; Arch</div>
-        <div class="nvtop-stat-val" style="color: var(--terminal-green);">NVIDIA RTX 4090 (Ada Lovelace)</div>
-        <div style="font-size: 0.72rem; color: var(--secondary-text);">PCI-E 4.0 x16 | Driver 550.54 | CUDA 12.4</div>
+        <div class="nvtop-stat-label">Device &amp; Arch (Simulated Demo)</div>
+        <div class="nvtop-stat-val" style="color: var(--terminal-green);">NVIDIA RTX 4090 (Demo Profile)</div>
+        <div style="font-size: 0.72rem; color: var(--secondary-text);">Demonstration hardware telemetry — not live local GPU</div>
     </div>
 
     <div class="nvtop-stat-card">
-        <div class="nvtop-stat-label">Thermal &amp; Power</div>
+        <div class="nvtop-stat-label">Thermal &amp; Power (Demo)</div>
         <div class="nvtop-stat-val">${temp}°C <span style="color: var(--secondary-text); font-weight: 400; font-size: 0.75rem;">(Fan: 62%)</span></div>
         <div style="font-size: 0.72rem; color: var(--amber-yellow);">${power}W / 450W TDP</div>
     </div>
 
     <div class="nvtop-stat-card">
-        <div class="nvtop-stat-label">VRAM Allocation</div>
+        <div class="nvtop-stat-label">VRAM Allocation (Demo)</div>
         <div class="nvtop-stat-val">${vramUsed.toFixed(1)} / ${totalVram.toFixed(1)} GB (${vramPct}%)</div>
         <div class="nvtop-bar-track">${vramBar}</div>
     </div>
 
     <div class="nvtop-stat-card">
-        <div class="nvtop-stat-label">Compute Core Load</div>
+        <div class="nvtop-stat-label">Compute Core Load (Demo)</div>
         <div class="nvtop-stat-val">${gpuUtil}% Core Activity</div>
         <div class="nvtop-bar-track">${utilBar}</div>
     </div>
@@ -592,21 +592,21 @@ function launchNvtopMonitor() {
 
 <div class="nvtop-training-box">
     <div style="color: var(--terminal-green); font-weight: 600; margin-bottom: 4px;">
-        ● PID 4192: python -m torch.distributed.run train_transformer.py
+        ● DEMO PID 4192 (Simulated Run): python -m torch.distributed.run train_transformer.py
     </div>
     <div style="color: var(--secondary-text); font-size: 0.76rem; margin-bottom: 6px;">
-        Model: RoBERTa-Custom-NLP | Batch: 64 | FP16 Mixed Precision | Loss: CrossEntropy
+        Demo Model: RoBERTa-Custom-NLP (Simulated Telemetry) | Batch: 64 | FP16 | Loss: CrossEntropy
     </div>
     <div style="margin-bottom: 4px;">
-        Epoch [48/100]: <span style="color: var(--terminal-green);">${epochBar}</span> ${epochPct}% (Step ${step.toLocaleString()} / ${totalSteps.toLocaleString()})
+        Demo Epoch [48/100]: <span style="color: var(--terminal-green);">${epochBar}</span> ${epochPct}% (Step ${step.toLocaleString()} / ${totalSteps.toLocaleString()})
     </div>
     <div class="nvtop-loss-ticker">
-        Loss: ${loss.toFixed(4)} ↓ | Val Loss: ${valLoss.toFixed(4)} ↓ | PPL: 1.15 | LR: 3.2e-5
+        Demo Loss: ${loss.toFixed(4)} ↓ | Demo Val Loss: ${valLoss.toFixed(4)} ↓ | PPL: 1.15 | LR: 3.2e-5
     </div>
 </div>
 
 <div class="nvtop-controls">
-    <span>Press <strong style="color: var(--accent-orange);">Q</strong> or <strong style="color: var(--accent-orange);">ESC</strong> to exit monitor</span>
+    <span>Simulated demonstration data · Press <strong style="color: var(--accent-orange);">Q</strong> or <strong style="color: var(--accent-orange);">ESC</strong> to exit monitor</span>
     <button class="nvtop-quit-btn" onclick="stopNvtopMonitor()">[✕ Close Monitor]</button>
 </div>
         `;
@@ -721,7 +721,7 @@ function processCommand(rawCmd) {
   ls [-la]        List directory contents & permissions
   tree            Display directory tree hierarchy
   cat <file>      Display file content (e.g. cat .bashrc, cat whoami.txt)
-  nvtop / btop    Launch simulated GPU & PyTorch training demo
+  nvtop / btop    Launch simulated GPU & PyTorch training demo (demo data)
   neofetch        Display system & developer architecture info
   whoami          Display profile information
   skills          List engineering skills & tools

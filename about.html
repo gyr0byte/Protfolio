@@ -143,6 +143,69 @@
             color: var(--green);
         }
 
+        .repo-tier-title {
+            font-size: 0.85rem;
+            color: var(--green);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 1.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .repo-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .repo-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.9rem 1rem;
+        }
+
+        .repo-item p {
+            margin-bottom: 0.45rem;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .repo-header {
+            margin-bottom: 0.2rem;
+            font-size: 0.96rem;
+        }
+
+        .repo-meta {
+            color: var(--muted);
+            font-size: 0.78rem !important;
+        }
+
+        .repo-highlights {
+            margin: 0.4rem 0 0.5rem 1.2rem;
+            font-size: 0.84rem;
+            color: var(--white);
+            line-height: 1.55;
+        }
+
+        .repo-highlights li {
+            margin-bottom: 0.25rem;
+        }
+
+        .repo-note {
+            font-size: 0.78rem !important;
+            color: var(--muted);
+            border-left: 2px solid var(--border);
+            padding-left: 0.6rem;
+        }
+
+        .repo-links {
+            font-size: 0.8rem !important;
+            margin-bottom: 0 !important;
+        }
+
         .contact-grid {
             display: grid;
             grid-template-columns: auto 1fr;
@@ -210,26 +273,131 @@
     </div>
 
     <h2>$ ls ~/repositories</h2>
-    <p>
-        <strong><a href="https://github.com/gyr0byte/CodeRoast">CodeRoast</a></strong> (★ Flagship) —
-        AI-powered code review tool using stacking ensemble (TF-IDF + LSTM + AST) to detect
-        code quality issues with precision.
-    </p>
-    <p>
-        <strong><a href="https://github.com/gyr0byte/ML-Foundations">ML-Foundations</a></strong> (★ 45 Stars · 8 Forks) —
-        Comprehensive collection of machine learning implementations from scratch, covering
-        math proofs, NumPy, Pandas, Scikit-Learn, and PyTorch deep learning.
-    </p>
-    <p>
-        <strong><a href="https://github.com/gyr0byte/Kundali-SYP">Kundali-SYP</a></strong> —
-        Full-stack Vedic chart calculation and grounded RAG platform powered by Swiss Ephemeris JPL DE441,
-        whole-sign houses, and FastAPI.
-    </p>
-    <p>
-        <strong><a href="https://github.com/gyr0byte/Generative-AI">Generative-AI</a></strong> —
-        Hands-on GenAI architectures with LangChain: autonomous tool agents, retrieval-augmented generation (RAG),
-        and vector databases.
-    </p>
+<!-- REPOSITORIES:START -->
+    <h3 class="repo-tier-title">PRIMARY FLAGSHIP</h3>
+    <ul class="repo-list">
+        <li class="repo-item">
+            <div class="repo-header"><strong>01. <a href="https://github.com/gyr0byte/CodeRoast">CodeRoast</a></strong></div>
+            <p class="repo-meta">Completed Application · Individual Project</p>
+            <p>AI-assisted code quality analysis application combining static code analysis, machine learning, deep learning, and LLM-generated feedback in English and Romanized Nepali.</p>
+            <ul class="repo-highlights">
+                <li>Static analysis of source code quality metrics paired with TF-IDF and Random Forest classification</li>
+                <li>PyTorch LSTM severity scoring and Hugging Face CodeBERT integration</li>
+                <li>Interactive Streamlit interface delivering English and Romanized Nepali feedback</li>
+            </ul>
+            <p class="repo-note">Hosted vs. local: Streamlit Cloud demo wakes on demand after inactivity and serves cloud-supported paths; local Ollama/GPU model features require local execution.</p>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/CodeRoast">View Repo</a> · <a href="https://coderoast.streamlit.app/">Live Demo (Streamlit)</a></p>
+        </li>
+    </ul>
+
+    <h3 class="repo-tier-title">FEATURED ACTIVE PROJECTS</h3>
+    <ul class="repo-list">
+        <li class="repo-item">
+            <div class="repo-header"><strong>02. <a href="https://github.com/gyr0byte/Kundali-SYP">Kundali</a></strong></div>
+            <p class="repo-meta">Active Prototype · Academic · Individual Academic Project</p>
+            <p>Bilingual English/Nepali academic prototype combining deterministic astronomical chart calculations with a rule-and-evidence-grounded assistant.</p>
+            <ul class="repo-highlights">
+                <li>Deterministic astronomical calculation engine backed by a FastAPI backend, Next.js frontend, and structured data validation</li>
+                <li>Bilingual English/Nepali workspace with a grounded assistant citing approved evidence via deterministic rules</li>
+                <li>Explicit architectural separation between deterministic computation and experimental LLM inference; interpretations are not framed as scientifically established prediction</li>
+            </ul>
+            <p class="repo-note">Status note: Academic prototype with implemented frontend, backend, and demonstration workflows; production deployment, complete practitioner validation, and finished LLM integration are not claimed.</p>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/Kundali-SYP">View Repo</a></p>
+        </li>
+        <li class="repo-item">
+            <div class="repo-header"><strong>03. <a href="https://github.com/gyr0byte/FlyBot-IOT">FlyBot IoT</a></strong></div>
+            <p class="repo-meta">Active Development · Simulated · Team Project · Software Component (Sirjan Dulal)</p>
+            <p>Fruit-fly-inspired spiking neural network robot control stack featuring a Python simulator, MQTT messaging, ESP32 firmware, and a real-time web dashboard.</p>
+            <ul class="repo-highlights">
+                <li>Fruit-fly-inspired spiking neural network with Python-based simulator and neural controller over MQTT</li>
+                <li>Next.js monitoring and control dashboard integrated with SQLite telemetry logging and Telegram notifications</li>
+                <li>ESP32 firmware written and compiled; software and simulation are implemented while physical hardware integration and robot validation remain pending</li>
+            </ul>
+            <p class="repo-note">Contribution &amp; status: Developed the software component within a team IoT project; physical robot testing has not yet been completed.</p>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/FlyBot-IOT">View Repo</a></p>
+        </li>
+    </ul>
+
+    <h3 class="repo-tier-title">SELECTED AI/ML APPLICATIONS</h3>
+    <ul class="repo-list">
+        <li class="repo-item">
+            <div class="repo-header"><strong>04. <a href="https://github.com/gyr0byte/Sentimental_Analysis">Emotion Classification Engine</a></strong></div>
+            <p class="repo-meta">Completed Application · Individual Project · 88.75% Test Accuracy</p>
+            <p>Six-class text emotion classification application powered by TF-IDF feature extraction, a stacking ensemble classifier, and a Streamlit interface.</p>
+            <ul class="repo-highlights">
+                <li>Six-class emotion classification trained on 16,000 text samples with a 13,361-feature TF-IDF vectorizer</li>
+                <li>Stacking classifier combining Decision Tree, SVC, and Logistic Regression estimators with a Logistic Regression meta-estimator</li>
+                <li>Verified 88.75% documented test accuracy served through an interactive Streamlit application</li>
+            </ul>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/Sentimental_Analysis">View Repo</a></p>
+        </li>
+        <li class="repo-item">
+            <div class="repo-header"><strong>05. <a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG">PDF Question-Answering</a></strong></div>
+            <p class="repo-meta">Implemented Application · Individual Project · Inside Generative-AI Repo</p>
+            <p>Conversational PDF question-answering Streamlit application implementing vector-based RAG inside the Generative-AI repository.</p>
+            <ul class="repo-highlights">
+                <li>PDF ingestion via PyPDFLoader, recursive text chunking, Hugging Face sentence-transformer embeddings, and Chroma vector storage</li>
+                <li>Maximum Marginal Relevance (MMR) retrieval paired with Mistral language model generation in a Streamlit conversational UI</li>
+                <li>Prompt instructions directing the assistant to abstain when retrieved context does not contain an answer</li>
+            </ul>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/Generative-AI/tree/main/RAG">View RAG Directory</a> · <a href="https://github.com/gyr0byte/Generative-AI/blob/main/RAG/app.py">View app.py</a></p>
+        </li>
+        <li class="repo-item">
+            <div class="repo-header"><strong>06. <a href="https://github.com/gyr0byte/Next_Word_Prediction-LSTM-">Next Word Prediction</a></strong></div>
+            <p class="repo-meta">Completed Application · Individual Project · 3,038-Quote Dataset</p>
+            <p>LSTM-based next-word prediction application built with TensorFlow/Keras and Streamlit for interactive prompt continuation.</p>
+            <ul class="repo-highlights">
+                <li>TensorFlow/Keras LSTM model trained on a 3,038-quote dataset with saved tokenizer and model artifacts</li>
+                <li>Interactive Streamlit interface with adjustable generation length and temperature sampling</li>
+                <li>Repository includes an application screenshot at docs/screenshot.png; training/validation loss values are not documented</li>
+            </ul>
+            <p class="repo-note">Verified live on Streamlit Cloud (Next Word Studio); sleeps after inactivity and wakes on demand.</p>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/Next_Word_Prediction-LSTM-">View Repo</a> · <a href="https://next-word-pred1.streamlit.app/">Live Demo (Streamlit)</a></p>
+        </li>
+    </ul>
+
+    <h3 class="repo-tier-title">LEARNING AND EXPERIMENTATION</h3>
+    <ul class="repo-list">
+        <li class="repo-item">
+            <div class="repo-header"><strong>07. <a href="https://github.com/gyr0byte/ML-Foundations">ML-Foundations</a></strong></div>
+            <p class="repo-meta">Core Curriculum Complete · Individual Learning Portfolio · 65 Jupyter Notebooks</p>
+            <p>Structured learning portfolio of 65 practical Jupyter notebooks spanning data foundations, classical machine learning, deep learning, and NLP.</p>
+            <ul class="repo-highlights">
+                <li>NumPy, pandas, statistics, classical machine learning, feature engineering, and model evaluation</li>
+                <li>Ensemble learning, deep learning, NLP, and Transformer fundamentals</li>
+                <li>Presented as a structured hands-on curriculum archive rather than a production application</li>
+            </ul>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/ML-Foundations">View Repo</a></p>
+        </li>
+        <li class="repo-item">
+            <div class="repo-header"><strong>08. <a href="https://github.com/gyr0byte/Generative-AI">Generative AI Experiments</a></strong></div>
+            <p class="repo-meta">Learning Repository · Complete · Individual Learning Repository</p>
+            <p>Hands-on Generative AI engineering examples covering chat models, structured outputs, embeddings, vector-based RAG, tool calling, and agent experiments.</p>
+            <ul class="repo-highlights">
+                <li>Chat model integrations, prompt templates, structured outputs, output parsers, and conversation history</li>
+                <li>Embeddings, vector-based RAG pipelines, and LangChain runnable compositions</li>
+                <li>Tool calling, custom tools, autonomous agent experiments, and local/hosted LLM integrations</li>
+            </ul>
+            <p class="repo-note">Related ongoing learning repo (in progress): <a href="https://github.com/gyr0byte/Agentic-AI">Agentic-AI</a> — Early-stage study repo; LangGraph, Vectorless RAG, and other planned advanced topics are not yet completed.</p>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/Generative-AI">View Repo</a></p>
+        </li>
+    </ul>
+
+    <h3 class="repo-tier-title">OTHER ENGINEERING PROJECTS</h3>
+    <ul class="repo-list">
+        <li class="repo-item">
+            <div class="repo-header"><strong>09. <a href="https://github.com/gyr0byte/physics-lab">Physics Lab</a></strong></div>
+            <p class="repo-meta">Active Development · Individual Project</p>
+            <p>Offline-first interactive physics simulation laboratory for Nepal&#39;s Grade 11 and Grade 12 Physics curriculum across Android TV, desktop browsers, and touch devices.</p>
+            <ul class="repo-highlights">
+                <li>Four implemented curriculum-aligned simulations: Projectile Motion &amp; Newton&#39;s Second Law, Simple Harmonic Motion &amp; Mechanical Resonance, and Work, Energy &amp; Power</li>
+                <li>Interactive physical models with real-time measurements and analytical graphs</li>
+                <li>D-pad navigation and touch-friendly controls built for offline classroom displays and browsers</li>
+            </ul>
+            <p class="repo-links"><a href="https://github.com/gyr0byte/physics-lab">View Repo</a></p>
+        </li>
+    </ul>
+<!-- REPOSITORIES:END -->
 
     <h2>$ cat contact.txt</h2>
     <dl class="contact-grid">

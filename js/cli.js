@@ -3,6 +3,81 @@
 let commandHistory = [];
 let historyIndex = -1;
 
+// ─── Canonical Project Data Helpers (from js/projects-data.js) ──────────
+function getPortfolioProjectsData() {
+    if (typeof window !== 'undefined' && window.PORTFOLIO_PROJECTS && Array.isArray(window.PORTFOLIO_PROJECTS.projects)) {
+        return window.PORTFOLIO_PROJECTS;
+    }
+    return { tiers: [], projects: [] };
+}
+
+function buildProjectVfsEntries() {
+    const { tiers, projects } = getPortfolioProjectsData();
+    const tierTitleMap = {};
+    tiers.forEach(t => {
+        tierTitleMap[t.id] = t.title;
+    });
+
+    const entries = {};
+    projects.forEach(p => {
+        const tierLabel = tierTitleMap[p.tier] || p.tier.toUpperCase();
+        const lines = [
+            `# ${p.order}. ${p.name} [${tierLabel}]`,
+            `Status: ${p.status}`,
+            `Ownership: ${p.ownership}`
+        ];
+        if (p.metric) lines.push(`Verified Metric: ${p.metric}`);
+        lines.push(`Summary: ${p.summary}`);
+        lines.push(`Stack: ${(p.tech || []).join(', ')}`);
+        if (Array.isArray(p.highlights) && p.highlights.length) {
+            lines.push('Highlights:');
+            p.highlights.forEach(h => lines.push(`- ${h}`));
+        }
+        if (p.relatedRepo) {
+            lines.push(`Related: ${p.relatedRepo.name} (${p.relatedRepo.url}) — ${p.relatedRepo.note}`);
+        }
+        if (p.footnote) lines.push(`Note: ${p.footnote}`);
+        lines.push(`Repo: ${p.repoUrl}`);
+        if (p.sourceUrl) lines.push(`Source: ${p.sourceUrl}`);
+        if (p.demoUrl) lines.push(`Demo: ${p.demoUrl}`);
+
+        const fileName = p.vfsFile || `${p.id}.md`;
+        entries[fileName] = {
+            type: 'file',
+            content: lines.join('\n')
+        };
+    });
+    return entries;
+}
+
+function formatCliProjectsList() {
+    const { tiers, projects } = getPortfolioProjectsData();
+    if (!projects.length) {
+        return 'No project entries loaded. Scroll to #projects to view the showcase.';
+    }
+
+    const lines = [];
+    tiers.forEach((tier, idx) => {
+        const tierProjects = projects.filter(p => p.tier === tier.id);
+        if (!tierProjects.length) return;
+        if (idx > 0) lines.push('');
+        lines.push(`[${tier.title}]`);
+        tierProjects.forEach(p => {
+            const num = parseInt(p.order, 10) || p.order;
+            const meta = [p.status, p.ownership];
+            if (p.metric) meta.push(p.metric);
+            lines.push(`${num}. ${p.name} — ${meta.join(' | ')}`);
+            lines.push(`   ${p.repoUrl}`);
+            if (p.demoUrl) lines.push(`   Demo: ${p.demoUrl}`);
+            if (p.relatedRepo) lines.push(`   Related: ${p.relatedRepo.name} — ${p.relatedRepo.url}`);
+        });
+    });
+
+    lines.push('');
+    lines.push("Tip: run 'ls repositories' and 'cat repositories/<file>.md' for full details.");
+    return lines.join('\n');
+}
+
 // ─── Virtual File System (VFS) ───────────────────────────────────────────
 const virtualFileSystem = {
     "~": {
@@ -70,31 +145,7 @@ alias gitstat='curl github.com/gyr0byte/stats'`
             },
             "repositories": {
                 type: "dir",
-                children: {
-                    "coderoast.md": {
-                        type: "file",
-                        content: `# 1. CodeRoast [AST + PyTorch LSTM + Savage LLM Roasts]
-- Multi-stage critique engine combining static AST checks with severity scoring
-- Persistent zero-refusal comedy roast persona with constructive code fixes
-- Interactive Streamlit dashboard with radar charts
-- Repo: github.com/gyr0byte/CodeRoast`
-                    },
-                    "emotion-classifier.md": {
-                        type: "file",
-                        content: `# 2. Text Emotion Classifier [NLP + TF-IDF + Stacking Ensemble]
-- Multi-class emotional state predictor from raw text input
-- Scikit-Learn Stacking Classifier combining gradient boosting & logistic estimators
-- Live App: sentiment-analysis-me.streamlit.app
-- Repo: github.com/gyr0byte/Sentimental_Analysis`
-                    },
-                    "ml-foundations.md": {
-                        type: "file",
-                        content: `# 3. ML-Foundations [NumPy → PyTorch Algorithms]
-- Modular machine learning learning roadmap from scratch
-- End-to-end notebooks covering EDA, proofs, optimization, loss functions
-- Repo: github.com/gyr0byte/ML-Foundations`
-                    }
-                }
+                children: buildProjectVfsEntries()
             }
         }
     }
@@ -814,7 +865,7 @@ Focus: ML, DL, NLP, GenAI, RAG, Agentic AI`
         case 'repositories':
         case 'repo':
         case 'git':
-            appendCliOutput(`1. CodeRoast [PyTorch, LLM, AST Analysis] ★ Flagship\n2. Text Emotion Classifier [NLP, Stacking Classifier, Streamlit]\n3. ML-Foundations [NumPy → Transformers]\n4. Generative AI with LangChain [LangChain, RAG, Agents]\n5. Kundali — Vedic Chart Platform [FastAPI, Swiss Ephemeris]`);
+            appendCliOutput(formatCliProjectsList());
             document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
             break;
 

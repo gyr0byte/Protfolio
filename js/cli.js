@@ -16,7 +16,7 @@ const virtualFileSystem = {
                 type: "file",
                 get content() {
                     const streakVal = window.liveCurrentStreak || (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
-                    return `{\n  "name": "Sirjan Dulal",\n  "alias": "gyr0byte",\n  "title": "AI/ML Developer & Computing Student",\n  "location": "Belbari, Morang, Nepal",\n  "education": {\n    "degree": "BSc (Hons) Computing",\n    "institution": "Itahari International College",\n    "awarding_university": "London Metropolitan University",\n    "period": "September 2025 – May 2028 (expected)",\n    "status": "Year 2, Semester 1",\n    "achievement": "A grades in all five first-year modules"\n  },\n  "focus": ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI"],\n  "availability": "Open to remote AI/ML internships",\n  "languages": ["Python", "Java", "JavaScript", "SQL"],\n  "ml_stack": ["PyTorch", "Scikit-learn", "XGBoost", "TensorFlow", "Keras"],\n  "nlp": ["TF-IDF", "LSTM", "AST Parsing", "Stacking Ensembles", "Transformers"],\n  "tools": ["Git", "Streamlit", "FastAPI", "Flask", "Jupyter", "Plotly"],\n  "deploy": ["Render", "Streamlit Cloud", "Cloudflare"],\n  "repositories": "32+ public on GitHub",\n  "contributions": "3,784+",\n  "streak": "${streakVal} days",\n  "linkedin": "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",\n  "email": "gqurav69@gmail.com"\n}`;
+                    return `{\n  "name": "Sirjan Dulal",\n  "alias": "gyr0byte",\n  "title": "AI/ML Developer & Computing Student",\n  "location": "Belbari, Morang, Nepal",\n  "education": {\n    "degree": "BSc (Hons) Computing",\n    "institution": "Itahari International College",\n    "awarding_university": "London Metropolitan University",\n    "period": "September 2025 – May 2028 (expected)",\n    "status": "Year 2, Semester 1",\n    "achievement": "A grades in all five first-year modules"\n  },\n  "focus": ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI"],\n  "availability": "Open to remote AI/ML internships",\n  "languages": ["Python", "Java", "JavaScript", "SQL"],\n  "ml_stack": ["PyTorch", "Scikit-learn", "XGBoost", "TensorFlow", "Keras"],\n  "nlp": ["TF-IDF", "LSTM", "AST Parsing", "Stacking Ensembles", "Transformers"],\n  "tools": ["Git", "Streamlit", "FastAPI", "Flask", "Jupyter", "Plotly"],\n  "deploy": ["Render", "Streamlit Cloud", "Cloudflare"],\n  "repositories": "32+ public on GitHub",\n  "contributions": "3,784+",\n  "streak": "${streakVal} days",\n  "linkedin": "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",\n  "cv": "resume/Sirjan_Dulal_CV.pdf",\n  "email": "gqurav69@gmail.com"\n}`;
                 }
             },
             ".bashrc": {
@@ -828,7 +828,7 @@ Focus: ML, DL, NLP, GenAI, RAG, Agentic AI`
 
         case 'contact':
         case 'send':
-            appendCliOutput(`Contact endpoint: gqurav69@gmail.com\nGitHub: github.com/gyr0byte\nLinkedIn: linkedin.com/in/gaurav-dulal-gyrobyte`);
+            appendCliOutput(`Contact endpoint: gqurav69@gmail.com\nGitHub: github.com/gyr0byte\nLinkedIn: linkedin.com/in/gaurav-dulal-gyrobyte\nCV: sirjan-dulal.com.np/resume/Sirjan_Dulal_CV.pdf`);
             document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
             break;
 

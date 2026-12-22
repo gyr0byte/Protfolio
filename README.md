@@ -13,7 +13,7 @@ Welcome to the official repository of my interactive, terminal-themed portfolio 
 - **Scroll Reveal Animations**: Smooth section reveals driven by `IntersectionObserver` with adaptive thresholds for mobile and desktop screens.
 - **Terminal Section Dividers**: Styled CLI separators (`cd ~/whoami`, `cd ~/skills`, etc.) marking major section transitions.
 - **Mobile-First & Touch Reactive**: Complete responsiveness across all device sizes (down to 320px screens) with `@media (hover: hover)` protection against sticky mobile touch states, auto-wrapping code lines, and touch-optimized navigation drawers.
-- **Resume Integration**: Direct PDF download link (`assets/Gaurav_Dulal_Resume.pdf`) embedded in navigation controls.
+- **CV Integration**: Direct PDF download link (`resume/Sirjan_Dulal_CV.pdf`, labeled `CV.pdf` / `Download CV`) embedded in navigation controls and `about.html`.
 - **Backend-less Contact System**: Web3Forms integration delivering direct user messages without exposing server endpoints or email addresses.
 - **Custom Themes & Audio**: Supports color themes (`green`, `amber`, `cyan`, `matrix`) and mechanical keyboard audio feedback.
 - **SEO & Social Meta**: Equipped with Open Graph, Twitter Cards, and a custom SVG terminal favicon.
@@ -55,7 +55,7 @@ Welcome to the official repository of my interactive, terminal-themed portfolio 
 │   ├── stats.js               # GitHub / LeetCode API sync & heatmap renderer
 │   └── typewriter.js          # Asynchronous typing effect utility
 ├── resume/
-│   └── Gaurav_Dulal_Resume.pdf# Downloadable resume document
+│   └── Sirjan_Dulal_CV.pdf     # Downloadable CV document
 ├── index.html                 # Main document markup
 └── README.md                  # Project documentation
 ```

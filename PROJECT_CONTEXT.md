@@ -1,52 +1,53 @@
 # Portfolio Context & Memory Handover
-**Repository:** D:\\Python\\Protfolio  
-**Live Site:** https://www.sirjan-dulal.com.np/  
-**User:** Gaurav Dulal (gyr0byte)  
-**Target:** University of Tübingen, Germany — MSc Machine Learning (2028 Cohort)  
-**Stack:** Vanilla HTML/CSS/JS (Terminal/Cyberpunk aesthetic), Cloudflare Workers (Wrangler)  
+**Repository:** `D:\Python\Protfolio`
+**Live Site:** https://www.sirjan-dulal.com.np/
+**Owner:** Sirjan Dulal (`gyr0byte`)
+**Positioning:** AI/ML Developer & Computing Student
+**Location:** Belbari, Morang, Nepal
+**Education:** BSc (Hons) Computing — Itahari International College (awarded by London Metropolitan University) · Sep 2025 – May 2028 (expected) · Year 2, Semester 1 · A grades in all five first-year modules
+**Focus:** Machine Learning, Deep Learning, NLP, Generative AI, RAG, and Agentic AI
+**Availability:** Open to remote AI/ML internships
+**LinkedIn:** https://www.linkedin.com/in/gaurav-dulal-gyrobyte/
+**GitHub:** https://github.com/gyr0byte
+**Email:** gqurav69@gmail.com
+**Stack:** Vanilla HTML5 / CSS3 / ES6+ JavaScript (terminal-inspired UI), Cloudflare Workers Static Assets (`wrangler.jsonc`)
 
 ---
 
-## 1. Selected Repositories (Ranked Order)
-1. **CodeRoast** (★ FLAGSHIP): AST + PyTorch LSTM + Savage LLM Roasts
-2. **OOP Purity Analyzer** (★ RESEARCH): 24-criterion quantitative evaluation framework powered by AST visitors
-3. **Text Emotion Classifier**: Stacking Ensemble NLP pipeline (TF-IDF + Classifiers + Streamlit)
-4. **ML-Foundations**: First-principles machine learning (45+ stars)
-5. **Generative-AI**: LangChain, RAG pipelines, and Tool-using AI Agents
-6. **Kundali-SYP**: Full-stack Vedic astrology platform (FastAPI, Swiss Ephemeris, Next.js)
+## 1. Completed in Phase 1 (Dec 2026)
+- **Identity Alignment:** Standardized professional name to **Sirjan Dulal** (`gyr0byte`), terminal prompt to `sirjan@gyr0byte:~$`, and updated positioning/SEO/JSON-LD (`index.html`, `about.html`, `js/boot.js`, `js/typewriter.js`, `js/cli.js`, `robots.txt`, `sitemap.xml`). Retained `gqurav69@gmail.com` and updated LinkedIn URL to `https://www.linkedin.com/in/gaurav-dulal-gyrobyte/`.
+- **Removed Outdated Claims & Personal Info:** Removed University of Tübingen / German master's plans, age & `calculateAge()` / birth date, ward-level location (`Belbari-2`), 2 AM / repetitive motto copy, inaccurate JSON-LD `worksFor` employment claim, placeholder PGP fingerprint, and unverified response-time guarantee.
+- **Removed Research Section & OOP Purity Analyzer:** Deleted `#research` section/nav/CSS, `assets/project-previews/oop-purity-analyzer.svg`, OOP Purity Analyzer cards/references across `index.html`, `about.html`, `js/cli.js`, and JSON-LD, plus CLI `research` commands/VFS directory/special cases. Updated contact subject presets to internship-aligned options. General OOP skill node and links in `js/skills-data.js` were preserved with an updated tooltip.
+- **Removed Anime Quotation Carousel:** Removed HTML panel, dedicated CSS, `animeQuotes` data, event handlers, and interval timer; simplified `.contact-form` to full width inside `.terminal-body`.
+- **Clarified `nvtop` Demo Telemetry:** Retained `nvtop` command and explicitly labeled all simulated GPU statistics and PyTorch training telemetry as demonstration data.
+- **Integrated Updated CV:** Replaced obsolete `resume/Gaurav_Dulal_Resume.pdf` with owner-provided `resume/Sirjan_Dulal_CV.pdf` and updated links across desktop/mobile nav (`CV.pdf` / `Download CV`), `about.html`, `js/cli.js`, and `README.md`.
+- **Deployment & Contact Housekeeping:** Updated Web3Forms redirect to `https://www.sirjan-dulal.com.np/?sent=true` and added `.assetsignore` so internal docs/config (`AGENTS.md`, `PROJECT_CONTEXT.md`, `README.md`, `wrangler.jsonc`, `.git/`, etc.) are excluded from Cloudflare Workers static asset uploads (deployment only; does not remove files from Git/GitHub).
 
 ---
 
-## 2. Completed Improvements (Oct 18, 2026)
-- **Issue 1 (Dynamic Age):** Replaced hardcoded age with dynamic calculateAge() (born ~2006, age 20 in 2026, auto-increments). Wired to #dynamicAge, whoami.txt, 
-esume.json, and CLI whoami.
-- **Issue 2 (GitHub Streak):** Replaced static streak with dynamic live sync and localStorage caching (233+ active streak baseline).
-- **Issue 4 (Dynamic Copyright):** Replaced hardcoded year with dynamic © 2025– in both index.html and bout.html.
-- **Issue 5 (Project Hierarchy):** Added .commit-card.featured styling (neon glow, gradient accent) and ★ FLAGSHIP / ★ RESEARCH badges.
-- **Issue 11 (Performance & Lazy Loading):** Preconnected to GitHub & contributions APIs; lazy-loaded 370-day contribution heatmap with IntersectionObserver; staggered reveal animations for project cards.
-- **Issue 14 (Light/Dark Theme):** Added toggleThemeMode() to nav buttons and CLI (theme light/theme green/theme dark). Supported zero-flash init script and comprehensive light theme variables.
-- **Issue 16 (GitHub Audit & Data Sync):** Added `★ 45 STARS · 8 FORKS` glowing badge (.featured-badge.stars) to `ML-Foundations` in `index.html`; synced `#stats` counter card fallback baselines to live data (233 streak, 3500 commits, 32 repos); synced `about.html` with canonical `OOP_Purity_Analyzer` link, stars callout, and added `Kundali-SYP` & `Generative-AI`; standardized Schema.org JSON-LD LinkedIn URLs.
-- **Issue 7 (Skills Neural Network Graph v2.0 & GenAI Stack):** Expanded skills directory tree and graph to 26 nodes with LangChain, RAG Pipelines, ChromaDB / Vector DBs, FastAPI, and Hugging Face; added 6-category interactive filter chips with canvas dimming/lighting; implemented full mobile touch support (touchstart/move/end); added dual-line project linkage hover tooltips.
+## 2. Planned Roadmap (Phases 2–7)
+- **Phase 2:** Hero and navigation layout refinement.
+- **Phase 3:** Full AI/ML project showcase restructuring (`CodeRoast`, `Kundali`, `FlyBot IoT`, `Emotion Classification Engine`, `PDF Question-Answering`, `Next Word Prediction`, `ML-Foundations`, `Generative AI Experiments`) and relocating **Physics Lab** to Other Engineering Projects.
+- **Phase 4:** Skills directory/graph alignment and dynamic CLI skills sync with `window.SKILLS_DATA`.
+- **Phase 5:** Education and certifications section design.
+- **Phase 6:** Comprehensive accessibility, mobile responsiveness, and performance fixes (e.g. `.chip-btn` collision, light-mode drawer/modal overrides, `var(--text)` bug, duplicate contributions API fetch, off-screen canvas throttling, `prefers-reduced-motion`).
+- **Phase 7:** Replace `assets/og-preview.png` (currently legacy `GAURAV_DULAL` 1024×1024 JPEG with `.png` extension; does not match `1200x630` OG metadata) and add missing project preview visuals; final deployment verification.
 
 ---
 
-## 3. Pending Improvement Backlog (from Site Audit)
-- **Issue 3:** Research Paper status badge update.
-- **Issue 6:** Project preview thumbnails/screenshots for top cards.
-- **Issue 8:** Contact form subject chip hover & selection animations.
-- **Issue 9:** Floating scroll-to-top button for long page (~8000px).
-- **Issue 15:** Blog / technical notes section for SEO & AI indexing.
-
----
-
-## 4. Key Files Reference
-- index.html: Main landing page (Terminal UI, boot sequence, git log cards, contact form)
-- bout.html: Clean text-based about page for crawlers & recruiters
-- css/variables.css: Color tokens, dark/matrix/light mode definitions
-- css/sections.css: Section layout, cards, badges, and responsive rules
-- css/terminal.css: Navigation bar, terminal window styling, and dots
-- js/main.js: Core app controller, theme toggling, age & copyright init
-- js/boot.js: Terminal boot sequence with live streak
-- js/stats.js: GitHub/LeetCode APIs, streak calculation, lazy heatmap
-- js/cli.js: Full in-browser Gyr0shell v2.6.0 CLI terminal emulator
-- js/animations.js: IntersectionObservers for scroll reveals
+## 3. Key Files Reference
+- `index.html`: Primary landing page (terminal UI, boot sequence, skills, projects, stats, contact form, Gyr0shell modal)
+- `about.html`: Standalone text-based profile page for crawlers & recruiters
+- `css/variables.css`: Color tokens and dark/amber/cyan/matrix/light theme definitions
+- `css/sections.css`: Section layouts, project showcase cards, badges, responsive rules
+- `css/terminal.css`: Navigation bar, terminal window chrome, traffic-light dots
+- `css/cli.css`: Floating CLI bar, Gyr0shell modal, autocomplete, `nvtop` styles
+- `js/main.js`: Core controller, theme toggling, scroll spy, contact form telemetry
+- `js/boot.js`: Terminal boot sequence and uptime badge
+- `js/typewriter.js`: Hero role switcher
+- `js/skills-data.js`: Single source of truth for skills tree and neural graph (7 categories, 76 skills)
+- `js/skills.js` / `js/skills-graph.js`: Directory tree renderer & Canvas neural skills graph visualizer
+- `js/stats.js`: GitHub/LeetCode live API sync, streak calculation, lazy heatmap
+- `js/cli.js`: Gyr0shell v2.6.0 CLI emulator, virtual filesystem, `nvtop` demo, ASCII Snake
+- `resume/Sirjan_Dulal_CV.pdf`: Current downloadable CV
+- `.assetsignore` / `wrangler.jsonc`: Cloudflare Workers static assets deployment config

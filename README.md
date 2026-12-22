@@ -1,101 +1,84 @@
-# Gyr0byte Portfolio (Terminal / CLI Edition)
+# Sirjan Dulal (gyr0byte) — AI/ML Portfolio (Terminal / CLI Edition)
 
-Welcome to the official repository of my interactive, terminal-themed portfolio website. This project combines a retro CLI aesthetic with modern web capabilities, real-time API integrations, lightweight canvas animations, and a responsive mobile-first design.
+Personal portfolio website for **Sirjan Dulal** (`gyr0byte`), AI/ML Developer & Computing Student focused on Machine Learning, Deep Learning, NLP, Generative AI, RAG, and Agentic AI. Built with vanilla HTML, CSS, and JavaScript using a terminal-inspired interface.
 
----
-
-## 🚀 Features
-
-- **Gyr0shell v2.6.0 Terminal Emulator**: Fully interactive modal CLI accessible via `Ctrl + ~`, floating input prompt, or terminal window controls. Supports commands like `neofetch`, `cowsay`, `whoami`, `theme`, `audio`, `clear`, and `sudo hire`.
-- **Live GitHub Integration**: Automatically fetches live commit streaks, total contributions, active repositories, and renders a 364-cell contribution matrix feed for `@gyr0byte`.
-- **LeetCode Stats Sync**: Pulls real-time problem-solving progress using a serverless API fetch.
-- **Hero Canvas Particle Network**: Interactive, lightweight canvas-rendered floating particle nodes with dynamic connection lines.
-- **Scroll Reveal Animations**: Smooth section reveals driven by `IntersectionObserver` with adaptive thresholds for mobile and desktop screens.
-- **Terminal Section Dividers**: Styled CLI separators (`cd ~/whoami`, `cd ~/skills`, etc.) marking major section transitions.
-- **Mobile-First & Touch Reactive**: Complete responsiveness across all device sizes (down to 320px screens) with `@media (hover: hover)` protection against sticky mobile touch states, auto-wrapping code lines, and touch-optimized navigation drawers.
-- **CV Integration**: Direct PDF download link (`resume/Sirjan_Dulal_CV.pdf`, labeled `CV.pdf` / `Download CV`) embedded in navigation controls and `about.html`.
-- **Backend-less Contact System**: Web3Forms integration delivering direct user messages without exposing server endpoints or email addresses.
-- **Custom Themes & Audio**: Supports color themes (`green`, `amber`, `cyan`, `matrix`) and mechanical keyboard audio feedback.
-- **SEO & Social Meta**: Equipped with Open Graph, Twitter Cards, and a custom SVG terminal favicon.
+Live site: https://www.sirjan-dulal.com.np/
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-- **Frontend**: Vanilla HTML5, Modern CSS3 (Variables, Flexbox, Grid), JavaScript (ES6+)
-- **APIs**: GitHub REST API, LeetCode Public API, Web3Forms
-- **Graphics**: HTML5 Canvas API (Particle system & Matrix digital rain)
-- **Design System**: Monospaced terminal UI with dark mode color schemes and neon accent glows
+- **Gyr0shell v2.6.0 Terminal Emulator**: Interactive modal CLI accessible via `Ctrl + ~`, floating input bar, or terminal window controls. Includes virtual filesystem navigation (`pwd`, `cd`, `ls`, `tree`, `cat`), tab/ghost autocomplete, `whoami`, `skills`, `projects`, `stats`, `contact`, `theme`, `audio`, `matrix`, `cowsay`, `sudo hire`, `play snake`, and a simulated `nvtop` GPU/training demo (clearly labeled as demonstration data).
+- **Skills Directory Tree & Neural Network Graph**: Shared single-source dataset (`js/skills-data.js`, 7 categories, 76 skills) powering both an expandable directory tree and an interactive Canvas graph visualizer with cluster filters and touch support.
+- **Live GitHub & LeetCode Integration**: Fetches commit streak, total contributions, repository count, LeetCode progress, and renders a lazy-loaded contribution heatmap for `@gyr0byte`.
+- **Hero Canvas Particle Network & Boot Sequence**: Lightweight terminal boot sequence, glitch title, role switcher, and canvas particle network.
+- **Dark / Light & Color Themes**: Supports `green` (default dark), `amber`, `cyan`, `matrix`, and `light` themes with zero-flash persistence.
+- **CV Integration**: Direct PDF link (`resume/Sirjan_Dulal_CV.pdf`, labeled `CV.pdf` / `Download CV`) embedded in navigation controls and `about.html`.
+- **Contact System**: Web3Forms-backed contact form with email copy button, internship-oriented subject preset chips, and live character/word/read-time telemetry.
+- **SEO & Social Metadata**: Semantic headings, Open Graph / Twitter metadata, Schema.org `Person` JSON-LD, standalone `about.html`, `robots.txt`, and `sitemap.xml`. *(Note: social preview image `assets/og-preview.png` update is scheduled for Phase 7.)*
 
 ---
 
-## 📂 Repository Structure
+## Tech Stack
 
-```
+- **Frontend**: Vanilla HTML5, CSS3 (Custom Properties, Flexbox, Grid), JavaScript (ES6+)
+- **APIs**: GitHub REST API, GitHub Contributions API, LeetCode Public API, Web3Forms
+- **Graphics & Audio**: HTML5 Canvas API, Web Audio API
+- **Hosting**: Cloudflare Workers Static Assets (`wrangler.jsonc` + `.assetsignore`)
+
+---
+
+## Repository Structure
+
+```text
+├── .assetsignore                # Excludes internal docs/config from Cloudflare static uploads
+├── AGENTS.md                    # Agent guidelines & handover pointer
+├── PROJECT_CONTEXT.md           # Project context & phased roadmap
+├── README.md                    # Project documentation
+├── index.html                   # Primary portfolio page
+├── about.html                   # Standalone crawler/recruiter profile page
+├── robots.txt                   # Crawler directives
+├── sitemap.xml                  # XML sitemap
+├── wrangler.jsonc               # Cloudflare Workers static assets config
 ├── assets/
-│   ├── favicon.svg             # Terminal prompt SVG favicon (>_)
-│   └── og-preview.png          # Social sharing preview banner
+│   ├── favicon.svg              # Terminal prompt SVG favicon (>_)
+│   ├── og-preview.png           # Social sharing preview (queued for Phase 7 replacement)
+│   └── project-previews/        # Architecture schematic SVGs for projects
 ├── css/
-│   ├── main.css                # Master stylesheet loader
-│   ├── variables.css           # CSS custom properties & color design tokens
-│   ├── reset.css               # Box-sizing resets, scrollbars, overflow guards
-│   ├── terminal.css           # Terminal window frames, navigation header, and dots
-│   ├── sections.css            # Section layouts, mobile media queries, section dividers
-│   └── cli.css                 # Terminal emulator modal, mobile drawer, toast notices
+│   ├── main.css                 # Master stylesheet importer
+│   ├── variables.css            # Design tokens & theme overrides
+│   ├── reset.css                # Base resets, scrollbars, CRT scanlines, cursor follower
+│   ├── terminal.css             # Navigation header & terminal window frames
+│   ├── sections.css             # Section layouts, project cards & responsive rules
+│   └── cli.css                  # Terminal modal, floating CLI bar, toast & nvtop styles
 ├── js/
-│   ├── animations.js          # IntersectionObserver scroll reveal engine
-│   ├── audio.js               # Web Audio API / mechanical keyboard sound generator
-│   ├── boot.js                # Hero boot sequence text animator
-│   ├── cli.js                 # Terminal command processor & modal logic
-│   ├── main.js                # Core app initialization & form submission handler
-│   ├── matrix.js              # Canvas digital rain animation
-│   ├── particles.js           # Hero canvas particle network system
-│   ├── projects.js            # Commit card project renderer
-│   ├── skills.js              # Expandable interactive directory tree
-│   ├── stats.js               # GitHub / LeetCode API sync & heatmap renderer
-│   └── typewriter.js          # Asynchronous typing effect utility
-├── resume/
-│   └── Sirjan_Dulal_CV.pdf     # Downloadable CV document
-├── index.html                 # Main document markup
-└── README.md                  # Project documentation
+│   ├── animations.js            # IntersectionObserver scroll reveal engine
+│   ├── audio.js                 # Web Audio API key click & ambient hum synthesizer
+│   ├── boot.js                  # Hero boot sequence & uptime badge
+│   ├── cli.js                   # Gyr0shell v2.6.0 emulator & virtual filesystem
+│   ├── main.js                  # App controller, themes, scroll spy & contact form UI
+│   ├── matrix.js                # Canvas Matrix digital rain effect
+│   ├── particles.js             # Hero canvas particle network
+│   ├── projects.js              # Project link interaction hooks
+│   ├── skills-data.js           # Single source of truth for skills tree & graph
+│   ├── skills.js                # Interactive skills directory tree renderer
+│   ├── skills-graph.js          # Interactive neural skill network graph visualizer
+│   ├── stats.js                 # GitHub / LeetCode API sync & heatmap renderer
+│   └── typewriter.js            # Hero role switcher typewriter effect
+└── resume/
+    └── Sirjan_Dulal_CV.pdf      # Downloadable CV document
 ```
 
 ---
 
-## ⚙️ Running Locally
+## Running Locally
 
-Because this project is built entirely with vanilla technologies, no build step or package manager is required.
+No build step or package manager is required.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/gyr0byte/Protfolio.git
-   cd Protfolio
-   ```
+```bash
+git clone https://github.com/gyr0byte/Protfolio.git
+cd Protfolio
+npx --yes serve -l 8080 .
+```
 
-2. **Launch a local server:**
-   - Using Python 3:
-     ```bash
-     python -m http.server 8000
-     ```
-   - Using Node.js / `npx`:
-     ```bash
-     npx serve .
-     ```
-
-3. **Open in your browser:**
-   ```
-   http://localhost:8000
-   ```
-
----
-
-## 🔑 Contact Form Setup
-
-To receive messages from the contact form directly in your inbox:
-1. Obtain an access key from [Web3Forms](https://web3forms.com).
-2. Update the `access_key` hidden field in `index.html`:
-   ```html
-   <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-   ```
-
----
+Then open `http://localhost:8080` in your browser.

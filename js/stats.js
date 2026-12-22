@@ -1,325 +1,634 @@
-// Real-Time GitHub Stats, LeetCode Stats & Live Contribution Heatmap
-// APIs:
-//   - api.github.com/users/gyr0byte (profile: repos, followers)
-//   - github-contributions-api.jogruber.de/v4/gyr0byte?y=last (contribution graph)
-//   - alfa-leetcode-api.onrender.com/gyr0byte/solved (leetcode problems solved)
+// Validated GitHub & LeetCode Activity Engine (Single-Flight, Zero Fabricated Fallbacks)
+// Sources (each requested at most once per page load unless explicitly retried):
+//   - https://api.github.com/users/gyr0byte
+//   - https://github-contributions-api.jogruber.de/v4/gyr0byte?y=last
+//   - https://alfa-leetcode-api.onrender.com/gyr0byte/solved
+(function(global) {
+    'use strict';
 
-const GH_USERNAME = 'gyr0byte';
-const LC_USERNAME = 'gyr0byte';
-let animatedCounters = false;
-
-// ─── Terminal Progress Bar Builder ─────────────────────────────────
-function buildProgressBar(filled, total = 20) {
-    const count = Math.min(total, Math.round(filled));
-    const empty = total - count;
-    return '[' + '█'.repeat(count) + '░'.repeat(empty) + ']';
-}
-
-// ─── Main Data Fetcher ─────────────────────────────────────────────
-async function fetchAllGitHubData() {
-    const statusBadge = document.getElementById('apiStatusBadge');
-
-    try {
-        // Run all API calls in parallel
-        const [profileData, contribData, leetcodeData] = await Promise.allSettled([
-            fetchGitHubProfile(),
-            fetchContributionGraph(),
-            fetchLeetCodeStats()
-        ]);
-
-        // ── GitHub Contributions ───────────────────────────────────
-        if (contribData.status === 'fulfilled' && contribData.value) {
-            const { totalContribs, currentStreak, longestStreak } = computeStatsFromContribs(contribData.value);
-
-            // Save live current streak globally & update hero section boot line
-            window.liveCurrentStreak = currentStreak;
-            try {
-                localStorage.setItem('cached_gh_streak', currentStreak);
-            } catch (e) {}
-            const heroStreak = document.getElementById('heroStreakVal');
-            if (heroStreak) {
-                heroStreak.textContent = `${currentStreak} days and counting...`;
-            }
-
-            // Update Section 6 counter card targets
-            setCounterTarget(0, currentStreak);
-            setCounterTarget(1, totalContribs);
-
-            // Update Section 2 (whoami) progress bars
-            const streakBar = document.getElementById('whoamiStreakBar');
-            const streakVal = document.getElementById('whoamiStreakVal');
-            const commitsBar = document.getElementById('whoamiCommitsBar');
-            const commitsVal = document.getElementById('whoamiCommitsVal');
-
-            if (streakBar && streakVal) {
-                streakBar.textContent = buildProgressBar(20); // full bar for active streak
-                streakVal.textContent = `${currentStreak} days`;
-            }
-            if (commitsBar && commitsVal) {
-                // Scale bar: assume 3000 as "full" for visual purposes
-                const commitFill = Math.round((totalContribs / 3000) * 20);
-                commitsBar.textContent = buildProgressBar(commitFill);
-                commitsVal.textContent = `${totalContribs}+`;
-            }
-
-            console.log(`[GitHub Live] Streak: ${currentStreak}, Commits: ${totalContribs}, Longest: ${longestStreak}`);
-        }
-
-        // ── GitHub Profile ─────────────────────────────────────────
-        if (profileData.status === 'fulfilled' && profileData.value) {
-            window.livePublicRepos = profileData.value.public_repos;
-            setCounterTarget(2, profileData.value.public_repos);
-        }
-
-        // ── LeetCode Stats ─────────────────────────────────────────
-        if (leetcodeData.status === 'fulfilled' && leetcodeData.value) {
-            const lc = leetcodeData.value;
-            const lcBar = document.getElementById('whoamiLeetcodeBar');
-            const lcVal = document.getElementById('whoamiLeetcodeVal');
-
-            if (lcBar && lcVal) {
-                // Scale bar: assume 200 as "full" for visual purposes
-                const lcFill = Math.round((lc.solvedProblem / 200) * 20);
-                lcBar.textContent = buildProgressBar(lcFill);
-                lcVal.textContent = `${lc.solvedProblem} solved (E:${lc.easySolved} M:${lc.mediumSolved} H:${lc.hardSolved})`;
-            }
-
-            console.log(`[LeetCode Live] Solved: ${lc.solvedProblem} (E:${lc.easySolved} M:${lc.mediumSolved} H:${lc.hardSolved})`);
-        } else {
-            // Fallback for LeetCode if API is down
-            const lcBar = document.getElementById('whoamiLeetcodeBar');
-            const lcVal = document.getElementById('whoamiLeetcodeVal');
-            if (lcBar) lcBar.textContent = buildProgressBar(7);
-            if (lcVal) lcVal.textContent = '66+ solved (cached)';
-        }
-
-        // Mark API as connected
-        if (statusBadge) {
-            statusBadge.innerHTML = '<span class="pulse-dot" style="display:inline-block;vertical-align:middle;margin-right:4px;"></span> LIVE · DATA SYNCED';
-            statusBadge.style.borderColor = 'var(--terminal-green)';
-            statusBadge.style.color = 'var(--terminal-green)';
-        }
-
-        console.log('[GitHub Live] All data synced successfully.');
-
-    } catch (err) {
-        console.warn('[GitHub Live] API error, using fallback values:', err.message);
-        applyFallbackBars();
-        if (statusBadge) {
-            statusBadge.textContent = '⚠ OFFLINE · CACHED DATA';
-            statusBadge.style.borderColor = 'var(--amber-yellow)';
-            statusBadge.style.color = 'var(--amber-yellow)';
-        }
-    }
-}
-
-// ─── Fallback for Whoami Bars When All APIs Fail ───────────────────
-function applyFallbackBars() {
-    const cachedStreak = (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
-    const map = {
-        whoamiStreakBar: buildProgressBar(20),
-        whoamiStreakVal: `${cachedStreak} days (cached)`,
-        whoamiCommitsBar: buildProgressBar(17),
-        whoamiCommitsVal: '3700+ (cached)',
-        whoamiLeetcodeBar: buildProgressBar(7),
-        whoamiLeetcodeVal: '66+ solved (cached)',
+    const GH_USERNAME = 'gyr0byte';
+    const LC_USERNAME = 'gyr0byte';
+    const CACHE_KEY = 'portfolio_activity_cache_v2';
+    const REQUEST_TIMEOUT_MS = 8000;
+    const DEFAULT_ENDPOINTS = {
+        profile: `https://api.github.com/users/${GH_USERNAME}`,
+        contributions: `https://github-contributions-api.jogruber.de/v4/${GH_USERNAME}?y=last`,
+        leetcode: `https://alfa-leetcode-api.onrender.com/${LC_USERNAME}/solved`
     };
 
-    for (const [id, val] of Object.entries(map)) {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-    }
-}
+    const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+    const DAY_MS = 86400000;
 
-// ─── GitHub User Profile ───────────────────────────────────────────
-async function fetchGitHubProfile() {
-    const res = await fetch(`https://api.github.com/users/${GH_USERNAME}`);
-    if (!res.ok) throw new Error(`Profile API ${res.status}`);
-    return await res.json();
-}
+    let inFlightPromise = null;
+    const activeCounterFrames = new Map();
 
-// ─── Contribution Graph (jogruber API — verified working) ──────────
-async function fetchContributionGraph() {
-    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${GH_USERNAME}?y=last`);
-    if (!res.ok) throw new Error(`Contributions API ${res.status}`);
-    const data = await res.json();
-    return data.contributions || [];
-}
+    const state = {
+        overallStatus: 'loading', // 'loading' | 'live' | 'partial' | 'cached' | 'unavailable'
+        profile: { status: 'loading', data: null, fetchedAt: null, error: null },
+        contributions: { status: 'loading', data: null, stats: null, fetchedAt: null, error: null },
+        leetcode: { status: 'loading', data: null, fetchedAt: null, error: null }
+    };
 
-// ─── LeetCode Stats (alfa-leetcode-api — verified working) ────────
-async function fetchLeetCodeStats() {
-    const res = await fetch(`https://alfa-leetcode-api.onrender.com/${LC_USERNAME}/solved`);
-    if (!res.ok) throw new Error(`LeetCode API ${res.status}`);
-    return await res.json();
-}
-
-// ─── Compute Real Stats from Contribution Data ────────────────────
-function computeStatsFromContribs(contributions) {
-    let totalContribs = 0;
-    let currentStreak = 0;
-    let longestStreak = 0;
-    let tempStreak = 0;
-
-    contributions.forEach(day => {
-        totalContribs += day.count;
-    });
-
-    // Current streak: walk backwards from today
-    const today = new Date().toISOString().split('T')[0];
-    const reversed = [...contributions].reverse();
-
-    let startedCounting = false;
-    for (const day of reversed) {
-        if (!startedCounting) {
-            if (day.date === today && day.count === 0) continue;
-            if (day.count > 0) {
-                startedCounting = true;
-                currentStreak = 1;
-            } else {
-                break;
-            }
-        } else {
-            if (day.count > 0) {
-                currentStreak++;
-            } else {
-                break;
-            }
+    function getEndpoints() {
+        if (global.__ACTIVITY_ENDPOINTS__ && typeof global.__ACTIVITY_ENDPOINTS__ === 'object') {
+            return Object.assign({}, DEFAULT_ENDPOINTS, global.__ACTIVITY_ENDPOINTS__);
         }
+        return DEFAULT_ENDPOINTS;
     }
 
-    // Longest streak
-    contributions.forEach(day => {
-        if (day.count > 0) {
-            tempStreak++;
-            longestStreak = Math.max(longestStreak, tempStreak);
-        } else {
-            tempStreak = 0;
+    function prefersReducedMotion() {
+        return typeof global.matchMedia === 'function' &&
+            global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function parseUtcDayMs(dateStr) {
+        if (typeof dateStr !== 'string' || !ISO_DATE_RE.test(dateStr)) return NaN;
+        const parts = dateStr.split('-').map(Number);
+        const ms = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        const d = new Date(ms);
+        if (
+            d.getUTCFullYear() !== parts[0] ||
+            d.getUTCMonth() !== parts[1] - 1 ||
+            d.getUTCDate() !== parts[2]
+        ) {
+            return NaN;
         }
-    });
-
-    return { totalContribs, currentStreak, longestStreak };
-}
-
-// ─── Set Counter Card Target by Index ──────────────────────────────
-function setCounterTarget(index, value) {
-    const cards = document.querySelectorAll('.counter-val');
-    if (cards[index]) {
-        cards[index].setAttribute('data-target', value);
+        return ms;
     }
-}
 
-// ─── Animate Counters on Scroll ────────────────────────────────────
-function animateCounters() {
-    const counterCards = document.querySelectorAll('.counter-val');
-    counterCards.forEach(card => {
-        const target = parseInt(card.getAttribute('data-target')) || 0;
-        let current = 0;
-        const duration = 1200;
-        const steps = 50;
-        const increment = Math.max(1, Math.ceil(target / steps));
-        const interval = duration / steps;
+    function toUtcDateStr(dateOrMs) {
+        const d = typeof dateOrMs === 'number' ? new Date(dateOrMs) : dateOrMs;
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
 
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                card.textContent = target + (target >= 10 ? '+' : '');
-                clearInterval(timer);
-            } else {
-                card.textContent = current;
+    function formatTimestamp(isoStr) {
+        if (!isoStr) return '';
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return '';
+        return `${d.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+    }
+
+    function formatDateRange(startStr, endStr) {
+        if (!startStr || !endStr) return 'rolling 12-month window';
+        return `${startStr} to ${endStr}`;
+    }
+
+    function isNonNegInt(val) {
+        return typeof val === 'number' && Number.isInteger(val) && val >= 0;
+    }
+
+    // ─── Strict API Validators ────────────────────────────────────────────
+    function validateGitHubProfile(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+            throw new Error('Malformed GitHub profile payload');
+        }
+        if (!isNonNegInt(raw.public_repos)) {
+            throw new Error('Invalid public_repos field');
+        }
+        return {
+            public_repos: raw.public_repos
+        };
+    }
+
+    function validateContributionsPayload(raw) {
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.contributions)) {
+            throw new Error('Malformed contributions payload');
+        }
+        if (raw.contributions.length === 0) {
+            throw new Error('Empty contributions array');
+        }
+
+        const byDate = new Map();
+        for (const item of raw.contributions) {
+            if (!item || typeof item !== 'object') {
+                throw new Error('Invalid contribution entry');
             }
-        }, interval);
-    });
-}
-
-function initStatsObserver() {
-    const statsSection = document.getElementById('stats');
-    if (!statsSection) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !animatedCounters) {
-                animatedCounters = true;
-                animateCounters();
+            const ms = parseUtcDayMs(item.date);
+            if (Number.isNaN(ms)) {
+                throw new Error(`Invalid contribution date: ${item.date}`);
             }
-        });
-    }, { threshold: 0.3 });
-
-    observer.observe(statsSection);
-}
-
-// ─── Live Contribution Heatmap Renderer ────────────────────────────
-async function generateContributionHeatmap() {
-    const heatmapGrid = document.getElementById('heatmapGrid');
-    if (!heatmapGrid) return;
-
-    let liveLoaded = false;
-
-    try {
-        const contributions = await fetchContributionGraph();
-
-        if (contributions.length > 0) {
-            heatmapGrid.innerHTML = '';
-
-            // Pad to align grid to start on a Sunday (GitHub style)
-            const firstDate = new Date(contributions[0].date);
-            const startDayOfWeek = firstDate.getDay();
-            for (let i = 0; i < startDayOfWeek; i++) {
-                const empty = document.createElement('div');
-                empty.className = 'cell lvl-0';
-                empty.style.opacity = '0.3';
-                heatmapGrid.appendChild(empty);
+            if (!isNonNegInt(item.count)) {
+                throw new Error(`Invalid contribution count on ${item.date}`);
             }
-
-            contributions.forEach(day => {
-                const cell = document.createElement('div');
-                cell.className = `cell lvl-${day.level}`;
-                cell.title = `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`;
-                heatmapGrid.appendChild(cell);
+            if (!isNonNegInt(item.level) || item.level > 4) {
+                throw new Error(`Invalid contribution level on ${item.date}`);
+            }
+            // Deduplicate by keeping the most recent valid entry for a date
+            byDate.set(item.date, {
+                date: item.date,
+                count: item.count,
+                level: item.level
             });
-
-            liveLoaded = true;
-            console.log(`[GitHub Heatmap] Rendered ${contributions.length} days of live data.`);
         }
-    } catch (e) {
-        console.warn('[GitHub Heatmap] API unavailable, generating fallback:', e.message);
+
+        return Array.from(byDate.values()).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     }
 
-    // Fallback: simulated heatmap
-    if (!liveLoaded) {
-        heatmapGrid.innerHTML = '';
-        for (let i = 0; i < 371; i++) {
-            const cell = document.createElement('div');
-            const rand = Math.random();
-            let lvl = 'lvl-0';
-            if (rand > 0.85) lvl = 'lvl-4';
-            else if (rand > 0.7) lvl = 'lvl-3';
-            else if (rand > 0.5) lvl = 'lvl-2';
-            else if (rand > 0.3) lvl = 'lvl-1';
-            cell.className = `cell ${lvl}`;
-            cell.title = 'Simulated data (API offline)';
-            heatmapGrid.appendChild(cell);
+    function validateLeetCodePayload(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+            throw new Error('Malformed LeetCode payload');
         }
-    }
-}
-// ─── Heatmap Intersection Observer for Lazy Rendering ─────────────
-let heatmapRendered = false;
-function initHeatmapObserver() {
-    const statsSection = document.getElementById('stats');
-    if (!statsSection) {
-        generateContributionHeatmap();
-        return;
+        if (
+            !isNonNegInt(raw.solvedProblem) ||
+            !isNonNegInt(raw.easySolved) ||
+            !isNonNegInt(raw.mediumSolved) ||
+            !isNonNegInt(raw.hardSolved)
+        ) {
+            throw new Error('Invalid LeetCode solved counts');
+        }
+        return {
+            solvedProblem: raw.solvedProblem,
+            easySolved: raw.easySolved,
+            mediumSolved: raw.mediumSolved,
+            hardSolved: raw.hardSolved
+        };
     }
 
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !heatmapRendered) {
-                heatmapRendered = true;
-                generateContributionHeatmap();
-                obs.disconnect();
+    // ─── Accurate UTC Streak & Window Computation ─────────────────────────
+    function computeContributionStats(contributions, referenceDateUtc) {
+        if (!Array.isArray(contributions) || contributions.length === 0) {
+            return {
+                totalContributions: 0,
+                currentStreak: 0,
+                longestStreak: 0,
+                rangeStart: null,
+                rangeEnd: null,
+                daysCount: 0
+            };
+        }
+
+        // Normalize ordering & deduplicate in case called directly in tests
+        const byDate = new Map();
+        for (const entry of contributions) {
+            if (!entry || Number.isNaN(parseUtcDayMs(entry.date)) || !isNonNegInt(entry.count)) continue;
+            byDate.set(entry.date, {
+                date: entry.date,
+                count: entry.count,
+                level: isNonNegInt(entry.level) && entry.level <= 4 ? entry.level : 0
+            });
+        }
+        const sorted = Array.from(byDate.values()).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+        if (sorted.length === 0) {
+            return {
+                totalContributions: 0,
+                currentStreak: 0,
+                longestStreak: 0,
+                rangeStart: null,
+                rangeEnd: null,
+                daysCount: 0
+            };
+        }
+
+        let totalContributions = 0;
+        let longestStreak = 0;
+        let runningStreak = 0;
+        let prevMs = null;
+
+        for (const day of sorted) {
+            totalContributions += day.count;
+            const curMs = parseUtcDayMs(day.date);
+            if (day.count > 0) {
+                if (prevMs !== null && Math.round((curMs - prevMs) / DAY_MS) === 1) {
+                    runningStreak += 1;
+                } else {
+                    runningStreak = 1;
+                }
+                if (runningStreak > longestStreak) longestStreak = runningStreak;
+                prevMs = curMs;
+            } else {
+                runningStreak = 0;
+                prevMs = curMs;
             }
-        });
-    }, { rootMargin: '300px' });
+        }
 
-    observer.observe(statsSection);
-}
+        const refMs = typeof referenceDateUtc === 'string' && !Number.isNaN(parseUtcDayMs(referenceDateUtc))
+            ? parseUtcDayMs(referenceDateUtc)
+            : parseUtcDayMs(toUtcDateStr(new Date()));
 
+        const todayStr = toUtcDateStr(refMs);
+        const yesterdayStr = toUtcDateStr(refMs - DAY_MS);
+
+        const todayCount = byDate.has(todayStr) ? byDate.get(todayStr).count : 0;
+        const yesterdayCount = byDate.has(yesterdayStr) ? byDate.get(yesterdayStr).count : 0;
+
+        let currentStreak = 0;
+        let cursorMs = null;
+        if (todayCount > 0) {
+            cursorMs = refMs;
+        } else if (yesterdayCount > 0) {
+            cursorMs = refMs - DAY_MS;
+        }
+
+        if (cursorMs !== null) {
+            while (true) {
+                const key = toUtcDateStr(cursorMs);
+                const rec = byDate.get(key);
+                if (rec && rec.count > 0) {
+                    currentStreak += 1;
+                    cursorMs -= DAY_MS;
+                } else {
+                    break;
+                }
+            }
+        }
+
+        return {
+            totalContributions,
+            currentStreak,
+            longestStreak,
+            rangeStart: sorted[0].date,
+            rangeEnd: sorted[sorted.length - 1].date,
+            daysCount: sorted.length
+        };
+    }
+
+    // ─── Honest Local Cache (Valid Responses Only) ────────────────────────
+    function readCache() {
+        try {
+            if (typeof localStorage === 'undefined') return {};
+            const raw = localStorage.getItem(CACHE_KEY);
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function writeCache(cacheObj) {
+        try {
+            if (typeof localStorage === 'undefined') return;
+            localStorage.setItem(CACHE_KEY, JSON.stringify(cacheObj));
+        } catch (e) {}
+    }
+
+    function getValidCachedEntry(cache, key, validator) {
+        const entry = cache && cache[key];
+        if (!entry || typeof entry !== 'object' || !entry.fetchedAt || Number.isNaN(new Date(entry.fetchedAt).getTime())) {
+            return null;
+        }
+        try {
+            const data = validator(entry.data);
+            return { data, fetchedAt: entry.fetchedAt };
+        } catch (e) {
+            return null;
+        }
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs = REQUEST_TIMEOUT_MS) {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        try {
+            const opts = controller ? { signal: controller.signal } : {};
+            const res = await fetch(url, opts);
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+            return await res.json();
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+    }
+
+    function computeOverallStatus() {
+        const statuses = [state.profile.status, state.contributions.status, state.leetcode.status];
+        const liveCount = statuses.filter(s => s === 'live').length;
+        const cachedCount = statuses.filter(s => s === 'cached').length;
+        if (liveCount === 3) return 'live';
+        if (liveCount > 0) return 'partial';
+        if (cachedCount > 0) return 'cached';
+        return 'unavailable';
+    }
+
+    function setSourceState(key, status, data, fetchedAt, error) {
+        state[key].status = status;
+        state[key].data = data;
+        state[key].fetchedAt = fetchedAt;
+        state[key].error = error || null;
+        if (key === 'contributions') {
+            state.contributions.stats = data ? computeContributionStats(data) : null;
+        }
+    }
+
+    // ─── Single-Flight Loader ─────────────────────────────────────────────
+    async function loadActivityData(options) {
+        const force = Boolean(options && options.force);
+        if (inFlightPromise && !force) {
+            return inFlightPromise;
+        }
+
+        const endpoints = getEndpoints();
+        const existingCache = readCache();
+        const nextCache = Object.assign({}, existingCache);
+
+        state.overallStatus = 'loading';
+        if (typeof document !== 'undefined') renderActivityUI();
+
+        const task = (async () => {
+            const [profileRes, contribRes, leetcodeRes] = await Promise.allSettled([
+                fetchJsonWithTimeout(endpoints.profile).then(validateGitHubProfile),
+                fetchJsonWithTimeout(endpoints.contributions).then(validateContributionsPayload),
+                fetchJsonWithTimeout(endpoints.leetcode).then(validateLeetCodePayload)
+            ]);
+
+            const nowIso = new Date().toISOString();
+
+            const resolveSource = (key, res, validator) => {
+                if (res.status === 'fulfilled') {
+                    setSourceState(key, 'live', res.value, nowIso, null);
+                    nextCache[key] = {
+                        data: key === 'contributions' ? { contributions: res.value } : res.value,
+                        fetchedAt: nowIso
+                    };
+                } else {
+                    const cachedValidator = key === 'contributions'
+                        ? validateContributionsPayload
+                        : validator;
+                    const cached = getValidCachedEntry(existingCache, key, cachedValidator);
+                    if (cached) {
+                        setSourceState(key, 'cached', cached.data, cached.fetchedAt, res.reason ? String(res.reason.message || res.reason) : 'Request failed');
+                    } else {
+                        setSourceState(key, 'unavailable', null, null, res.reason ? String(res.reason.message || res.reason) : 'Request failed');
+                    }
+                }
+            };
+
+            resolveSource('profile', profileRes, validateGitHubProfile);
+            resolveSource('contributions', contribRes, validateContributionsPayload);
+            resolveSource('leetcode', leetcodeRes, validateLeetCodePayload);
+
+            writeCache(nextCache);
+            state.overallStatus = computeOverallStatus();
+
+            if (typeof document !== 'undefined') {
+                renderActivityUI();
+                try {
+                    global.dispatchEvent(new CustomEvent('portfolio:activity-updated', { detail: state }));
+                } catch (e) {}
+            }
+            return state;
+        })();
+
+        inFlightPromise = task;
+        try {
+            return await task;
+        } finally {
+            if (inFlightPromise === task) {
+                inFlightPromise = null;
+            }
+        }
+    }
+
+    // ─── Non-Racing Accessible Counter Rendering ──────────────────────────
+    function renderCounterValue(el, targetValue, suffix) {
+        if (!el) return;
+        const id = el.id || el.dataset.counterKey || String(Math.random());
+        if (activeCounterFrames.has(id)) {
+            cancelAnimationFrame(activeCounterFrames.get(id));
+            activeCounterFrames.delete(id);
+        }
+
+        if (targetValue === null || targetValue === undefined) {
+            el.textContent = '—';
+            el.removeAttribute('data-target');
+            return;
+        }
+
+        el.setAttribute('data-target', String(targetValue));
+        const finalText = `${targetValue.toLocaleString()}${suffix || ''}`;
+        if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+            el.textContent = finalText;
+            return;
+        }
+
+        const start = performance.now();
+        const duration = 650;
+        const step = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(targetValue * eased);
+            if (progress < 1) {
+                el.textContent = `${current.toLocaleString()}${suffix || ''}`;
+                activeCounterFrames.set(id, requestAnimationFrame(step));
+            } else {
+                el.textContent = finalText;
+                activeCounterFrames.delete(id);
+            }
+        };
+        activeCounterFrames.set(id, requestAnimationFrame(step));
+    }
+
+    function formatSourceSuffix(status, fetchedAt) {
+        if (status === 'live') return '';
+        if (status === 'cached') {
+            const ts = formatTimestamp(fetchedAt);
+            return ts ? ` (cached ${ts})` : ' (cached)';
+        }
+        return '';
+    }
+
+    function renderHeatmapFromState() {
+        const heatmapGrid = document.getElementById('heatmapGrid');
+        if (!heatmapGrid) return;
+
+        heatmapGrid.innerHTML = '';
+        const contrib = state.contributions;
+
+        if (!contrib.data || !contrib.stats) {
+            const msg = document.createElement('div');
+            msg.className = 'heatmap-empty-state';
+            msg.textContent = contrib.status === 'loading'
+                ? 'Loading GitHub contribution activity...'
+                : 'Contribution graph unavailable — GitHub contributions API could not be reached and no valid cached data is stored.';
+            heatmapGrid.appendChild(msg);
+            return;
+        }
+
+        const days = contrib.data;
+        const firstMs = parseUtcDayMs(days[0].date);
+        const startDayOfWeek = new Date(firstMs).getUTCDay();
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < startDayOfWeek; i++) {
+            const pad = document.createElement('span');
+            pad.className = 'cell cell-pad';
+            pad.setAttribute('aria-hidden', 'true');
+            fragment.appendChild(pad);
+        }
+
+        for (const day of days) {
+            const cell = document.createElement('span');
+            cell.className = `cell lvl-${day.level}`;
+            cell.title = `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`;
+            fragment.appendChild(cell);
+        }
+
+        heatmapGrid.appendChild(fragment);
+        heatmapGrid.setAttribute(
+            'aria-label',
+            `GitHub contribution heatmap from ${contrib.stats.rangeStart} to ${contrib.stats.rangeEnd}: ${contrib.stats.totalContributions.toLocaleString()} contributions across ${contrib.stats.daysCount} days.`
+        );
+    }
+
+    function renderActivityUI() {
+        if (typeof document === 'undefined') return;
+
+        // 1. Hero streak summary
+        const heroStreak = document.getElementById('heroStreakVal');
+        if (heroStreak) {
+            if (state.contributions.stats) {
+                const s = state.contributions.stats;
+                const tag = state.contributions.status === 'cached' ? ' (cached)' : '';
+                heroStreak.textContent = `${s.currentStreak} day${s.currentStreak === 1 ? '' : 's'}${tag}`;
+            } else if (state.contributions.status === 'loading') {
+                heroStreak.textContent = 'loading...';
+            } else {
+                heroStreak.textContent = 'unavailable';
+            }
+        }
+
+        // 2. Whoami honest telemetry values (no arbitrary progress bars)
+        const whoamiStreakVal = document.getElementById('whoamiStreakVal');
+        const whoamiContribsVal = document.getElementById('whoamiContribsVal');
+        const whoamiLeetcodeVal = document.getElementById('whoamiLeetcodeVal');
+
+        if (whoamiStreakVal) {
+            if (state.contributions.stats) {
+                const s = state.contributions.stats;
+                whoamiStreakVal.textContent = `${s.currentStreak} day${s.currentStreak === 1 ? '' : 's'} (longest in window: ${s.longestStreak}d)${formatSourceSuffix(state.contributions.status, state.contributions.fetchedAt)}`;
+            } else {
+                whoamiStreakVal.textContent = state.contributions.status === 'loading' ? 'loading...' : 'Unavailable';
+            }
+        }
+
+        if (whoamiContribsVal) {
+            if (state.contributions.stats) {
+                const s = state.contributions.stats;
+                whoamiContribsVal.textContent = `${s.totalContributions.toLocaleString()} (${formatDateRange(s.rangeStart, s.rangeEnd)})${formatSourceSuffix(state.contributions.status, state.contributions.fetchedAt)}`;
+            } else {
+                whoamiContribsVal.textContent = state.contributions.status === 'loading' ? 'loading...' : 'Unavailable';
+            }
+        }
+
+        if (whoamiLeetcodeVal) {
+            if (state.leetcode.data) {
+                const lc = state.leetcode.data;
+                whoamiLeetcodeVal.textContent = `${lc.solvedProblem} solved (E:${lc.easySolved} M:${lc.mediumSolved} H:${lc.hardSolved})${formatSourceSuffix(state.leetcode.status, state.leetcode.fetchedAt)}`;
+            } else {
+                whoamiLeetcodeVal.textContent = state.leetcode.status === 'loading' ? 'loading...' : 'Unavailable';
+            }
+        }
+
+        // 3. Stats section metric cards (exact values, no fabricated fallback, no arbitrary bars)
+        const statStreakEl = document.getElementById('statStreakVal');
+        const statContribsEl = document.getElementById('statContribsVal');
+        const statReposEl = document.getElementById('statReposVal');
+        const statStreakMeta = document.getElementById('statStreakMeta');
+        const statContribsRange = document.getElementById('statContribsRange');
+        const statReposMeta = document.getElementById('statReposMeta');
+
+        if (state.contributions.stats) {
+            renderCounterValue(statStreakEl, state.contributions.stats.currentStreak, '');
+            renderCounterValue(statContribsEl, state.contributions.stats.totalContributions, '');
+            if (statStreakMeta) {
+                statStreakMeta.textContent = state.contributions.status === 'cached'
+                    ? 'days active (cached)'
+                    : 'consecutive active days';
+            }
+            if (statContribsRange) {
+                const range = formatDateRange(state.contributions.stats.rangeStart, state.contributions.stats.rangeEnd);
+                statContribsRange.textContent = state.contributions.status === 'cached'
+                    ? `${range} (cached)`
+                    : range;
+            }
+        } else {
+            renderCounterValue(statStreakEl, null, '');
+            renderCounterValue(statContribsEl, null, '');
+            const label = state.contributions.status === 'loading' ? 'loading...' : 'unavailable';
+            if (statStreakMeta) statStreakMeta.textContent = label;
+            if (statContribsRange) statContribsRange.textContent = label;
+        }
+
+        if (state.profile.data) {
+            renderCounterValue(statReposEl, state.profile.data.public_repos, '');
+            if (statReposMeta) {
+                statReposMeta.textContent = state.profile.status === 'cached'
+                    ? 'public on GitHub (cached)'
+                    : 'public on GitHub';
+            }
+        } else {
+            renderCounterValue(statReposEl, null, '');
+            if (statReposMeta) {
+                statReposMeta.textContent = state.profile.status === 'loading' ? 'loading...' : 'unavailable';
+            }
+        }
+
+        // 4. Honest overall sync status badge & timestamp
+        const badge = document.getElementById('apiStatusBadge');
+        const syncMeta = document.getElementById('activitySyncMeta');
+        const retryBtn = document.getElementById('btnRetryStats');
+
+        if (badge) {
+            badge.className = `api-status-badge status-${state.overallStatus}`;
+            if (state.overallStatus === 'loading') badge.textContent = '[Syncing APIs...]';
+            else if (state.overallStatus === 'live') badge.textContent = '[LIVE · ALL 3 SOURCES SYNCED]';
+            else if (state.overallStatus === 'partial') badge.textContent = '[PARTIAL · SOME SOURCES UNAVAILABLE OR CACHED]';
+            else if (state.overallStatus === 'cached') badge.textContent = '[OFFLINE · VALID CACHED DATA]';
+            else badge.textContent = '[UNAVAILABLE · NO CACHED DATA]';
+        }
+
+        if (syncMeta) {
+            const parts = [
+                `Profile: ${state.profile.status}`,
+                `Contributions: ${state.contributions.status}`,
+                `LeetCode: ${state.leetcode.status}`
+            ];
+            const timestamps = [state.profile.fetchedAt, state.contributions.fetchedAt, state.leetcode.fetchedAt].filter(Boolean).sort();
+            if (timestamps.length > 0) {
+                parts.push(`Last successful fetch: ${formatTimestamp(timestamps[timestamps.length - 1])}`);
+            }
+            syncMeta.textContent = parts.join(' · ');
+        }
+
+        if (retryBtn) {
+            retryBtn.hidden = state.overallStatus === 'live' || state.overallStatus === 'loading';
+            retryBtn.disabled = state.overallStatus === 'loading';
+        }
+
+        // 5. Heatmap (reuses the single fetched contributions array)
+        renderHeatmapFromState();
+    }
+
+    const utils = {
+        parseUtcDayMs,
+        toUtcDateStr,
+        formatTimestamp,
+        validateGitHubProfile,
+        validateContributionsPayload,
+        validateLeetCodePayload,
+        computeContributionStats,
+        CACHE_KEY
+    };
+
+    global.ACTIVITY_STATE = state;
+    global.ACTIVITY_UTILS = utils;
+    global.loadActivityData = loadActivityData;
+    global.fetchAllGitHubData = loadActivityData;
+    global.renderActivityUI = renderActivityUI;
+
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+            state,
+            utils,
+            loadActivityData,
+            computeContributionStats,
+            validateGitHubProfile,
+            validateContributionsPayload,
+            validateLeetCodePayload,
+            CACHE_KEY
+        };
+    }
+})(typeof window !== 'undefined' ? window : globalThis);

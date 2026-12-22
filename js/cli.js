@@ -228,6 +228,41 @@ function formatCliCertifications() {
     return lines.join('\n');
 }
 
+function formatCliActivityStats() {
+    const st = (typeof window !== 'undefined' && window.ACTIVITY_STATE) ? window.ACTIVITY_STATE : null;
+    if (!st) {
+        return 'Activity state not initialized. Scroll to #stats to inspect.';
+    }
+    const fmtTs = (iso) => (window.ACTIVITY_UTILS && iso) ? window.ACTIVITY_UTILS.formatTimestamp(iso) : '';
+    const srcTag = (s) => {
+        if (s.status === 'live') return '[live]';
+        if (s.status === 'cached') return s.fetchedAt ? `[cached ${fmtTs(s.fetchedAt)}]` : '[cached]';
+        if (s.status === 'loading') return '[loading]';
+        return '[unavailable]';
+    };
+
+    const streakLine = st.contributions.stats
+        ? `${st.contributions.stats.currentStreak} days (longest in window: ${st.contributions.stats.longestStreak}d) ${srcTag(st.contributions)}`
+        : `Unavailable ${srcTag(st.contributions)}`;
+    const contribsLine = st.contributions.stats
+        ? `${st.contributions.stats.totalContributions.toLocaleString()} (${st.contributions.stats.rangeStart} to ${st.contributions.stats.rangeEnd}) ${srcTag(st.contributions)}`
+        : `Unavailable ${srcTag(st.contributions)}`;
+    const reposLine = st.profile.data
+        ? `${st.profile.data.public_repos.toLocaleString()} public repositories ${srcTag(st.profile)}`
+        : `Unavailable ${srcTag(st.profile)}`;
+    const lcLine = st.leetcode.data
+        ? `${st.leetcode.data.solvedProblem} solved (E:${st.leetcode.data.easySolved} M:${st.leetcode.data.mediumSolved} H:${st.leetcode.data.hardSolved}) ${srcTag(st.leetcode)}`
+        : `Unavailable ${srcTag(st.leetcode)}`;
+
+    return [
+        `STATUS: ${st.overallStatus.toUpperCase()}`,
+        `CURRENT STREAK: ${streakLine}`,
+        `CONTRIBUTIONS:  ${contribsLine}`,
+        `REPOSITORIES:   ${reposLine}`,
+        `LEETCODE:       ${lcLine}`
+    ].join('\n');
+}
+
 // ─── Virtual File System (VFS) ───────────────────────────────────────────
 const virtualFileSystem = {
     "~": {
@@ -240,9 +275,18 @@ const virtualFileSystem = {
             "resume.json": {
                 type: "file",
                 get content() {
-                    const streakVal = window.liveCurrentStreak || (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
+                    const st = (typeof window !== 'undefined' && window.ACTIVITY_STATE) ? window.ACTIVITY_STATE : null;
                     const edu = getEducationDataRef();
                     const certNames = (edu.certifications || []).map(c => c.title);
+                    const activitySnapshot = st ? {
+                        overall_status: st.overallStatus,
+                        public_repositories: st.profile.data ? st.profile.data.public_repos : null,
+                        contributions_12mo: st.contributions.stats ? st.contributions.stats.totalContributions : null,
+                        contributions_range: st.contributions.stats ? `${st.contributions.stats.rangeStart} to ${st.contributions.stats.rangeEnd}` : null,
+                        current_streak_days: st.contributions.stats ? st.contributions.stats.currentStreak : null,
+                        leetcode_solved: st.leetcode.data ? st.leetcode.data.solvedProblem : null
+                    } : { overall_status: "unavailable" };
+
                     return JSON.stringify({
                         name: "Sirjan Dulal",
                         alias: "gyr0byte",
@@ -261,9 +305,7 @@ const virtualFileSystem = {
                         availability: "Open to remote AI/ML internships",
                         primary_ai_ml_stack: ["Python", "SQL", "Scikit-learn", "PyTorch", "TensorFlow", "Keras", "NumPy", "Pandas", "Matplotlib", "Seaborn", "Plotly", "LangChain", "Hugging Face Transformers", "ChromaDB", "Ollama", "Streamlit", "FastAPI", "Git", "GitHub", "Jupyter Notebook"],
                         currently_learning: ["LangGraph", "Vectorless RAG"],
-                        repositories: "32+ public on GitHub",
-                        contributions: "3,784+",
-                        streak: `${streakVal} days`,
+                        activity: activitySnapshot,
                         linkedin: "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",
                         cv: "resume/Sirjan_Dulal_CV.pdf",
                         email: "gqurav69@gmail.com"
@@ -976,15 +1018,23 @@ function processCommand(rawCmd) {
 
         case 'neofetch':
         case 'fastfetch':
-            const currentStreakDisplay = window.liveCurrentStreak ? `${window.liveCurrentStreak} days commit streak` : '198+ days commit streak';
-            const publicRepoDisplay = window.livePublicRepos ? `${window.livePublicRepos} Public Repos` : '29+ Public Repos';
+            const actState = (typeof window !== 'undefined' && window.ACTIVITY_STATE) ? window.ACTIVITY_STATE : null;
+            const currentStreakDisplay = (actState && actState.contributions.stats)
+                ? `${actState.contributions.stats.currentStreak}d active streak (${actState.contributions.status})`
+                : 'streak unavailable';
+            const publicRepoDisplay = (actState && actState.profile.data)
+                ? `${actState.profile.data.public_repos} Public Repos (${actState.profile.status})`
+                : 'Repos unavailable';
+            const contribsSummary = (actState && actState.contributions.stats)
+                ? `${actState.contributions.stats.totalContributions.toLocaleString()} contributions (12 mo)`
+                : 'contributions unavailable';
             if (window.innerWidth <= 600) {
                 appendCliOutput(
 `sirjan@gyr0byte
 ---------------
 OS: Nepal-OS Linux x86_64 / WebKernel
 Host: Itahari International College (London Met)
-Uptime: ${currentStreakDisplay}
+Activity: ${currentStreakDisplay}
 Status: Open to Remote AI/ML Internships
 Shell: Gyr0shell v2.6.0
 Primary: Python, PyTorch, SQL
@@ -996,12 +1046,12 @@ Focus: ML, DL, NLP, GenAI, RAG, Agentic AI`
       /  \\         ---------------
      / /\\ \\        OS: Nepal-OS Linux x86_64 (WebKernel v2.6)
     / /  \\ \\       Host: Itahari International College (London Met)
-   / /____\\ \\      Uptime: ${currentStreakDisplay}
+   / /____\\ \\      Activity: ${currentStreakDisplay}
   /_/        \\_\\   Status: Open to Remote AI/ML Internships
                    Shell: Gyr0shell v2.6.0
                    Primary: Python, PyTorch, Scikit-learn
                    Focus: ML, DL, NLP, GenAI, RAG, Agentic AI
-                   Repos: ${publicRepoDisplay} | 3,700+ Commit Contributions`
+                   GitHub: ${publicRepoDisplay} | ${contribsSummary}`
                 );
             }
             break;
@@ -1038,9 +1088,7 @@ Focus: ML, DL, NLP, GenAI, RAG, Agentic AI`
 
         case 'stats':
         case 'curl':
-            const repoCount = window.livePublicRepos ? `${window.livePublicRepos}+` : '32+';
-            const streakDisplay = window.liveCurrentStreak || (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
-            appendCliOutput(`STREAK: ${streakDisplay} days active\nCOMMITS: 3784+ contributions\nREPOSITORIES: ${repoCount} public repositories`);
+            appendCliOutput(formatCliActivityStats());
             document.getElementById('stats')?.scrollIntoView({ behavior: 'smooth' });
             break;
 

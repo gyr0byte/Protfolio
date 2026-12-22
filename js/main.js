@@ -211,13 +211,8 @@ document.addEventListener('DOMContentLoaded', () => {
     runBootSequence();
     updateUptimeBadge();
 
-    // 6. Fetch LIVE GitHub Data, then initialize counters & heatmap
-    fetchAllGitHubData().then(() => {
-        initStatsObserver();
-    });
-    if (typeof initHeatmapObserver === 'function') {
-        initHeatmapObserver();
-    } else {
-        generateContributionHeatmap();
+    // 6. Single-flight validated GitHub & LeetCode activity fetch (reuses data for counters & heatmap)
+    if (typeof loadActivityData === 'function') {
+        loadActivityData();
     }
 });

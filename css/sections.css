@@ -1771,7 +1771,159 @@ body.theme-light #education .cert-verify-link:hover {
     }
 }
 
-/* Section 6: Stats */
+/* Section 6: Stats & Honest Activity Telemetry */
+.activity-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+.activity-telemetry-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    min-width: 0;
+}
+
+.activity-telemetry-item dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--secondary-text);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+.activity-telemetry-item dd {
+    font-size: 0.86rem;
+    color: var(--white-text);
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.activity-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.9rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.76rem;
+    color: var(--secondary-text);
+}
+
+.api-status-badge {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    letter-spacing: 0.03em;
+}
+
+.api-status-badge.status-live {
+    color: var(--terminal-green);
+    border-color: rgba(63, 185, 80, 0.55);
+    background: rgba(63, 185, 80, 0.12);
+}
+
+.api-status-badge.status-partial,
+.api-status-badge.status-cached {
+    color: var(--amber-yellow);
+    border-color: rgba(210, 153, 34, 0.55);
+    background: rgba(210, 153, 34, 0.12);
+}
+
+.api-status-badge.status-unavailable {
+    color: var(--accent-orange);
+    border-color: rgba(247, 129, 102, 0.55);
+    background: rgba(247, 129, 102, 0.12);
+}
+
+.btn-retry-stats {
+    margin-left: auto;
+    background: var(--card-bg);
+    border: 1px solid var(--terminal-green);
+    color: var(--terminal-green);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    min-height: 32px;
+}
+
+.btn-retry-stats:focus-visible {
+    outline: 2px solid var(--terminal-green);
+    outline-offset: 2px;
+}
+
+.counter-meta {
+    color: var(--secondary-text);
+    font-size: 0.78rem;
+    margin-top: 0.3rem;
+}
+
+.heatmap-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.heatmap-legend-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: var(--secondary-text);
+}
+
+.heatmap-empty-state {
+    grid-column: 1 / -1;
+    color: var(--secondary-text);
+    font-size: 0.8rem;
+    padding: 0.85rem 0.5rem;
+    line-height: 1.5;
+}
+
+.cell.cell-pad {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.theme-light .api-status-badge.status-live {
+    color: #1a7f37;
+    border-color: rgba(26, 127, 55, 0.45);
+    background: rgba(26, 127, 55, 0.09);
+}
+
+body.theme-light .api-status-badge.status-partial,
+body.theme-light .api-status-badge.status-cached {
+    color: #9a6700;
+    border-color: rgba(154, 103, 0, 0.48);
+    background: rgba(212, 167, 44, 0.16);
+}
+
+body.theme-light .api-status-badge.status-unavailable {
+    color: #cf222e;
+    border-color: rgba(207, 34, 46, 0.45);
+    background: rgba(207, 34, 46, 0.08);
+}
+
+@media (max-width: 768px) {
+    .activity-telemetry-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .btn-retry-stats {
+        margin-left: 0;
+    }
+}
+
 .counter-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

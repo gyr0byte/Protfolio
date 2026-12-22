@@ -196,7 +196,7 @@
                         </span>
                         <span class="hero-status-sep" aria-hidden="true">·</span>
                         <span class="hero-status-item hero-status-streak">
-                            GitHub streak: <span class="highlight" id="heroStreakVal">233+ days</span>
+                            GitHub streak: <span class="highlight" id="heroStreakVal">loading...</span>
                         </span>
                     </div>
                 </div>
@@ -251,24 +251,21 @@
                 <p>Second-year computing student focused on Python systems across Machine Learning, Deep Learning, NLP, Generative AI, RAG, and Agentic AI. Open to remote AI/ML internships — see <a href="#education" style="color: var(--terminal-green);">Education &amp; Certifications</a> for academic details.</p>
             </div>
 
-            <!-- GitHub Stats Progress Bars (LIVE) -->
-            <div class="stats-bars">
-                <div class="bar-row">
-                    <span class="bar-label">STREAK</span>
-                    <div class="bar-track" id="whoamiStreakBar">[░░░░░░░░░░░░░░░░░░░░]</div>
-                    <span class="bar-text" id="whoamiStreakVal">loading...</span>
+            <!-- Validated GitHub & LeetCode Activity Summary -->
+            <dl class="activity-telemetry-grid" aria-label="Live activity summary">
+                <div class="activity-telemetry-item">
+                    <dt>ACTIVE STREAK</dt>
+                    <dd id="whoamiStreakVal">loading...</dd>
                 </div>
-                <div class="bar-row">
-                    <span class="bar-label">COMMITS</span>
-                    <div class="bar-track" id="whoamiCommitsBar">[░░░░░░░░░░░░░░░░░░░░]</div>
-                    <span class="bar-text" id="whoamiCommitsVal">loading...</span>
+                <div class="activity-telemetry-item">
+                    <dt>GITHUB CONTRIBUTIONS</dt>
+                    <dd id="whoamiContribsVal">loading...</dd>
                 </div>
-                <div class="bar-row">
-                    <span class="bar-label">LEETCODE</span>
-                    <div class="bar-track" id="whoamiLeetcodeBar">[░░░░░░░░░░░░░░░░░░░░]</div>
-                    <span class="bar-text" id="whoamiLeetcodeVal">loading...</span>
+                <div class="activity-telemetry-item">
+                    <dt>LEETCODE SOLVED</dt>
+                    <dd id="whoamiLeetcodeVal">loading...</dd>
                 </div>
-            </div>
+            </dl>
         </section>
 
 
@@ -1136,46 +1133,48 @@
                 <span>curl github.com/gyr0byte/stats</span>
             </h2>
 
+            <div class="activity-status-bar">
+                <span class="api-status-badge status-loading" id="apiStatusBadge" role="status" aria-live="polite">[Syncing APIs...]</span>
+                <span class="activity-sync-meta" id="activitySyncMeta">Fetching GitHub &amp; LeetCode public stats...</span>
+                <button type="button" class="btn-retry-stats" id="btnRetryStats" onclick="loadActivityData({ force: true })" hidden>[Retry Sync ↺]</button>
+            </div>
+
             <div class="counter-grid">
                 <div class="counter-card">
-                    <div class="counter-label">STREAK</div>
-                    <div class="counter-val" data-target="233">0</div>
-                    <div class="counter-bar">[████████████]</div>
-                    <div style="color: var(--secondary-text); font-size: 0.8rem; margin-top: 4px;">days active</div>
+                    <div class="counter-label">CURRENT STREAK</div>
+                    <div class="counter-val" id="statStreakVal">—</div>
+                    <div class="counter-meta" id="statStreakMeta">loading...</div>
                 </div>
 
                 <div class="counter-card">
-                    <div class="counter-label">COMMITS</div>
-                    <div class="counter-val" data-target="3500">0</div>
-                    <div class="counter-bar">[█████████░░]</div>
-                    <div style="color: var(--secondary-text); font-size: 0.8rem; margin-top: 4px;">total contributions</div>
+                    <div class="counter-label">CONTRIBUTIONS</div>
+                    <div class="counter-val" id="statContribsVal">—</div>
+                    <div class="counter-meta" id="statContribsRange">rolling 12-month window</div>
                 </div>
 
                 <div class="counter-card">
                     <div class="counter-label">REPOSITORIES</div>
-                    <div class="counter-val" data-target="32">0</div>
-                    <div class="counter-bar">[████████████]</div>
-                    <div style="color: var(--secondary-text); font-size: 0.8rem; margin-top: 4px;">public on GitHub</div>
+                    <div class="counter-val" id="statReposVal">—</div>
+                    <div class="counter-meta" id="statReposMeta">public on GitHub</div>
                 </div>
             </div>
 
             <!-- GitHub Heatmap Grid -->
             <div class="heatmap-container">
-                <div class="heatmap-title" style="display: flex; justify-content: space-between; align-items: center;">
-                    <span>Contribution Matrix (Live GitHub Activity Feed for @gyr0byte)</span>
-                    <span style="font-size: 0.75rem; color: var(--terminal-green);">[Real-time API Sync]</span>
+                <div class="heatmap-title">
+                    <span>Contribution Matrix (GitHub contributions for @gyr0byte)</span>
+                    <span class="heatmap-legend-inline" aria-hidden="true">
+                        <span>Less</span>
+                        <span class="cell lvl-0"></span>
+                        <span class="cell lvl-1"></span>
+                        <span class="cell lvl-2"></span>
+                        <span class="cell lvl-3"></span>
+                        <span class="cell lvl-4"></span>
+                        <span>More</span>
+                    </span>
                 </div>
-                <div class="heatmap-grid" id="heatmapGrid">
-                    <!-- 364 cells generated dynamically -->
-                </div>
-                <div style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 8px; font-size: 0.75rem; color: var(--secondary-text);">
-                    <span>Less</span>
-                    <span class="cell lvl-0"></span>
-                    <span class="cell lvl-1"></span>
-                    <span class="cell lvl-2"></span>
-                    <span class="cell lvl-3"></span>
-                    <span class="cell lvl-4"></span>
-                    <span>More</span>
+                <div class="heatmap-grid" id="heatmapGrid" role="img" aria-label="GitHub contribution heatmap loading">
+                    <div class="heatmap-empty-state">Loading GitHub contribution activity...</div>
                 </div>
             </div>
         </section>

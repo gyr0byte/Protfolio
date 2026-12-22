@@ -104,48 +104,41 @@
 
     <!-- Navigation Header -->
     <header class="nav-header">
-        <div class="nav-left">
-            <a href="#hero" class="nav-logo">
-                <span>&gt;</span> gyr0byte_<span class="blink-cursor"></span>
-            </a>
+        <a href="#hero" class="nav-logo" aria-label="Sirjan Dulal home">
+            <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
+        </a>
 
-            <!-- Extra Navigation Controls -->
-            <div class="nav-controls">
-                <button class="nav-btn" onclick="toggleTerminalModal()" title="Press Ctrl + ~">
-                    ⚡ CLI MODAL
-                </button>
-                <button class="nav-btn" id="soundToggleBtn" onclick="toggleAudio()">
-                    🔇 AUDIO: OFF
-                </button>
-                <button class="nav-btn" onclick="toggleMatrix()">
-                    🌧️ MATRIX
-                </button>
-                <button class="nav-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Toggle Light/Dark">
-                    🌙 DARK
-                </button>
-                <a href="resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration: none;">
-                    📄 CV.pdf ↓
-                </a>
-            </div>
+        <nav class="nav-primary" aria-label="Primary navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#whoami">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="nav-item-secondary"><a href="#stats" class="nav-link-secondary" title="GitHub &amp; coding activity">Activity</a></li>
+                <li class="nav-item-cv"><a href="resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv-btn">Download CV</a></li>
+                <!-- Mobile Utility Controls (hidden on desktop) -->
+                <li class="mobile-nav-controls">
+                    <button type="button" class="nav-btn" onclick="toggleTerminalModal()">⚡ CLI</button>
+                    <button type="button" class="nav-btn" id="themeToggleBtnMobile" onclick="toggleThemeMode()">🌙 Dark</button>
+                    <button type="button" class="nav-btn" id="soundToggleBtnMobile" onclick="toggleAudio()">🔇 Audio: Off</button>
+                    <button type="button" class="nav-btn" id="matrixToggleBtnMobile" onclick="toggleMatrix()">░ Matrix</button>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Secondary Terminal Utility Controls (desktop) -->
+        <div class="nav-utilities" role="group" aria-label="Terminal utilities">
+            <button type="button" class="nav-util-btn nav-util-cli" onclick="toggleTerminalModal()" title="Open Interactive CLI (Ctrl + ~)" aria-label="Open interactive CLI">CLI</button>
+            <button type="button" class="nav-util-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Switch to Light Mode" aria-label="Switch to Light Mode">🌙</button>
+            <button type="button" class="nav-util-btn" id="soundToggleBtn" onclick="toggleAudio()" title="Toggle terminal audio" aria-label="Toggle terminal audio" aria-pressed="false">🔇</button>
+            <button type="button" class="nav-util-btn" id="matrixToggleBtn" onclick="toggleMatrix()" title="Toggle Matrix rain effect" aria-label="Toggle Matrix rain effect" aria-pressed="false">░</button>
         </div>
 
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">≡ MENU</button>
-
-        <ul class="nav-links" id="navLinks">
-            <!-- Mobile Extra Controls (hidden on desktop) -->
-            <li class="mobile-nav-controls" style="display: none;">
-                <button class="nav-btn" onclick="toggleTerminalModal()">⚡ CLI</button>
-                <button class="nav-btn" id="soundToggleBtnMobile" onclick="toggleAudio()">🔇 AUDIO</button>
-                <button class="nav-btn" onclick="toggleMatrix()">🌧️ MATRIX</button>
-                <button class="nav-btn" id="themeToggleBtnMobile" onclick="toggleThemeMode()">🌙 THEME</button>
-                <a href="resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration: none;">📄 Download CV</a>
-            </li>
-            <li><a href="#whoami" class="active">whoami</a></li>
-            <li><a href="#skills">skills/</a></li>
-            <li><a href="#projects">git log</a></li>
-            <li><a href="#stats">stats</a></li>
-            <li><a href="#contact">contact</a></li>
-        </ul>
+        <!-- Mobile Quick Actions -->
+        <div class="nav-mobile-actions">
+            <a href="resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-mobile-cv">CV</a>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">≡ Menu</button>
+        </div>
     </header>
 
     <main class="container">

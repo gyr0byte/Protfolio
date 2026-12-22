@@ -51,7 +51,16 @@ function toggleAudio() {
 
     const soundBtn = document.getElementById('soundToggleBtn');
     if (soundBtn) {
-        soundBtn.textContent = audioEnabled ? '🔊 AUDIO: ON' : '🔇 AUDIO: OFF';
+        soundBtn.textContent = audioEnabled ? '🔊' : '🔇';
+        soundBtn.setAttribute('aria-pressed', String(audioEnabled));
+        soundBtn.classList.toggle('active', audioEnabled);
+        soundBtn.title = audioEnabled ? 'Mute terminal audio' : 'Enable terminal audio';
+        soundBtn.setAttribute('aria-label', soundBtn.title);
+    }
+
+    const soundBtnMobile = document.getElementById('soundToggleBtnMobile');
+    if (soundBtnMobile) {
+        soundBtnMobile.textContent = audioEnabled ? '🔊 Audio: On' : '🔇 Audio: Off';
     }
 
     showToast(audioEnabled ? 'Terminal audio + ambient server hum enabled.' : 'Terminal audio muted.');

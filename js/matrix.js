@@ -50,6 +50,17 @@ function toggleMatrix() {
     if (!canvas) return;
 
     matrixActive = !matrixActive;
+    const matrixBtn = document.getElementById('matrixToggleBtn');
+    if (matrixBtn) {
+        matrixBtn.setAttribute('aria-pressed', String(matrixActive));
+        matrixBtn.classList.toggle('active', matrixActive);
+    }
+
+    const matrixBtnMobile = document.getElementById('matrixToggleBtnMobile');
+    if (matrixBtnMobile) {
+        matrixBtnMobile.textContent = matrixActive ? '▓ Matrix: On' : '░ Matrix';
+    }
+
     if (matrixActive) {
         canvas.style.display = 'block';
         if (!matrixInterval) {

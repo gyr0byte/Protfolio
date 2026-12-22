@@ -66,8 +66,17 @@ body.theme-light {
 
 /* Light Theme Component Overrides */
 body.theme-light header.nav-header {
-    background-color: rgba(246, 248, 250, 0.94);
+    background-color: rgba(246, 248, 250, 0.95);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+body.theme-light .nav-links a.nav-cv-btn:hover {
+    color: #FFFFFF;
+}
+
+body.theme-light .nav-utilities {
+    background: #FFFFFF;
+    border-color: #D0D7DE;
 }
 
 body.theme-light .terminal-header,

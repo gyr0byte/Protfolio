@@ -44,7 +44,11 @@ function initDynamicElements() {
 
 // ─── Light/Dark Theme Mode Toggle ─────────────────────────────────
 function toggleThemeMode() {
-    const isLight = document.body.classList.toggle('theme-light');
+    const isLight = !document.body.classList.contains('theme-light');
+    if (isLight) {
+        document.body.classList.remove('theme-amber', 'theme-cyan', 'theme-matrix');
+    }
+    document.body.classList.toggle('theme-light', isLight);
     document.documentElement.classList.toggle('theme-light', isLight);
     const mode = isLight ? 'light' : 'dark';
     try {
@@ -63,11 +67,12 @@ function updateThemeButtonLabels(isLight) {
     const mobileBtn = document.getElementById('themeToggleBtnMobile');
 
     if (desktopBtn) {
-        desktopBtn.innerHTML = isLight ? '☀️ LIGHT' : '🌙 DARK';
+        desktopBtn.textContent = isLight ? '☀️' : '🌙';
         desktopBtn.title = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+        desktopBtn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
     }
     if (mobileBtn) {
-        mobileBtn.innerHTML = isLight ? '☀️ LIGHT' : '🌙 THEME';
+        mobileBtn.textContent = isLight ? '☀️ Light' : '🌙 Dark';
     }
 }
 
@@ -99,40 +104,60 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Mobile Navigation Toggle
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
+    const closeNavDrawer = () => {
+        if (!navLinks || !navToggle) return;
+        navLinks.classList.remove('show');
+        navToggle.setAttribute('aria-expanded', 'false');
+    };
+
     if (navToggle && navLinks) {
         navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('show');
+            const isOpen = navLinks.classList.toggle('show');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
             playClickSound(650, 0.02);
         });
 
-        document.querySelectorAll('.nav-links a').forEach(link => {
+        navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
-                navLinks.classList.remove('show');
+                closeNavDrawer();
                 playClickSound(600, 0.015);
             });
+        });
+
+        navLinks.querySelectorAll('.mobile-nav-controls button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.textContent.includes('CLI')) {
+                    closeNavDrawer();
+                }
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('show')) {
+                closeNavDrawer();
+            }
         });
     }
 
     // 3. Scroll Section Active Navigation Tracker
-    const sections = document.querySelectorAll('section');
-    const navItems = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
 
     window.addEventListener('scroll', () => {
         let current = '';
+        const scrollPos = window.scrollY;
         sections.forEach(section => {
             const sectionTop = section.offsetTop - 120;
-            if (pageYOffset >= sectionTop) {
+            if (scrollPos >= sectionTop) {
                 current = section.getAttribute('id');
             }
         });
 
         navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href') === `#${current}`) {
-                item.classList.add('active');
-            }
+            const matches = current && current !== 'hero' && item.getAttribute('href') === `#${current}`;
+            item.classList.toggle('active', Boolean(matches));
         });
-    });
+    }, { passive: true });
 
     // 4. Contact Form — Native HTML POST to Web3Forms with Interactive Telemetry
     const contactForm = document.getElementById('contactForm');

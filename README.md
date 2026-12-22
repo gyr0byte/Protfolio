@@ -9,7 +9,8 @@ Live site: https://www.sirjan-dulal.com.np/
 ## Features
 
 - **Gyr0shell v2.6.0 Terminal Emulator**: Interactive modal CLI accessible via `Ctrl + ~`, floating input bar, or terminal window controls. Includes virtual filesystem navigation (`pwd`, `cd`, `ls`, `tree`, `cat`), tab/ghost autocomplete, `whoami`, `skills`, `projects`, `stats`, `contact`, `theme`, `audio`, `matrix`, `cowsay`, `sudo hire`, `play snake`, and a simulated `nvtop` GPU/training demo (clearly labeled as demonstration data).
-- **Skills Directory Tree & Neural Network Graph**: Shared single-source dataset (`js/skills-data.js`, 7 categories, 76 skills) powering both an expandable directory tree and an interactive Canvas graph visualizer with cluster filters and touch support.
+- **Skills Directory Tree & Neural Network Graph**: Shared single-source dataset (`js/skills-data.js`, 7 categories, 83 skills) distinguishing **Applied in Projects** (`46`), **Foundational / Hands-on Learning** (`35`), and **Currently Learning** (`2`: `LangGraph`, `Vectorless RAG`). Powers the recruiter-scannable summary, expandable directory tree, interactive Canvas graph visualizer, `about.html`, and Gyr0shell CLI (`skills` / `skills/`).
+- **Education & Certifications**: Dedicated `#education` section driven by `js/education-data.js` covering BSc (Hons) Computing (Itahari International College, London Metropolitan University) and 4 confirmed certifications (with official verification link on the Itahari International College certificate). Synced to `index.html`, `about.html`, and CLI (`education` / `certifications`).
 - **Live GitHub & LeetCode Integration**: Fetches commit streak, total contributions, repository count, LeetCode progress, and renders a lazy-loaded contribution heatmap for `@gyr0byte`.
 - **Hero Canvas Particle Network & Boot Sequence**: Lightweight terminal boot sequence, glitch title, role switcher, and canvas particle network.
 - **Dark / Light & Color Themes**: Supports `green` (default dark), `amber`, `cyan`, `matrix`, and `light` themes with zero-flash persistence.
@@ -46,7 +47,8 @@ Live site: https://www.sirjan-dulal.com.np/
 │   ├── og-preview.png           # Social sharing preview (queued for Phase 7 replacement)
 │   └── project-previews/        # Architecture schematic SVGs for projects
 ├── scripts/
-│   └── sync-projects.js         # Deterministic static HTML generator/checker (--check)
+│   ├── sync-projects.js         # Deterministic projects HTML generator/checker (--check)
+│   └── sync-skills-education.js # Deterministic skills/education generator/checker (--check)
 ├── css/
 │   ├── main.css                 # Master stylesheet importer
 │   ├── variables.css            # Design tokens & theme overrides
@@ -59,6 +61,7 @@ Live site: https://www.sirjan-dulal.com.np/
 │   ├── audio.js                 # Web Audio API key click & ambient hum synthesizer
 │   ├── boot.js                  # Hero boot sequence & uptime badge
 │   ├── cli.js                   # Gyr0shell v2.6.0 emulator & virtual filesystem
+│   ├── education-data.js        # Single source of truth for degree & 4 certifications
 │   ├── main.js                  # App controller, themes, scroll spy & contact form UI
 │   ├── matrix.js                # Canvas Matrix digital rain effect
 │   ├── particles.js             # Hero canvas particle network

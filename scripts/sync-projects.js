@@ -69,9 +69,13 @@ function renderLinks(project, indent, primaryRepo, compactBtn) {
     const secondaryClasses = ['btn-link'];
     if (compactBtn) secondaryClasses.push('btn-compact');
 
-    const links = [
-        `${indent}    <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="${repoClasses.join(' ')}">${escapeHtml(project.repoLabel || 'View Repo ↗')}</a>`
-    ];
+    const links = [];
+    if (project.caseStudyUrl) {
+        const csClasses = ['btn-link', 'btn-case-study'];
+        if (compactBtn) csClasses.push('btn-compact');
+        links.push(`${indent}    <a href="${escapeHtml(project.caseStudyUrl)}" class="${csClasses.join(' ')}">View Case Study →</a>`);
+    }
+    links.push(`${indent}    <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="${repoClasses.join(' ')}">${escapeHtml(project.repoLabel || 'View Repo ↗')}</a>`);
     if (project.sourceUrl) {
         links.push(`${indent}    <a href="${escapeHtml(project.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="${secondaryClasses.join(' ')}">${escapeHtml(project.sourceLabel || 'View Source ↗')}</a>`);
     }
@@ -303,7 +307,11 @@ function generateAboutReposHtml() {
             if (p.footnote) {
                 lines.push(`            <p class="repo-note">${escapeHtml(p.footnote)}</p>`);
             }
-            const linkItems = [`<a href="${escapeHtml(p.repoUrl)}">${escapeHtml(p.repoLabel.replace(/\s*↗$/, ''))}</a>`];
+            const linkItems = [];
+            if (p.caseStudyUrl) {
+                linkItems.push(`<a href="${escapeHtml(p.caseStudyUrl)}">View Case Study</a>`);
+            }
+            linkItems.push(`<a href="${escapeHtml(p.repoUrl)}">${escapeHtml(p.repoLabel.replace(/\s*↗$/, ''))}</a>`);
             if (p.sourceUrl) {
                 linkItems.push(`<a href="${escapeHtml(p.sourceUrl)}">${escapeHtml(p.sourceLabel.replace(/\s*↗$/, ''))}</a>`);
             }
@@ -342,6 +350,12 @@ function validateDataset() {
     }
 
     for (const p of projects) {
+        if (p.caseStudyUrl) {
+            const csPath = path.join(ROOT, p.caseStudyUrl);
+            if (!fs.existsSync(csPath)) {
+                errors.push(`Missing case study page: ${p.caseStudyUrl} (${p.id})`);
+            }
+        }
         if (p.visual && p.visual.src) {
             const assetPath = path.join(ROOT, p.visual.src);
             if (!fs.existsSync(assetPath)) {

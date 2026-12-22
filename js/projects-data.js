@@ -51,6 +51,7 @@
             footnote: 'Hosted vs. local: Streamlit Cloud demo wakes on demand after inactivity and serves cloud-supported paths; local Ollama/GPU model features require local execution.',
             repoUrl: 'https://github.com/gyr0byte/CodeRoast',
             repoLabel: 'View Repo ↗',
+            caseStudyUrl: 'projects/coderoast.html',
             demoUrl: 'https://coderoast.streamlit.app/',
             demoLabel: 'Live Demo (Streamlit) ↗',
             demoTitle: 'Hosted on Streamlit Cloud (wakes on demand if idle); local Ollama/GPU model features require local execution',
@@ -78,7 +79,8 @@
             ],
             footnote: 'Status note: Academic prototype with implemented frontend, backend, and demonstration workflows; production deployment, complete practitioner validation, and finished LLM integration are not claimed.',
             repoUrl: 'https://github.com/gyr0byte/Kundali-SYP',
-            repoLabel: 'View Repo ↗'
+            repoLabel: 'View Repo ↗',
+            caseStudyUrl: 'projects/kundali.html'
         },
         {
             id: 'flybot-iot',
@@ -98,7 +100,8 @@
             ],
             footnote: 'Contribution & status: Developed the software component within a team IoT project; physical robot testing has not yet been completed.',
             repoUrl: 'https://github.com/gyr0byte/FlyBot-IOT',
-            repoLabel: 'View Repo ↗'
+            repoLabel: 'View Repo ↗',
+            caseStudyUrl: 'projects/flybot-iot.html'
         },
         {
             id: 'emotion-classification-engine',
@@ -119,6 +122,7 @@
             ],
             repoUrl: 'https://github.com/gyr0byte/Sentimental_Analysis',
             repoLabel: 'View Repo ↗',
+            caseStudyUrl: 'projects/emotion-classification-engine.html',
             visual: {
                 src: 'assets/project-previews/emotion-classifier.svg',
                 alt: 'Pipeline diagram showing 16,000 text samples, 13,361 TF-IDF features, a stacking classifier of Decision Tree, SVC, and Logistic Regression, and six predicted emotion classes at documented 88.75% test accuracy',
@@ -143,6 +147,7 @@
             ],
             repoUrl: 'https://github.com/gyr0byte/Generative-AI/tree/main/RAG',
             repoLabel: 'View RAG Directory ↗',
+            caseStudyUrl: 'projects/pdf-question-answering.html',
             sourceUrl: 'https://github.com/gyr0byte/Generative-AI/blob/main/RAG/app.py',
             sourceLabel: 'View app.py ↗'
         },
@@ -166,6 +171,7 @@
             footnote: 'Verified live on Streamlit Cloud (Next Word Studio); sleeps after inactivity and wakes on demand.',
             repoUrl: 'https://github.com/gyr0byte/Next_Word_Prediction-LSTM-',
             repoLabel: 'View Repo ↗',
+            caseStudyUrl: 'projects/next-word-prediction.html',
             demoUrl: 'https://next-word-pred1.streamlit.app/',
             demoLabel: 'Live Demo (Streamlit) ↗',
             demoTitle: 'Verified live Streamlit Cloud demo (Next Word Studio; wakes on demand after inactivity)'

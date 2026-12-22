@@ -1320,6 +1320,34 @@ body.theme-light .graph-filter-btn {
     font-weight: 600;
 }
 
+#projects .btn-link.btn-case-study {
+    color: var(--cyan-blue);
+    border-color: rgba(88, 166, 255, 0.65);
+    background: rgba(88, 166, 255, 0.1);
+    font-weight: 600;
+}
+
+@media (hover: hover) {
+    #projects .btn-link.btn-case-study:hover {
+        background: var(--cyan-blue);
+        border-color: var(--cyan-blue);
+        color: #0D1117;
+        box-shadow: 0 0 10px rgba(88, 166, 255, 0.35);
+    }
+}
+
+body.theme-light #projects .btn-link.btn-case-study {
+    color: #0969da;
+    border-color: rgba(9, 105, 218, 0.58);
+    background: rgba(9, 105, 218, 0.09);
+}
+
+body.theme-light #projects .btn-link.btn-case-study:hover {
+    background: #0969da;
+    border-color: #0969da;
+    color: #ffffff;
+}
+
 #projects .btn-link.btn-compact {
     padding: 5px 11px;
     font-size: 0.79rem;

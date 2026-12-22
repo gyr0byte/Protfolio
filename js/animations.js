@@ -1,8 +1,8 @@
 // Intersection Observer for scroll-triggered section reveal animations
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Select all sections that should animate in
-    const revealElements = document.querySelectorAll('section');
+    // Select all non-hero sections that should animate in (hero renders immediately)
+    const revealElements = document.querySelectorAll('section:not(#hero)');
     
     // Add the base class for animations
     revealElements.forEach(el => {

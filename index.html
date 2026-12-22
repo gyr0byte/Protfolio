@@ -150,10 +150,10 @@
 
     <main class="container">
 
-        <!-- SECTION 1: HERO / BOOT SEQUENCE -->
+        <!-- SECTION 1: HERO -->
         <section id="hero">
-            <canvas id="particleCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.6;"></canvas>
-            <div class="terminal-window">
+            <canvas id="particleCanvas" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.45;"></canvas>
+            <div class="terminal-window hero-terminal">
                 <div class="terminal-header">
                     <div class="terminal-dots">
                         <span class="dot red" onclick="toggleTerminalModal()" title="Launch Terminal Modal"></span>
@@ -161,42 +161,60 @@
                         <span class="dot green" onclick="toggleAudio()" title="Toggle Sound"></span>
                     </div>
                     <span class="terminal-title">sirjan@gyr0byte: ~</span>
-                    <span class="cli-hint" style="font-size: 0.75rem; color: var(--secondary-text);">[Ctrl + ~ for full CLI]</span>
+                    <span class="cli-hint">[Ctrl + ~ for CLI]</span>
                 </div>
-                <div class="terminal-body">
-                    <!-- Boot Sequence Output -->
-                    <div class="boot-sequence" id="bootSequence">
-                        <!-- Boot sequence lines populated dynamically via JS -->
+                <div class="terminal-body hero-body">
+                    <div class="hero-prompt">
+                        <span class="prompt-user">sirjan@gyr0byte:~$</span>
+                        <span class="hero-cmd">cat profile.md</span>
+                        <span class="hero-alias-tag">@gyr0byte</span>
                     </div>
 
-                    <!-- SEO: Visually-hidden semantic H1 for crawlers & AI models -->
-                    <h1 class="sr-only">Sirjan Dulal (gyr0byte) — AI/ML Developer &amp; Computing Student from Belbari, Morang, Nepal</h1>
+                    <h1 class="hero-name">Sirjan Dulal</h1>
+                    <p class="hero-headline">AI/ML Developer &amp; Computing Student</p>
+                    <p class="hero-description">
+                        Building machine learning pipelines, NLP applications, RAG systems and agentic AI workflows with Python.
+                    </p>
 
-                    <!-- ASCII Glitch Header (decorative, visible to users) -->
-                    <div class="ascii-banner-container" id="asciiContainer" style="display: none;">
-                        <span class="glitch-title" aria-hidden="true" data-text="GYR0BYTE">GYR0BYTE</span>
+                    <div class="hero-meta-grid" aria-label="Key details">
+                        <span class="hero-meta-pill hero-meta-availability">
+                            <span class="pulse-dot hero-pulse-dot" aria-hidden="true"></span>
+                            Open to remote AI/ML internships
+                        </span>
+                        <span class="hero-meta-pill">
+                            <span class="meta-key">edu:</span> BSc (Hons) Computing
+                        </span>
+                        <span class="hero-meta-pill">
+                            <span class="meta-key">loc:</span> Belbari, Nepal
+                        </span>
                     </div>
 
-                    <!-- Dynamic Role Switcher -->
-                    <div class="role-wrapper" id="roleWrapper" style="display: none;">
-                        <span class="prompt-symbol">&gt; </span><span id="roleText"></span><span class="blink-cursor"></span>
+                    <div class="hero-actions">
+                        <a href="#projects" class="hero-cta hero-cta-primary">Explore Projects ↓</a>
+                        <a href="resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-secondary">Download CV ↗</a>
+                        <a href="https://github.com/gyr0byte" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-ghost">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/gaurav-dulal-gyrobyte/" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-ghost">LinkedIn ↗</a>
+                    </div>
+
+                    <div class="hero-status-bar" id="bootSequence">
+                        <span class="hero-status-item">
+                            <span class="prompt-symbol">&gt;</span> focus: <span id="roleText">ML Pipelines &amp; NLP</span><span class="blink-cursor" aria-hidden="true"></span>
+                        </span>
+                        <span class="hero-status-sep" aria-hidden="true">·</span>
+                        <span class="hero-status-item hero-status-streak">
+                            GitHub streak: <span class="highlight" id="heroStreakVal">233+ days</span>
+                        </span>
                     </div>
                 </div>
             </div>
 
-            <!-- SEO: Fallback content for crawlers / JS-disabled browsers -->
             <noscript>
-                <div style="padding: 1.5rem; color: #E6EDF3; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.7;">
-                    <p><strong>Sirjan Dulal</strong> (also known as <strong>gyr0byte</strong>) is an AI/ML Developer &amp; Computing Student based in Belbari, Morang, Nepal.</p>
-                    <p>Currently pursuing BSc (Hons) Computing at Itahari International College, awarded by London Metropolitan University (Sep 2025 – May 2028 expected; Year 2, Semester 1; A grades in all five first-year modules).</p>
-                    <p>Focus areas: Machine Learning, Deep Learning, NLP, Generative AI, RAG, and Agentic AI. Open to remote AI/ML internships.</p>
-                    <p>Contact: <a href="mailto:gqurav69@gmail.com" style="color: #3FB950;">gqurav69@gmail.com</a> | <a href="https://github.com/gyr0byte" style="color: #58A6FF;">GitHub</a> | <a href="https://www.linkedin.com/in/gaurav-dulal-gyrobyte/" style="color: #58A6FF;">LinkedIn</a></p>
-                </div>
+                <p class="hero-noscript-note">JavaScript is disabled. Interactive terminal features, live stats, and the neural skills graph require JavaScript; all profile content and CV links remain available.</p>
             </noscript>
 
-            <div class="scroll-down-hint">
-                <span>↓</span> <span>scroll to explore_</span>
-            </div>
+            <a href="#whoami" class="scroll-down-hint">
+                <span aria-hidden="true">↓</span> <span>scroll to explore</span>
+            </a>
         </section>
 
 

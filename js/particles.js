@@ -46,16 +46,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const reducedMotion = typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function init() {
         resize();
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', () => {
+            resize();
+            if (reducedMotion) renderFrame();
+        });
         
         particles = [];
         for (let i = 0; i < PARTICLE_COUNT; i++) {
             particles.push(new Particle());
         }
         
-        animate();
+        if (reducedMotion) {
+            renderFrame();
+        } else {
+            animate();
+        }
     }
 
     function drawConnections() {
@@ -76,6 +86,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         }
+    }
+
+    function renderFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(p => {
+            p.draw();
+        });
+
+        drawConnections();
     }
 
     function animate() {

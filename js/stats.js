@@ -20,7 +20,6 @@
     const DAY_MS = 86400000;
 
     let inFlightPromise = null;
-    const activeCounterFrames = new Map();
 
     const state = {
         overallStatus: 'loading', // 'loading' | 'live' | 'partial' | 'cached' | 'unavailable'
@@ -34,11 +33,6 @@
             return Object.assign({}, DEFAULT_ENDPOINTS, global.__ACTIVITY_ENDPOINTS__);
         }
         return DEFAULT_ENDPOINTS;
-    }
-
-    function prefersReducedMotion() {
-        return typeof global.matchMedia === 'function' &&
-            global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
     function parseUtcDayMs(dateStr) {
@@ -382,43 +376,23 @@
         }
     }
 
-    // ─── Non-Racing Accessible Counter Rendering ──────────────────────────
+    // ─── Deterministic Synchronous Counter Rendering ──────────────────────
     function renderCounterValue(el, targetValue, suffix) {
         if (!el) return;
-        const id = el.id || el.dataset.counterKey || String(Math.random());
-        if (activeCounterFrames.has(id)) {
-            cancelAnimationFrame(activeCounterFrames.get(id));
-            activeCounterFrames.delete(id);
-        }
-
-        if (targetValue === null || targetValue === undefined) {
+        if (
+            targetValue === null ||
+            targetValue === undefined ||
+            typeof targetValue !== 'number' ||
+            !Number.isFinite(targetValue) ||
+            targetValue < 0
+        ) {
             el.textContent = '—';
             el.removeAttribute('data-target');
             return;
         }
 
         el.setAttribute('data-target', String(targetValue));
-        const finalText = `${targetValue.toLocaleString()}${suffix || ''}`;
-        if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
-            el.textContent = finalText;
-            return;
-        }
-
-        const start = performance.now();
-        const duration = 650;
-        const step = (now) => {
-            const progress = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = Math.round(targetValue * eased);
-            if (progress < 1) {
-                el.textContent = `${current.toLocaleString()}${suffix || ''}`;
-                activeCounterFrames.set(id, requestAnimationFrame(step));
-            } else {
-                el.textContent = finalText;
-                activeCounterFrames.delete(id);
-            }
-        };
-        activeCounterFrames.set(id, requestAnimationFrame(step));
+        el.textContent = `${targetValue.toLocaleString()}${suffix || ''}`;
     }
 
     function formatSourceSuffix(status, fetchedAt) {
@@ -428,6 +402,57 @@
             return ts ? ` (cached ${ts})` : ' (cached)';
         }
         return '';
+    }
+
+    // Build a contiguous UTC calendar sequence so missing API dates never shift weekday alignment.
+    function buildHeatmapCells(days) {
+        if (!Array.isArray(days) || days.length === 0) {
+            return { startDayOfWeek: 0, cells: [], missingDaysCount: 0 };
+        }
+
+        const byDate = new Map();
+        for (const entry of days) {
+            if (!entry || Number.isNaN(parseUtcDayMs(entry.date)) || !isNonNegInt(entry.count)) continue;
+            byDate.set(entry.date, {
+                date: entry.date,
+                count: entry.count,
+                level: isNonNegInt(entry.level) && entry.level <= 4 ? entry.level : 0
+            });
+        }
+
+        const sortedDates = Array.from(byDate.keys()).sort();
+        if (sortedDates.length === 0) {
+            return { startDayOfWeek: 0, cells: [], missingDaysCount: 0 };
+        }
+
+        const firstMs = parseUtcDayMs(sortedDates[0]);
+        const lastMs = parseUtcDayMs(sortedDates[sortedDates.length - 1]);
+        const startDayOfWeek = new Date(firstMs).getUTCDay();
+        const cells = [];
+        let missingDaysCount = 0;
+
+        for (let ms = firstMs; ms <= lastMs; ms += DAY_MS) {
+            const date = toUtcDateStr(ms);
+            const rec = byDate.get(date);
+            if (rec) {
+                cells.push({
+                    date,
+                    count: rec.count,
+                    level: rec.level,
+                    missing: false
+                });
+            } else {
+                missingDaysCount += 1;
+                cells.push({
+                    date,
+                    count: null,
+                    level: null,
+                    missing: true
+                });
+            }
+        }
+
+        return { startDayOfWeek, cells, missingDaysCount };
     }
 
     function renderHeatmapFromState() {
@@ -447,9 +472,7 @@
             return;
         }
 
-        const days = contrib.data;
-        const firstMs = parseUtcDayMs(days[0].date);
-        const startDayOfWeek = new Date(firstMs).getUTCDay();
+        const { startDayOfWeek, cells, missingDaysCount } = buildHeatmapCells(contrib.data);
         const fragment = document.createDocumentFragment();
 
         for (let i = 0; i < startDayOfWeek; i++) {
@@ -459,17 +482,26 @@
             fragment.appendChild(pad);
         }
 
-        for (const day of days) {
+        for (const day of cells) {
             const cell = document.createElement('span');
-            cell.className = `cell lvl-${day.level}`;
-            cell.title = `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`;
+            if (day.missing) {
+                cell.className = 'cell cell-missing';
+                cell.title = `${day.date}: Data unavailable (date omitted by API)`;
+                cell.setAttribute('aria-label', `${day.date}: data unavailable`);
+            } else {
+                cell.className = `cell lvl-${day.level}`;
+                cell.title = `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`;
+            }
             fragment.appendChild(cell);
         }
 
         heatmapGrid.appendChild(fragment);
+        const missingNote = missingDaysCount > 0
+            ? ` (${missingDaysCount} date${missingDaysCount === 1 ? '' : 's'} omitted by API and marked unavailable)`
+            : '';
         heatmapGrid.setAttribute(
             'aria-label',
-            `GitHub contribution heatmap from ${contrib.stats.rangeStart} to ${contrib.stats.rangeEnd}: ${contrib.stats.totalContributions.toLocaleString()} contributions across ${contrib.stats.daysCount} days.`
+            `GitHub contribution heatmap from ${contrib.stats.rangeStart} to ${contrib.stats.rangeEnd}: ${contrib.stats.totalContributions.toLocaleString()} contributions across ${contrib.stats.daysCount} reported days${missingNote}.`
         );
     }
 
@@ -610,6 +642,8 @@
         validateContributionsPayload,
         validateLeetCodePayload,
         computeContributionStats,
+        buildHeatmapCells,
+        renderCounterValue,
         CACHE_KEY
     };
 
@@ -625,6 +659,8 @@
             utils,
             loadActivityData,
             computeContributionStats,
+            buildHeatmapCells,
+            renderCounterValue,
             validateGitHubProfile,
             validateContributionsPayload,
             validateLeetCodePayload,

@@ -26,6 +26,8 @@ async function runTests() {
         validateContributionsPayload,
         validateGitHubProfile,
         validateLeetCodePayload,
+        buildHeatmapCells,
+        renderCounterValue,
         loadActivityData,
         CACHE_KEY
     } = stats;
@@ -135,7 +137,47 @@ async function runTests() {
     assert.strictEqual(stPartial.leetcode.status, 'unavailable');
     assert.strictEqual(stPartial.leetcode.data, null);
 
-    console.log('OK: All 7 activity data integrity test groups passed.');
+    // 8. Synchronous counter rendering (never negative, no animation race)
+    function makeElMock() {
+        const attrs = new Map();
+        return {
+            textContent: '',
+            setAttribute(k, v) { attrs.set(k, String(v)); },
+            removeAttribute(k) { attrs.delete(k); },
+            getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; }
+        };
+    }
+    const counterEl = makeElMock();
+    renderCounterValue(counterEl, 0, '');
+    assert.strictEqual(counterEl.textContent, '0');
+    assert.strictEqual(counterEl.getAttribute('data-target'), '0');
+    renderCounterValue(counterEl, 298, '');
+    assert.strictEqual(counterEl.textContent, '298');
+    assert.strictEqual(counterEl.getAttribute('data-target'), '298');
+    renderCounterValue(counterEl, 4352, '');
+    assert.strictEqual(counterEl.textContent, (4352).toLocaleString());
+    assert.strictEqual(counterEl.getAttribute('data-target'), '4352');
+    for (const bad of [null, undefined, -5, Number.NaN, Number.POSITIVE_INFINITY]) {
+        renderCounterValue(counterEl, bad, '');
+        assert.strictEqual(counterEl.textContent, '—', `Expected dash for invalid value ${bad}`);
+        assert.strictEqual(counterEl.getAttribute('data-target'), null);
+    }
+
+    // 9. Heatmap calendar alignment when API omits intermediate date(s)
+    const gapped = [
+        makeDay('2026-12-20', 4, 2), // Sunday (UTC 0)
+        makeDay('2026-12-18', 2, 1)  // Friday (UTC 5) — 2026-12-19 (Saturday) omitted
+    ];
+    const cal = buildHeatmapCells(gapped);
+    assert.strictEqual(cal.startDayOfWeek, 5, '2026-12-18 is Friday (UTC day 5)');
+    assert.strictEqual(cal.missingDaysCount, 1, '2026-12-19 should be tracked as missing');
+    assert.strictEqual(cal.cells.length, 3, 'Calendar must keep contiguous 3-day sequence');
+    assert.deepStrictEqual(cal.cells[0], { date: '2026-12-18', count: 2, level: 1, missing: false });
+    assert.deepStrictEqual(cal.cells[1], { date: '2026-12-19', count: null, level: null, missing: true });
+    assert.deepStrictEqual(cal.cells[2], { date: '2026-12-20', count: 4, level: 2, missing: false });
+    assert.strictEqual((cal.startDayOfWeek + 2) % 7, 0, '2026-12-20 lands on Sunday column (0)');
+
+    console.log('OK: All 9 activity data integrity test groups passed.');
 }
 
 runTests().catch((err) => {

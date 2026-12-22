@@ -1895,6 +1895,17 @@ body.theme-light #education .cert-verify-link:hover {
     pointer-events: none;
 }
 
+.cell.cell-missing {
+    background: transparent;
+    border: 1px dashed var(--border);
+    box-sizing: border-box;
+}
+
+body.theme-light .cell.cell-missing {
+    background: transparent;
+    border-color: #d0d7de;
+}
+
 body.theme-light .api-status-badge.status-live {
     color: #1a7f37;
     border-color: rgba(26, 127, 55, 0.45);

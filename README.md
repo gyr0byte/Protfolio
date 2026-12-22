@@ -11,9 +11,9 @@ Live site: https://www.sirjan-dulal.com.np/
 - **Gyr0shell v2.6.0 Terminal Emulator**: Interactive modal CLI accessible via `Ctrl + ~`, floating input bar, or terminal window controls. Includes virtual filesystem navigation (`pwd`, `cd`, `ls`, `tree`, `cat`), tab/ghost autocomplete, `whoami`, `skills`, `projects`, `stats`, `contact`, `theme`, `audio`, `matrix`, `cowsay`, `sudo hire`, `play snake`, and a simulated `nvtop` GPU/training demo (clearly labeled as demonstration data).
 - **Skills Directory Tree & Neural Network Graph**: Shared single-source dataset (`js/skills-data.js`, 7 categories, 83 skills) distinguishing **Applied in Projects** (`46`), **Foundational / Hands-on Learning** (`35`), and **Currently Learning** (`2`: `LangGraph`, `Vectorless RAG`). Powers the recruiter-scannable summary, expandable directory tree, interactive Canvas graph visualizer, `about.html`, and Gyr0shell CLI (`skills` / `skills/`).
 - **Education & Certifications**: Dedicated `#education` section driven by `js/education-data.js` covering BSc (Hons) Computing (Itahari International College, London Metropolitan University) and 4 confirmed certifications (with official verification link on the Itahari International College certificate). Synced to `index.html`, `about.html`, and CLI (`education` / `certifications`).
-- **Live GitHub & LeetCode Integration**: Fetches commit streak, total contributions, repository count, LeetCode progress, and renders a lazy-loaded contribution heatmap for `@gyr0byte`.
+- **Live GitHub & LeetCode Integration**: Single-flight validated fetch layer (`js/stats.js`) syncing GitHub profile, rolling-window contributions (with exact UTC streak math and real heatmap cells), and LeetCode status across Hero, `#whoami`, `#stats`, and Gyr0shell CLI (`stats`, `neofetch`, `resume.json`). Displays honest `live`, `partial`, `cached` (only after a valid fetch, with UTC timestamp), and `unavailable` states with zero fabricated fallback counts or random heatmap data.
 - **Hero Canvas Particle Network & Boot Sequence**: Lightweight terminal boot sequence, glitch title, role switcher, and canvas particle network.
-- **Dark / Light & Color Themes**: Supports `green` (default dark), `amber`, `cyan`, `matrix`, and `light` themes with zero-flash persistence.
+- **Dark / Light & Color Themes**: Supports `green` (default dark), `amber`, `cyan`, `matrix`, and `light` themes with zero-flash persistence across `index.html`, `about.html`, and all six `projects/*.html` case studies.
 - **Projects Showcase & Case Studies**: Single-source dataset (`js/projects-data.js`, 5 tiers, 9 projects) deterministically synchronized to static HTML in `index.html` and `about.html` via `scripts/sync-projects.js`, loaded dynamically by the Gyr0shell CLI (`projects` command and `repositories/` virtual filesystem), and linked to six standalone static case studies (`projects/*.html`) generated from repo-audited evidence via `scripts/sync-case-studies.js`.
 - **CV Integration**: Direct PDF link (`resume/Sirjan_Dulal_CV.pdf`, labeled `CV.pdf` / `Download CV`) embedded in navigation controls and `about.html`.
 - **Contact System**: Web3Forms-backed contact form with email copy button, internship-oriented subject preset chips, and live character/word/read-time telemetry.
@@ -52,7 +52,8 @@ Live site: https://www.sirjan-dulal.com.np/
 │   ├── sync-projects.js         # Deterministic projects HTML generator/checker (--check)
 │   ├── sync-skills-education.js # Deterministic skills/education generator/checker (--check)
 │   ├── case-studies-data.js     # Repo-audited case study source data (6 priority projects)
-│   └── sync-case-studies.js     # Deterministic case study generator/checker (--check)
+│   ├── sync-case-studies.js     # Deterministic case study generator/checker (--check)
+│   └── test-activity-integrity.js # Automated unit/failure-mode tests for js/stats.js
 ├── css/
 │   ├── case-study.css           # Standalone case study styling (dark & light themes)
 │   ├── main.css                 # Master stylesheet importer
@@ -75,7 +76,7 @@ Live site: https://www.sirjan-dulal.com.np/
 │   ├── skills-data.js           # Single source of truth for skills tree & graph
 │   ├── skills.js                # Interactive skills directory tree renderer
 │   ├── skills-graph.js          # Interactive neural skill network graph visualizer
-│   ├── stats.js                 # GitHub / LeetCode API sync & heatmap renderer
+│   ├── stats.js                 # Validated single-flight GitHub/LeetCode sync & heatmap renderer
 │   └── typewriter.js            # Hero role switcher typewriter effect
 └── resume/
     └── Sirjan_Dulal_CV.pdf      # Downloadable CV document

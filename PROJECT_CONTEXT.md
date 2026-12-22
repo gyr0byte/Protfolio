@@ -54,13 +54,22 @@
 
 ---
 
-## 6. Planned Roadmap (Phases 6–7)
-- **Phase 6:** Comprehensive accessibility, mobile responsiveness, and performance fixes (e.g. `.chip-btn` collision, light-mode drawer/modal overrides, floating CLI prompt positioning, duplicate contributions API fetch, off-screen canvas throttling, `prefers-reduced-motion`).
-- **Phase 7:** Replace `assets/og-preview.png` (currently legacy `GAURAV_DULAL` 1024×1024 JPEG with `.png` extension; does not match `1200x630` OG metadata) and finalize deployment verification.
+## 6. Completed in Phase 6 (Dec 2026)
+- **Activity Data Integrity (`js/stats.js`, `js/boot.js`, `js/main.js`, `js/cli.js`, `index.html`, `css/sections.css`):** Replaced duplicated fetches, fake fallback counts (`3784+`, `3700+`, `233+`, `198+`, `29+`, `32+`), and random heatmaps with a single-flight validated state layer (`window.ACTIVITY_STATE`), 8s `AbortController` timeouts, strict payload/date validation, UTC calendar-day streak calculation, honest `portfolio_activity_cache_v2` caching (stores valid payloads with `fetchedAt` ISO timestamps only), and explicit `live`/`partial`/`cached`/`unavailable` badges plus `#btnRetryStats`. Distinguished GitHub contributions from commits, removed arbitrary progress bars, and synchronized Hero, `#whoami`, `#stats`, and CLI (`stats`, `neofetch`, `resume.json`). Added `scripts/test-activity-integrity.js` (7 test groups covering deduped UTC streaks, stale windows, malformed payloads, live single-fetch, offline cached/uncached, and partial failure). Kept `nvtop` explicitly simulated and separate.
+- **Responsive Navigation, UI Isolation & Floating CLI (`css/cli.css`, `css/terminal.css`, `css/variables.css`, `js/main.js`, `js/skills-graph.js`):** Isolated `#btnViewTree`/`#btnViewGraph` (`.skills-view-btn` + `aria-pressed`) from `#contact .subject-chips .chip-btn`; added collapsible floating CLI bar (`#cliFloatToggle`/`#cliFloatOpenPill`, auto-hidden when modal or form inputs are focused); standardized mobile header to `58px` with `>=44px` touch targets; fixed Light Mode modal/overlay/body surfaces (`#FFFFFF` opaque body, `#EAEEF2` header/input row) and hid closed `.terminal-modal-overlay` with `visibility: hidden`.
+- **Accessibility & Cross-Page Theme Support (`css/reset.css`, `index.html`, `about.html`, `scripts/sync-case-studies.js`, `projects/*.html`, `js/cli.js`):** Added skip-to-content links and `<main id="main-content">` across homepage, profile, and all 6 case studies; added `aria-hidden` on decorative layers, accessible `<button>` hero controls, explicit `<label for>` associations on `#contactForm`, `aria-live="off"` on `#roleText`, `role="img"` + `aria-label` on `#skillsGraphCanvas`, Light/Dark theme persistence on `about.html`, and modal focus trap, Escape/backdrop close, focus restoration, and `nvtop`/Snake cleanup. Practical WCAG 2.2 AA-oriented improvements (no formal compliance audit claimed).
+- **Motion, Lifecycle & Asset Loading (`js/matrix.js`, `js/particles.js`, `js/animations.js`, `js/typewriter.js`, `js/main.js`, `index.html`):** Fixed invalid `ctx.font` in `js/matrix.js`, throttled/paused canvas and typewriter loops offscreen or when `document.hidden`, added `prefers-reduced-motion` handling (and disabled modal/toast transitions under reduced motion), fail-open scroll reveals, rAF scroll-spy and cursor follower. Replaced `css/main.css` `@import` waterfall with 5 parallel `<link>` tags and added `defer` to all 15 scripts in `index.html`.
+  - Measured structural asset deltas vs Phase 5 baseline (`9a53f3b`): `@import` waterfall `5 → 0`, blocking `<script>` tags `15 → 0` (15 deferred), contribution fetch sites `2 → 1`, `index.html` `113,103 → 115,304 B`, `about.html` `30,881 → 34,408 B`, `css/` (7 files) `96,171 → 104,287 B`, `js/` (15 files) `193,994 → 222,438 B`.
+- **Evidence Copy Qualifications (`js/projects-data.js`, `scripts/case-studies-data.js`, `js/cli.js`):** Qualified FlyBot IoT safety/runaway statements as simulation-tested behavior with physical hardware validation pending; distinguished Emotion Classification Engine's 16,000-sample source dataset from its 80/20 split (`12,800` train / `3,200` test); replaced `Verified Metric:` with `Documented Metric:` in CLI project entries; qualified minor absolute claims across CodeRoast, Kundali, PDF QA, and Next Word Prediction.
 
 ---
 
-## 7. Key Files Reference
+## 7. Planned Roadmap (Phase 7)
+- **Phase 7:** Replace `assets/og-preview.png` (currently legacy `GAURAV_DULAL` 1024×1024 JPEG with `.png` extension; does not match `1200x630` OG metadata) and finalize SEO/social preview verification.
+
+---
+
+## 8. Key Files Reference
 - `index.html`: Primary landing page (terminal UI, boot sequence, projects, skills, education, stats, contact form, Gyr0shell modal)
 - `about.html`: Standalone text-based profile page for crawlers & recruiters (projects, skills, and education synced via scripts)
 - `projects/*.html`: Six standalone evidence-backed case studies generated from `scripts/case-studies-data.js`
@@ -69,6 +78,7 @@
 - `js/skills-data.js`: Single source of truth for skills tree, summary, and neural graph (7 categories, 83 skills)
 - `js/education-data.js`: Single source of truth for degree and 4 verified certifications
 - `scripts/sync-projects.js` / `scripts/sync-skills-education.js` / `scripts/sync-case-studies.js`: Deterministic HTML generators and drift checkers (`--check`)
+- `scripts/test-activity-integrity.js`: Unit and failure-mode verification script for `js/stats.js`
 - `css/variables.css`: Color tokens and dark/amber/cyan/matrix/light theme definitions
 - `css/sections.css`: Section layouts, project showcase cards, badges, responsive rules
 - `css/terminal.css`: Navigation bar, terminal window chrome, traffic-light dots
@@ -77,7 +87,7 @@
 - `js/boot.js`: Terminal boot sequence and uptime badge
 - `js/typewriter.js`: Hero role switcher
 - `js/skills.js` / `js/skills-graph.js`: Directory tree renderer & Canvas neural skills graph visualizer (v3.1)
-- `js/stats.js`: GitHub/LeetCode live API sync, streak calculation, lazy heatmap
+- `js/stats.js`: Validated single-flight GitHub/LeetCode API sync, UTC streak math, honest caching, heatmap renderer
 - `js/cli.js`: Gyr0shell v2.6.0 CLI emulator, virtual filesystem, `nvtop` demo, ASCII Snake
 - `resume/Sirjan_Dulal_CV.pdf`: Current downloadable CV
 - `.assetsignore` / `wrangler.jsonc`: Cloudflare Workers static assets deployment config

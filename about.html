@@ -74,6 +74,15 @@
     }
     </script>
 
+    <!-- Early Theme Init to prevent flash -->
+    <script>
+        try {
+            if (localStorage.getItem('portfolio_theme_mode') === 'light') {
+                document.documentElement.classList.add('theme-light');
+            }
+        } catch (e) {}
+    </script>
+
     <style>
         :root {
             --bg: #0D1117;
@@ -82,9 +91,72 @@
             --green: #3FB950;
             --blue: #58A6FF;
             --cyan: #39D353;
+            --amber: #D29922;
             --white: #E6EDF3;
             --muted: #8B949E;
             --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+        }
+
+        html.theme-light,
+        body.theme-light {
+            --bg: #F6F8FA;
+            --surface: #FFFFFF;
+            --border: #D0D7DE;
+            --green: #1A7F37;
+            --blue: #0969DA;
+            --cyan: #1A7F37;
+            --amber: #9A6700;
+            --white: #1F2328;
+            --muted: #57606A;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -120px;
+            left: 1rem;
+            z-index: 1000;
+            background: var(--green);
+            color: #0D1117;
+            padding: 0.55rem 0.9rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            top: 0.85rem;
+            outline: 2px solid var(--white);
+            outline-offset: 2px;
+        }
+
+        body.theme-light .skip-link { color: #FFFFFF; }
+
+        .profile-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-theme-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--white);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            min-height: 38px;
+            padding: 0 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .profile-theme-btn:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -163,9 +235,9 @@
         }
 
         .skill-badge-learning {
-            color: #d29922;
+            color: var(--amber);
             border-style: dashed;
-            border-color: rgba(210, 153, 34, 0.55);
+            border-color: var(--amber);
         }
 
         .edu-box {
@@ -317,7 +389,13 @@
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="profile-topbar">
+        <a class="back-link" style="margin-top: 0;" href="/">Back to terminal</a>
+        <button type="button" class="profile-theme-btn" id="themeToggleBtn" aria-label="Switch to Light Mode">🌙 Light</button>
+    </div>
 
+    <main id="main-content">
     <h1>Sirjan Dulal</h1>
     <p class="subtitle">Also known as <strong style="color: var(--green);">gyr0byte</strong> · AI/ML Developer &amp; Computing Student</p>
 
@@ -604,6 +682,8 @@
 
     <a class="back-link" href="/">Back to terminal</a>
 
+    </main>
+
     <footer>
         <p><span id="dynamicCopyright">&copy; 2025–2026</span> Sirjan Dulal (gyr0byte). All rights reserved.</p>
     </footer>
@@ -614,6 +694,27 @@
             const y = new Date().getFullYear();
             copyrightEl.innerHTML = y <= 2025 ? '&copy; 2025' : `&copy; 2025–${y}`;
         }
+        (function() {
+            const btn = document.getElementById('themeToggleBtn');
+            function applyTheme(isLight) {
+                document.documentElement.classList.toggle('theme-light', isLight);
+                document.body.classList.toggle('theme-light', isLight);
+                if (btn) {
+                    btn.textContent = isLight ? '☀️ Dark' : '🌙 Light';
+                    btn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+                }
+            }
+            let isLight = false;
+            try { isLight = localStorage.getItem('portfolio_theme_mode') === 'light'; } catch (e) {}
+            applyTheme(isLight);
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    const next = !document.body.classList.contains('theme-light');
+                    try { localStorage.setItem('portfolio_theme_mode', next ? 'light' : 'dark'); } catch (e) {}
+                    applyTheme(next);
+                });
+            }
+        })();
     </script>
 
 </body>

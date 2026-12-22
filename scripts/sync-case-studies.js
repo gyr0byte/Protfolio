@@ -135,6 +135,7 @@ function renderCaseStudyHtml(cs, project, prevItem, nextItem, tierTitle) {
     <link rel="stylesheet" href="../css/case-study.css">
 </head>
 <body class="cs-page">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="cs-header">
         <a href="../index.html" class="nav-logo" aria-label="Sirjan Dulal home">
             <span>&gt;</span> gyr0byte_<span class="blink-cursor" aria-hidden="true"></span>
@@ -147,7 +148,7 @@ function renderCaseStudyHtml(cs, project, prevItem, nextItem, tierTitle) {
         </nav>
     </header>
 
-    <main class="cs-container">
+    <main class="cs-container" id="main-content">
         <nav class="cs-breadcrumb" aria-label="Breadcrumb">
             <span class="prompt-user">sirjan@gyr0byte:~$</span>
             <a href="../index.html">~</a> /

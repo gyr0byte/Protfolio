@@ -36,7 +36,36 @@ body {
     background: var(--terminal-green);
 }
 
-/* Scanline Effect Overlay */
+/* Skip to Content Link (visible on keyboard focus) */
+.skip-link {
+    position: fixed;
+    top: -120px;
+    left: 1rem;
+    z-index: 10002;
+    background: var(--terminal-green);
+    color: #0D1117;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    transition: top 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 0.85rem;
+    outline: 2px solid var(--white-text);
+    outline-offset: 2px;
+}
+
+body.theme-light .skip-link {
+    color: #FFFFFF;
+}
+
+/* Scanline Effect Overlay (softened for text contrast; disabled in light & reduced motion) */
 .scanlines {
     position: fixed;
     top: 0;
@@ -55,7 +84,25 @@ body {
     );
     background-size: 100% 4px, 6px 100%;
     z-index: 9999;
-    opacity: 0.7;
+    opacity: 0.22;
+}
+
+body.theme-light .scanlines {
+    opacity: 0;
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scanlines,
+    .cursor-follower {
+        display: none !important;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-follower {
+        display: none !important;
+    }
 }
 
 /* Matrix Canvas Background Layer */
@@ -74,14 +121,17 @@ body {
 /* Custom Cursor Follower */
 .cursor-follower {
     position: fixed;
+    top: 0;
+    left: 0;
     width: 18px;
     height: 18px;
     border: 1px solid var(--terminal-green);
     pointer-events: none;
     z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.05s ease-out, opacity 0.2s ease;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+    transition: opacity 0.2s ease;
     opacity: 0;
+    will-change: transform;
     box-shadow: 0 0 10px var(--glow-color);
 }
 .cursor-follower::after {

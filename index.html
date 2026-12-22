@@ -92,15 +92,16 @@
     </script>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- CRT Scanline Effect Overlay -->
-    <div class="scanlines"></div>
+    <div class="scanlines" aria-hidden="true"></div>
 
     <!-- Canvas Layer for Matrix Digital Rain -->
-    <canvas id="matrixCanvas"></canvas>
+    <canvas id="matrixCanvas" aria-hidden="true"></canvas>
 
     <!-- Mouse Crosshair Follower -->
-    <div class="cursor-follower" id="cursorFollower"></div>
+    <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
 
     <!-- Navigation Header -->
     <header class="nav-header">
@@ -142,17 +143,17 @@
         </div>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
 
         <!-- SECTION 1: HERO -->
         <section id="hero">
             <canvas id="particleCanvas" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.45;"></canvas>
             <div class="terminal-window hero-terminal">
                 <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span class="dot red" onclick="toggleTerminalModal()" title="Launch Terminal Modal"></span>
-                        <span class="dot yellow" onclick="toggleMatrix()" title="Toggle Matrix Rain"></span>
-                        <span class="dot green" onclick="toggleAudio()" title="Toggle Sound"></span>
+                    <div class="terminal-dots" role="group" aria-label="Terminal window shortcuts">
+                        <button type="button" class="dot red" onclick="toggleTerminalModal()" title="Launch Terminal Modal" aria-label="Launch interactive CLI modal" style="border:none;padding:0;"></button>
+                        <button type="button" class="dot yellow" onclick="toggleMatrix()" title="Toggle Matrix Rain" aria-label="Toggle Matrix digital rain" style="border:none;padding:0;"></button>
+                        <button type="button" class="dot green" onclick="toggleAudio()" title="Toggle Sound" aria-label="Toggle terminal audio" style="border:none;padding:0;"></button>
                     </div>
                     <span class="terminal-title">sirjan@gyr0byte: ~</span>
                     <span class="cli-hint">[Ctrl + ~ for CLI]</span>
@@ -192,7 +193,7 @@
 
                     <div class="hero-status-bar" id="bootSequence">
                         <span class="hero-status-item">
-                            <span class="prompt-symbol">&gt;</span> focus: <span id="roleText">ML Pipelines &amp; NLP</span><span class="blink-cursor" aria-hidden="true"></span>
+                            <span class="prompt-symbol" aria-hidden="true">&gt;</span> focus: <span id="roleText" aria-live="off">ML Pipelines &amp; NLP</span><span class="blink-cursor" aria-hidden="true"></span>
                         </span>
                         <span class="hero-status-sep" aria-hidden="true">·</span>
                         <span class="hero-status-item hero-status-streak">
@@ -213,7 +214,7 @@
 
 
         <!-- SECTION 2: ABOUT / WHOAMI -->
-        <div class="section-divider"><span>cd ~/whoami</span></div>
+        <div class="section-divider" aria-hidden="true"><span>cd ~/whoami</span></div>
         <section id="whoami">
             <h2 class="command-header">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
@@ -270,7 +271,7 @@
 
 
         <!-- SECTION 3: PROJECTS / ls -la ~/projects -->
-        <div class="section-divider"><span>cd ~/projects</span></div>
+        <div class="section-divider" aria-hidden="true"><span>cd ~/projects</span></div>
         <section id="projects" aria-labelledby="projects-command-heading">
             <h2 class="command-header" id="projects-command-heading">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
@@ -647,7 +648,7 @@
 
 
         <!-- SECTION 4: SKILLS / ls -la skills/ -->
-        <div class="section-divider"><span>cd ~/skills</span></div>
+        <div class="section-divider" aria-hidden="true"><span>cd ~/skills</span></div>
         <section id="skills">
             <h2 class="command-header">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
@@ -1023,7 +1024,7 @@
                             <span>🕸️ NEURAL_SKILL_GRAPH v3.1 (Interactive Physics · Drag &amp; Touch)</span>
                             <span class="graph-status-badge">● LIVE SIMULATION</span>
                         </div>
-                        <canvas id="skillsGraphCanvas" class="skills-graph-canvas"></canvas>
+                        <canvas id="skillsGraphCanvas" class="skills-graph-canvas" role="img" aria-label="Interactive neural network visualization of 83 skills across 7 categories. Use the Directory Tree view or Core AI/ML overview above for full keyboard and screen-reader access."></canvas>
                         
                         <div class="skills-graph-cue" style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--secondary-text); font-family: var(--font-mono); flex-wrap: wrap; gap: 0.5rem;">
                             <span>💡 Tip: Hover or tap nodes for details · Dashed amber ring = Currently Learning · Click filter pills to isolate clusters</span>
@@ -1039,7 +1040,7 @@
 
 
         <!-- SECTION 5: EDUCATION & CERTIFICATIONS -->
-        <div class="section-divider"><span>cd ~/education</span></div>
+        <div class="section-divider" aria-hidden="true"><span>cd ~/education</span></div>
         <section id="education" aria-labelledby="education-command-heading">
             <h2 class="command-header" id="education-command-heading">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
@@ -1126,7 +1127,7 @@
         </section>
 
         <!-- SECTION 6: GITHUB STATS / curl stats -->
-        <div class="section-divider"><span>cd ~/stats</span></div>
+        <div class="section-divider" aria-hidden="true"><span>cd ~/stats</span></div>
         <section id="stats">
             <h2 class="command-header">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
@@ -1181,7 +1182,7 @@
 
 
         <!-- SECTION 7: CONTACT / send --message -->
-        <div class="section-divider"><span>cd ~/contact</span></div>
+        <div class="section-divider" aria-hidden="true"><span>cd ~/contact</span></div>
         <section id="contact">
             <h2 class="command-header">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
@@ -1196,7 +1197,7 @@
 
             <div class="terminal-window">
                 <div class="terminal-header">
-                    <div class="terminal-dots">
+                    <div class="terminal-dots" aria-hidden="true">
                         <span class="dot red"></span>
                         <span class="dot yellow"></span>
                         <span class="dot green"></span>
@@ -1215,40 +1216,40 @@
                             <input type="checkbox" name="botcheck" style="display: none;">
 
                             <div class="form-group">
-                                <label>&gt; To:</label>
+                                <label for="toEmailInput">&gt; To:</label>
                                 <div class="input-copy-wrapper">
-                                    <input type="text" class="form-control" id="toEmailInput" value="gqurav69@gmail.com" readonly style="opacity: 0.7;">
+                                    <input type="text" class="form-control" id="toEmailInput" value="gqurav69@gmail.com" readonly style="opacity: 0.9;">
                                     <button type="button" class="btn-copy-email" id="btnCopyEmail" onclick="copyEmailToClipboard()">[Copy 📋]</button>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>&gt; From (your name):</label>
-                                <input type="text" name="name" id="formName" class="form-control" placeholder="Enter your name..." required>
+                                <label for="formName">&gt; From (your name):</label>
+                                <input type="text" name="name" id="formName" class="form-control" placeholder="Enter your name..." autocomplete="name" required>
                             </div>
                             <div class="form-group">
-                                <label>&gt; Reply-to (your email):</label>
-                                <input type="email" name="email" id="formEmail" class="form-control" placeholder="you@example.com" required>
+                                <label for="formEmail">&gt; Reply-to (your email):</label>
+                                <input type="email" name="email" id="formEmail" class="form-control" placeholder="you@example.com" autocomplete="email" required>
                             </div>
                             <div class="form-group">
-                                <label>&gt; Subject:</label>
-                                <div class="subject-chips">
-                                    <button type="button" class="chip-btn" onclick="selectSubjectChip(this, '💼 AI/ML Internship Opportunity')">[💼 AI/ML Internship Opportunity]</button>
-                                    <button type="button" class="chip-btn" onclick="selectSubjectChip(this, '🤖 GenAI / RAG Collaboration')">[🤖 GenAI / RAG Collaboration]</button>
-                                    <button type="button" class="chip-btn" onclick="selectSubjectChip(this, '💬 Technical Discussion')">[💬 Technical Discussion]</button>
-                                    <button type="button" class="chip-btn" onclick="selectSubjectChip(this, '📩 General Inquiry')">[📩 General Inquiry]</button>
+                                <label for="formSubject">&gt; Subject:</label>
+                                <div class="subject-chips" role="group" aria-label="Subject presets">
+                                    <button type="button" class="chip-btn" aria-pressed="false" onclick="selectSubjectChip(this, '💼 AI/ML Internship Opportunity')">[💼 AI/ML Internship Opportunity]</button>
+                                    <button type="button" class="chip-btn" aria-pressed="false" onclick="selectSubjectChip(this, '🤖 GenAI / RAG Collaboration')">[🤖 GenAI / RAG Collaboration]</button>
+                                    <button type="button" class="chip-btn" aria-pressed="false" onclick="selectSubjectChip(this, '💬 Technical Discussion')">[💬 Technical Discussion]</button>
+                                    <button type="button" class="chip-btn" aria-pressed="false" onclick="selectSubjectChip(this, '📩 General Inquiry')">[📩 General Inquiry]</button>
                                 </div>
                                 <input type="text" name="subject" id="formSubject" class="form-control" placeholder="Select a preset above or type subject line..." required>
                             </div>
                             <div class="form-group">
-                                <label>&gt; Message:</label>
-                                <textarea name="message" id="formMessage" class="form-control" placeholder="Write your message here..." required></textarea>
+                                <label for="formMessage">&gt; Message:</label>
+                                <textarea name="message" id="formMessage" class="form-control" placeholder="Write your message here..." aria-describedby="messageTelemetry" required></textarea>
                                 <div class="message-telemetry" id="messageTelemetry">[CHARS: 0 | WORDS: 0 | EST. READ: 0s]</div>
                             </div>
                             <button type="submit" class="btn-submit" id="formSubmitBtn">
                                 [Send Message ↵]
                             </button>
                         </form>
-                    <div id="formStatus" style="margin-top: 1rem; color: var(--terminal-green); display: none;"></div>
+                    <div id="formStatus" role="status" aria-live="polite" style="margin-top: 1rem; color: var(--terminal-green); display: none;"></div>
                 </div>
             </div>
 
@@ -1300,21 +1301,21 @@
     </div>
 
     <!-- Interactive Terminal Emulator Modal Overlay -->
-    <div class="terminal-modal-overlay" id="terminalModal">
+    <div class="terminal-modal-overlay" id="terminalModal" role="dialog" aria-modal="true" aria-labelledby="terminalModalTitle" aria-hidden="true">
         <div class="terminal-modal-window">
             <div class="terminal-header">
-                <div class="terminal-dots">
-                    <span class="dot red" onclick="toggleTerminalModal()"></span>
+                <div class="terminal-dots" aria-hidden="true">
+                    <span class="dot red"></span>
                     <span class="dot yellow"></span>
                     <span class="dot green"></span>
                 </div>
-                <span class="terminal-title">Gyr0shell v2.6.0 — Interactive CLI Emulator</span>
-                <button class="nav-btn modal-close-btn" onclick="toggleTerminalModal()" title="Close Terminal">
+                <span class="terminal-title" id="terminalModalTitle">Gyr0shell v2.6.0 — Interactive CLI Emulator</span>
+                <button type="button" class="nav-btn modal-close-btn" onclick="toggleTerminalModal()" title="Close Terminal" aria-label="Close interactive terminal">
                     <span class="desktop-text">[ESC / CLOSE]</span>
                     <span class="mobile-text">[✕]</span>
                 </button>
             </div>
-            <div class="terminal-modal-body" id="modalCliBody">
+            <div class="terminal-modal-body" id="modalCliBody" role="log" aria-live="polite" aria-relevant="additions">
                 <div style="color: var(--terminal-green);">
                     Gyr0shell v2.6.0 (x86_64-pc-nepal-os)<br>
                     Type '<span style="color: var(--accent-orange);">help</span>' for available commands. Try '<span style="color: var(--amber-yellow);">neofetch</span>', '<span style="color: var(--cyan-blue);">nvtop</span>', '<span style="color: var(--terminal-green);">ls</span>', or '<span style="color: var(--accent-orange);">tree</span>'.<br>
@@ -1323,10 +1324,10 @@
             </div>
 
             <div class="terminal-modal-input-row">
-                <span class="cli-modal-prompt" id="modalCliPrompt" style="color: var(--accent-orange);">sirjan@gyr0byte:~$</span>
+                <label class="cli-modal-prompt" id="modalCliPrompt" for="modalCliInput" style="color: var(--accent-orange);">sirjan@gyr0byte:~$</label>
                 <div class="cli-input-wrapper modal-input-wrapper">
-                    <input type="text" id="modalCliInput" class="terminal-modal-input" placeholder="Enter command..." autocomplete="off" spellcheck="false">
-                    <span id="modalCliGhost" class="cli-ghost-text"></span>
+                    <input type="text" id="modalCliInput" class="terminal-modal-input" placeholder="Enter command..." aria-label="Terminal command input" autocomplete="off" spellcheck="false">
+                    <span id="modalCliGhost" class="cli-ghost-text" aria-hidden="true"></span>
                 </div>
             </div>
         </div>

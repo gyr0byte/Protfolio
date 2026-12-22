@@ -739,8 +739,8 @@
                     <button class="nav-btn" onclick="collapseAllSkills()">[- All]</button>
                 </div>
                 <div class="skills-view-toggle" style="display: flex; gap: 0.4rem;">
-                    <button class="chip-btn active" id="btnViewTree" onclick="switchSkillsView('tree')">[📂 Directory Tree View]</button>
-                    <button class="chip-btn" id="btnViewGraph" onclick="switchSkillsView('graph')">[🕸️ Neural Network Graph View]</button>
+                    <button type="button" class="skills-view-btn active" id="btnViewTree" aria-pressed="true" onclick="switchSkillsView('tree')">[📂 Directory Tree View]</button>
+                    <button type="button" class="skills-view-btn" id="btnViewGraph" aria-pressed="false" onclick="switchSkillsView('graph')">[🕸️ Neural Network Graph View]</button>
                 </div>
             </div>
 
@@ -1287,12 +1287,16 @@
     </footer>
 
     <!-- Floating Interactive Command Input -->
-    <div class="cli-floating-bar">
-        <span style="color: var(--terminal-green);">$</span>
-        <div class="cli-input-wrapper floating-input-wrapper">
-            <input type="text" id="cliCommandInput" class="cli-input" placeholder="type 'help'..." autocomplete="off" spellcheck="false">
-            <span id="floatingCliGhost" class="cli-ghost-text"></span>
+    <div class="cli-floating-bar" id="cliFloatingBar" aria-label="Quick CLI launcher">
+        <button type="button" class="cli-float-toggle" id="cliFloatToggle" onclick="toggleFloatingCliBar()" title="Minimize quick CLI bar" aria-label="Minimize quick CLI bar" aria-expanded="true">_</button>
+        <div class="cli-float-inner">
+            <span style="color: var(--terminal-green);" aria-hidden="true">$</span>
+            <div class="cli-input-wrapper floating-input-wrapper">
+                <input type="text" id="cliCommandInput" class="cli-input" placeholder="type 'help'..." aria-label="Quick terminal command input" autocomplete="off" spellcheck="false">
+                <span id="floatingCliGhost" class="cli-ghost-text" aria-hidden="true"></span>
+            </div>
         </div>
+        <button type="button" class="cli-float-open-pill" id="cliFloatOpenPill" onclick="toggleFloatingCliBar()" aria-label="Expand quick CLI bar" title="Expand quick CLI bar">&gt;_ CLI</button>
     </div>
 
     <!-- Interactive Terminal Emulator Modal Overlay -->

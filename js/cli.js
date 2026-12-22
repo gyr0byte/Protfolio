@@ -861,6 +861,10 @@ function launchNvtopMonitor() {
 
     renderNvtop();
 
+    const reducedMotion = typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nvtopRefreshMs = reducedMotion ? 2400 : 800;
+
     nvtopInterval = setInterval(() => {
         if (!nvtopActive) return;
         step += 8;
@@ -872,7 +876,7 @@ function launchNvtopMonitor() {
         gpuUtil = Math.round(87 + Math.random() * 7);
         vramUsed = Math.min(23.5, 16.2 + Math.random() * 0.4);
         renderNvtop();
-    }, 800);
+    }, nvtopRefreshMs);
 
     function nvtopKeyHandler(e) {
         if (!nvtopActive) return;
@@ -903,16 +907,57 @@ function stopNvtopMonitor() {
 window.stopNvtopMonitor = stopNvtopMonitor;
 
 // ─── Terminal Window & Modal Management ──────────────────────────────────
+let lastModalTrigger = null;
+let toastTimer = null;
+
+function applyFloatingCliState(minimized) {
+    const bar = document.getElementById('cliFloatingBar');
+    const toggleBtn = document.getElementById('cliFloatToggle');
+    if (!bar) return;
+    bar.classList.toggle('is-minimized', minimized);
+    if (toggleBtn) {
+        toggleBtn.setAttribute('aria-expanded', String(!minimized));
+    }
+}
+
+function toggleFloatingCliBar() {
+    const bar = document.getElementById('cliFloatingBar');
+    if (!bar) return;
+    const nextMinimized = !bar.classList.contains('is-minimized');
+    applyFloatingCliState(nextMinimized);
+    try {
+        sessionStorage.setItem('cli_float_minimized', nextMinimized ? '1' : '0');
+    } catch (e) {}
+    if (!nextMinimized) {
+        const input = document.getElementById('cliCommandInput');
+        if (input) input.focus();
+    }
+}
+
 function toggleTerminalModal() {
     const modal = document.getElementById('terminalModal');
     if (!modal) return;
 
-    modal.classList.toggle('active');
-    if (modal.classList.contains('active')) {
+    const isOpening = !modal.classList.contains('active');
+    if (isOpening) {
+        lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
         updatePromptDisplay();
         const input = document.getElementById('modalCliInput');
-        if (input) input.focus();
+        if (input) setTimeout(() => input.focus(), 20);
         showToast('CLI Terminal session opened. Type "help" for commands.');
+    } else {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (nvtopActive) stopNvtopMonitor();
+        if (typeof window.stopSnakeGame === 'function') window.stopSnakeGame();
+        if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+            lastModalTrigger.focus();
+            lastModalTrigger = null;
+        }
     }
 }
 
@@ -922,16 +967,22 @@ function showToast(msg) {
         toast = document.createElement('div');
         toast.id = 'terminalToast';
         toast.className = 'terminal-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
     }
 
     toast.textContent = `> ${msg}`;
     toast.classList.add('show');
 
-    setTimeout(() => {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
         toast.classList.remove('show');
+        toastTimer = null;
     }, 2800);
 }
+
+window.toggleFloatingCliBar = toggleFloatingCliBar;
 
 // ─── Command Processor ───────────────────────────────────────────────────
 function processCommand(rawCmd) {
@@ -1325,6 +1376,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Restore minimized floating CLI preference
+    try {
+        if (sessionStorage.getItem('cli_float_minimized') === '1') {
+            applyFloatingCliState(true);
+        }
+    } catch (e) {}
+
+    // Close modal when clicking backdrop & trap focus inside active dialog
+    const modalOverlay = document.getElementById('terminalModal');
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay && modalOverlay.classList.contains('active')) {
+                toggleTerminalModal();
+            }
+        });
+        modalOverlay.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' || !modalOverlay.classList.contains('active')) return;
+            const focusable = Array.from(modalOverlay.querySelectorAll('button, input, a[href], [tabindex]:not([tabindex="-1"])'))
+                .filter(el => !el.disabled && el.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+    }
+
     // Global keyboard shortcuts `Ctrl + ~` to open Terminal Modal and `Escape` to close
     document.addEventListener('keydown', (e) => {
         if (e.ctrlKey && e.key === '`') {
@@ -1476,6 +1559,20 @@ function launchSnakeGame() {
         }
     }
 
+    function stopSnakeCleanup() {
+        if (!snakeGameActive) return;
+        gameOver = true;
+        if (snakeInterval) {
+            clearInterval(snakeInterval);
+            snakeInterval = null;
+        }
+        snakeGameActive = false;
+        document.removeEventListener('keydown', snakeKeyHandler);
+        gameDiv.textContent += `\n\n  Game stopped. Final Score: ${score}`;
+        body.scrollTop = body.scrollHeight;
+    }
+
+    window.stopSnakeGame = stopSnakeCleanup;
     document.addEventListener('keydown', snakeKeyHandler);
     appendCliOutput('[SNAKE] Game launched! Use WASD or Arrow keys. Press Q to quit.');
     render();

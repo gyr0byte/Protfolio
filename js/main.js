@@ -27,8 +27,14 @@ function selectSubjectChip(btn, text) {
         subjectInput.value = text;
         subjectInput.focus();
     }
-    document.querySelectorAll('.chip-btn').forEach(c => c.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#contact .subject-chips .chip-btn').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+    });
+    if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+    }
     if (typeof playClickSound === 'function') playClickSound(700, 0.02);
 }
 
@@ -135,9 +141,36 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && navLinks.classList.contains('show')) {
                 closeNavDrawer();
+                navToggle.focus();
             }
         });
+
+        // Close mobile drawer automatically when resizing to desktop width
+        if (typeof window.matchMedia === 'function') {
+            const desktopMq = window.matchMedia('(min-width: 961px)');
+            const onDesktopChange = (e) => {
+                if (e.matches && navLinks.classList.contains('show')) {
+                    closeNavDrawer();
+                }
+            };
+            if (desktopMq.addEventListener) desktopMq.addEventListener('change', onDesktopChange);
+            else if (desktopMq.addListener) desktopMq.addListener(onDesktopChange);
+        }
     }
+
+    // Hide floating CLI bar while typing inside contact form inputs (prevents virtual keyboard overlap)
+    const formFields = document.querySelectorAll('#contactForm input, #contactForm textarea');
+    formFields.forEach(field => {
+        field.addEventListener('focus', () => document.body.classList.add('form-input-focused'));
+        field.addEventListener('blur', () => {
+            setTimeout(() => {
+                const active = document.activeElement;
+                if (!active || !active.closest || !active.closest('#contactForm')) {
+                    document.body.classList.remove('form-input-focused');
+                }
+            }, 60);
+        });
+    });
 
     // 3. Scroll Section Active Navigation Tracker
     const sections = document.querySelectorAll('section[id]');

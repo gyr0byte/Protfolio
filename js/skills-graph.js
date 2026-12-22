@@ -1223,8 +1223,14 @@
                 const gr = graphEl.getBoundingClientRect();
                 isInViewport = gr.bottom > 0 && gr.top < window.innerHeight;
             }
-            if (btnTree) btnTree.classList.remove('active');
-            if (btnGraph) btnGraph.classList.add('active');
+            if (btnTree) {
+                btnTree.classList.remove('active');
+                btnTree.setAttribute('aria-pressed', 'false');
+            }
+            if (btnGraph) {
+                btnGraph.classList.add('active');
+                btnGraph.setAttribute('aria-pressed', 'true');
+            }
             if (treeControls) treeControls.style.visibility = 'hidden';
 
             if (!isInitialized) {
@@ -1237,8 +1243,14 @@
         } else {
             if (treeEl) treeEl.style.display = 'block';
             if (graphEl) graphEl.style.display = 'none';
-            if (btnTree) btnTree.classList.add('active');
-            if (btnGraph) btnGraph.classList.remove('active');
+            if (btnTree) {
+                btnTree.classList.add('active');
+                btnTree.setAttribute('aria-pressed', 'true');
+            }
+            if (btnGraph) {
+                btnGraph.classList.remove('active');
+                btnGraph.setAttribute('aria-pressed', 'false');
+            }
             if (treeControls) treeControls.style.visibility = 'visible';
 
             if (animFrame) {

@@ -220,7 +220,8 @@ header.nav-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
+    min-height: 44px;
+    min-width: 44px;
     padding: 0 11px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -235,11 +236,12 @@ header.nav-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
+    min-height: 44px;
+    min-width: 44px;
     background: var(--card-bg);
     border: 1px solid var(--border);
     color: var(--terminal-green);
-    padding: 0 10px;
+    padding: 0 12px;
     border-radius: 4px;
     font-family: var(--font-mono);
     font-size: 0.82rem;
@@ -268,7 +270,7 @@ section[id] {
 @media (max-width: 960px) {
     header.nav-header {
         padding: 0 1rem;
-        height: 54px;
+        height: 58px;
     }
 
     .nav-logo {
@@ -290,7 +292,7 @@ section[id] {
     .nav-links {
         display: none;
         position: fixed;
-        top: 54px;
+        top: 58px;
         left: 0;
         right: 0;
         background-color: var(--bg);
@@ -301,7 +303,7 @@ section[id] {
         gap: 0.35rem;
         z-index: 999;
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-        max-height: calc(100vh - 54px);
+        max-height: calc(100dvh - 58px);
         overflow-y: auto;
     }
 

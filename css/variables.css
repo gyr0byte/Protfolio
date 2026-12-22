@@ -109,10 +109,46 @@ body.theme-light .cli-floating-bar {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 
-body.theme-light .terminal-modal-content {
+body.theme-light .terminal-modal-window {
     background: #FFFFFF;
-    border-color: #D0D7DE;
+    border-color: #1A7F37;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+}
+
+body.theme-light .terminal-modal-input-row {
+    background-color: #EAEEF2;
+    border-top-color: #D0D7DE;
+}
+
+body.theme-light .nvtop-container {
+    background: #F6F8FA;
+    border-color: #1A7F37;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+body.theme-light .nvtop-stat-card {
+    background: #FFFFFF;
+}
+
+body.theme-light .cli-completion-grid {
+    background: #F0F3F6;
+}
+
+body.theme-light .cli-hint-box {
+    background: #F0F3F6;
+    border-color: #D0D7DE;
+}
+
+body.theme-light .btn-copy-email {
+    background: #FFFFFF;
+}
+
+body.theme-light .nav-links {
+    background-color: #F6F8FA;
+}
+
+body.theme-light .bar-track {
+    background: #FFFFFF;
 }
 
 body.theme-light .form-control {

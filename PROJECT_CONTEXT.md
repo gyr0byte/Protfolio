@@ -46,20 +46,29 @@
 
 ---
 
-## 5. Planned Roadmap (Phases 5–7)
-- **Phase 5:** Case studies and real application screenshot assets.
-- **Phase 6:** Comprehensive accessibility, mobile responsiveness, and performance fixes (e.g. `.chip-btn` collision, light-mode drawer/modal overrides, duplicate contributions API fetch, off-screen canvas throttling, `prefers-reduced-motion`).
+## 5. Completed in Phase 5 (Dec 2026)
+- **Case Study Architecture & Styling:** Created `css/case-study.css` (terminal-inspired, Dark/Light theme persistence via `portfolio_theme_mode`, responsive breakpoints, keyboard focus outlines), `scripts/case-studies-data.js` (repo-audited technical content for the six priority projects), and `scripts/sync-case-studies.js` (`--check` supported, validates asset presence & forbids stale tokens/local drive paths).
+- **Six Standalone Static Case Studies (`projects/*.html`, no JS required):** `coderoast.html`, `kundali.html`, `flybot-iot.html`, `emotion-classification-engine.html`, `pdf-question-answering.html`, and `next-word-prediction.html` — each with overview, role/contribution, pipeline/architecture breakdown, model/engineering decisions, verified evidence, honest limitations/caveats, repo/source/demo links, and previous/next pagination.
+- **Visual Evidence & Provenance:** Added genuine application screenshot `assets/case-studies/next-word-prediction-app.png` (`1920×970`, sourced from `Next_Word_Prediction-LSTM-/docs/screenshot.png`) and three accurate, clearly labeled architecture SVG schematics (`kundali.svg`, `flybot-iot.svg`, `pdf-qa.svg`), reusing `coderoast.svg` and `emotion-classifier.svg`.
+- **Integration & SEO:** Extended `js/projects-data.js` with `caseStudyUrl`, updated `scripts/sync-projects.js` to render `View Case Study →` on `index.html` and `about.html` (and verify files exist on disk), updated `js/cli.js` (`projects` and `repositories/*.md`), and added all six URLs to `sitemap.xml`.
+
+---
+
+## 6. Planned Roadmap (Phases 6–7)
+- **Phase 6:** Comprehensive accessibility, mobile responsiveness, and performance fixes (e.g. `.chip-btn` collision, light-mode drawer/modal overrides, floating CLI prompt positioning, duplicate contributions API fetch, off-screen canvas throttling, `prefers-reduced-motion`).
 - **Phase 7:** Replace `assets/og-preview.png` (currently legacy `GAURAV_DULAL` 1024×1024 JPEG with `.png` extension; does not match `1200x630` OG metadata) and finalize deployment verification.
 
 ---
 
-## 6. Key Files Reference
+## 7. Key Files Reference
 - `index.html`: Primary landing page (terminal UI, boot sequence, projects, skills, education, stats, contact form, Gyr0shell modal)
 - `about.html`: Standalone text-based profile page for crawlers & recruiters (projects, skills, and education synced via scripts)
-- `js/projects-data.js`: Single source of truth for the 5-tier, 9-project showcase
+- `projects/*.html`: Six standalone evidence-backed case studies generated from `scripts/case-studies-data.js`
+- `css/case-study.css`: Shared styling for standalone case study pages
+- `js/projects-data.js`: Single source of truth for the 5-tier, 9-project showcase (includes `caseStudyUrl`)
 - `js/skills-data.js`: Single source of truth for skills tree, summary, and neural graph (7 categories, 83 skills)
 - `js/education-data.js`: Single source of truth for degree and 4 verified certifications
-- `scripts/sync-projects.js` / `scripts/sync-skills-education.js`: Deterministic HTML generators and drift checkers (`--check`)
+- `scripts/sync-projects.js` / `scripts/sync-skills-education.js` / `scripts/sync-case-studies.js`: Deterministic HTML generators and drift checkers (`--check`)
 - `css/variables.css`: Color tokens and dark/amber/cyan/matrix/light theme definitions
 - `css/sections.css`: Section layouts, project showcase cards, badges, responsive rules
 - `css/terminal.css`: Navigation bar, terminal window chrome, traffic-light dots

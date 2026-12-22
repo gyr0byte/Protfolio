@@ -99,14 +99,17 @@ body.form-input-focused .cli-floating-bar {
     align-items: center;
     justify-content: center;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
     padding: 1rem;
 }
 
 .terminal-modal-overlay.active {
     opacity: 1;
+    visibility: visible;
     pointer-events: all;
+    transition: opacity 0.2s ease, visibility 0s linear 0s;
 }
 
 .terminal-modal-window {
@@ -509,4 +512,12 @@ body.form-input-focused .cli-floating-bar {
 .nvtop-quit-btn:hover {
     background: var(--accent-orange);
     color: #0D1117;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-modal-overlay,
+    .terminal-modal-overlay.active,
+    .terminal-toast {
+        transition: none;
+    }
 }

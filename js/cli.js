@@ -16,7 +16,7 @@ const virtualFileSystem = {
                 type: "file",
                 get content() {
                     const streakVal = window.liveCurrentStreak || (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
-                    return `{\n  "name": "Sirjan Dulal",\n  "alias": "gyr0byte",\n  "title": "AI/ML Developer & Computing Student",\n  "location": "Belbari, Morang, Nepal",\n  "education": {\n    "degree": "BSc (Hons) Computing",\n    "institution": "Itahari International College",\n    "awarding_university": "London Metropolitan University",\n    "period": "September 2025 – May 2028 (expected)",\n    "status": "Year 2, Semester 1",\n    "achievement": "A grades in all five first-year modules"\n  },\n  "focus": ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI"],\n  "availability": "Open to remote AI/ML internships",\n  "languages": ["Python", "Java", "JavaScript", "SQL"],\n  "ml_stack": ["PyTorch", "Scikit-learn", "XGBoost", "TensorFlow", "Keras"],\n  "nlp": ["TF-IDF", "LSTM", "AST Parsing", "Stacking Ensembles", "Transformers"],\n  "tools": ["Git", "Streamlit", "FastAPI", "Flask", "Jupyter", "Plotly"],\n  "deploy": ["Render", "Streamlit Cloud", "Cloudflare"],\n  "repositories": "32+ public on GitHub",\n  "contributions": "3,784+",\n  "streak": "${streakVal} days",\n  "research": "OOP Purity Quantitative Framework (Journal Submission 2026)",\n  "linkedin": "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",\n  "email": "gqurav69@gmail.com"\n}`;
+                    return `{\n  "name": "Sirjan Dulal",\n  "alias": "gyr0byte",\n  "title": "AI/ML Developer & Computing Student",\n  "location": "Belbari, Morang, Nepal",\n  "education": {\n    "degree": "BSc (Hons) Computing",\n    "institution": "Itahari International College",\n    "awarding_university": "London Metropolitan University",\n    "period": "September 2025 – May 2028 (expected)",\n    "status": "Year 2, Semester 1",\n    "achievement": "A grades in all five first-year modules"\n  },\n  "focus": ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI"],\n  "availability": "Open to remote AI/ML internships",\n  "languages": ["Python", "Java", "JavaScript", "SQL"],\n  "ml_stack": ["PyTorch", "Scikit-learn", "XGBoost", "TensorFlow", "Keras"],\n  "nlp": ["TF-IDF", "LSTM", "AST Parsing", "Stacking Ensembles", "Transformers"],\n  "tools": ["Git", "Streamlit", "FastAPI", "Flask", "Jupyter", "Plotly"],\n  "deploy": ["Render", "Streamlit Cloud", "Cloudflare"],\n  "repositories": "32+ public on GitHub",\n  "contributions": "3,784+",\n  "streak": "${streakVal} days",\n  "linkedin": "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",\n  "email": "gqurav69@gmail.com"\n}`;
                 }
             },
             ".bashrc": {
@@ -25,41 +25,14 @@ const virtualFileSystem = {
 export CUDA_VISIBLE_DEVICES=0
 export TORCH_CUDA_ARCH_LIST="8.9;9.0"
 export WANDB_PROJECT="sirjan-ai-ml"
-export PYTHONPATH="$PYTHONPATH:~/research:~/repositories"
+export PYTHONPATH="$PYTHONPATH:~/repositories"
 
 # ML & Engineering Aliases
 alias ll='ls -la'
 alias python='python3.12'
 alias train='python -m torch.distributed.run train_transformer.py'
 alias monitor='nvtop'
-alias purity='python ~/research/ast_analyzer.py'
 alias gitstat='curl github.com/gyr0byte/stats'`
-            },
-            "research": {
-                type: "dir",
-                children: {
-                    "paper.txt": {
-                        type: "file",
-                        content: `PAPER: A Quantitative Framework for Evaluating Object-Oriented Purity in Modern Programming Languages
-AUTHORS: Sirjan Dulal + 3 collaborators
-STATUS: In Progress → Journal Submission (2026)
-CONTRIBUTIONS:
-1. 7-category, 24-subcriterion objective scoring matrix for OOP paradigm compliance.
-2. Automated static AST analyzer parsing codebases across Python, Java, C++, and JavaScript.
-3. Benchmarked 100+ open-source repositories to derive empirical purity distribution.`
-                    },
-                    "abstract.txt": {
-                        type: "file",
-                        content: `Abstract: Object-oriented programming remains foundational to modern software systems, yet real-world implementations frequently diverge from textbook OOP purity. We present an objective 7-category, 24-subcriterion quantitative evaluation framework powered by AST visitors that compute rigorous metric scores across diverse multi-paradigm languages.`
-                    },
-                    "methodology.md": {
-                        type: "file",
-                        content: `## Research Methodology
-1. AST Extraction: Static node visitor traversal across multi-language codebases.
-2. Metric formulation: Encapsulation index, inheritance depth, polymorphism density.
-3. Cross-language normalization: Benchmarking 100+ GitHub repositories.`
-                    }
-                }
             },
             "skills": {
                 type: "dir",
@@ -106,17 +79,9 @@ CONTRIBUTIONS:
 - Interactive Streamlit dashboard with radar charts
 - Repo: github.com/gyr0byte/CodeRoast`
                     },
-                    "oop-purity-analyzer.md": {
-                        type: "file",
-                        content: `# 2. OOP Purity Analyzer [Flask + Plotly + AST Static Analysis]
-- 7-category, 24-subcriterion objective scoring matrix for OOP purity
-- Automated static analyzer parsing Python, Java, C++, JavaScript
-- Live App: oop-purity-analyzer-1.onrender.com
-- Repo: github.com/gyr0byte/OOP_Purity_Analyzer`
-                    },
                     "emotion-classifier.md": {
                         type: "file",
-                        content: `# 3. Text Emotion Classifier [NLP + TF-IDF + Stacking Ensemble]
+                        content: `# 2. Text Emotion Classifier [NLP + TF-IDF + Stacking Ensemble]
 - Multi-class emotional state predictor from raw text input
 - Scikit-Learn Stacking Classifier combining gradient boosting & logistic estimators
 - Live App: sentiment-analysis-me.streamlit.app
@@ -124,7 +89,7 @@ CONTRIBUTIONS:
                     },
                     "ml-foundations.md": {
                         type: "file",
-                        content: `# 4. ML-Foundations [NumPy → PyTorch Algorithms]
+                        content: `# 3. ML-Foundations [NumPy → PyTorch Algorithms]
 - Modular machine learning learning roadmap from scratch
 - End-to-end notebooks covering EDA, proofs, optimization, loss functions
 - Repo: github.com/gyr0byte/ML-Foundations`
@@ -227,9 +192,7 @@ function executeCd(targetPath) {
     updatePromptDisplay();
 
     // Contextual scroll link
-    if (resolved.includes('research')) {
-        document.getElementById('research')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (resolved.includes('skills')) {
+    if (resolved.includes('skills')) {
         document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
     } else if (resolved.includes('repositories')) {
         document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
@@ -324,12 +287,6 @@ function executeCat(fileName) {
         appendCliOutput(resumeFile.content);
         return;
     }
-    if (fileName.toLowerCase() === 'research.txt' || fileName === 'paper.txt') {
-        const paperFile = virtualFileSystem["~"].children["research"].children["paper.txt"];
-        appendCliOutput(paperFile.content);
-        document.getElementById('research')?.scrollIntoView({ behavior: 'smooth' });
-        return;
-    }
 
     const resolved = resolveVfsPath(fileName);
     const node = getVfsNode(resolved);
@@ -348,7 +305,7 @@ function executeCat(fileName) {
 // ─── Tab Autocompletion Engine ───────────────────────────────────────────
 const baseCommands = [
     'help', 'neofetch', 'fastfetch', 'whoami', 'skills', 'projects', 'repositories',
-    'research', 'stats', 'curl', 'contact', 'send', 'theme', 'audio', 'sound',
+    'stats', 'curl', 'contact', 'send', 'theme', 'audio', 'sound',
     'matrix', 'cowsay', 'sudo', 'play', 'clear', 'exit', 'close', 'top', 'home',
     'pwd', 'cd', 'ls', 'tree', 'cat', 'nvtop', 'btop', 'gpu'
 ];
@@ -760,16 +717,15 @@ function processCommand(rawCmd) {
             appendCliOutput(
 `Gyr0shell v2.6.0 Available Commands:
   pwd             Print working directory
-  cd <dir>        Change directory (cd ~, cd .., cd research, cd -)
+  cd <dir>        Change directory (cd ~, cd .., cd skills, cd -)
   ls [-la]        List directory contents & permissions
   tree            Display directory tree hierarchy
   cat <file>      Display file content (e.g. cat .bashrc, cat whoami.txt)
-  nvtop / btop    Launch real-time GPU & PyTorch training monitor
+  nvtop / btop    Launch simulated GPU & PyTorch training demo
   neofetch        Display system & developer architecture info
   whoami          Display profile information
   skills          List engineering skills & tools
   projects / repo List featured projects & repositories
-  research        View research paper summary
   stats           View GitHub stats & contribution metrics
   contact         Open contact channel
   theme [name]    Switch color theme [green | amber | cyan | matrix]
@@ -858,13 +814,8 @@ Focus: ML, DL, NLP, GenAI, RAG, Agentic AI`
         case 'repositories':
         case 'repo':
         case 'git':
-            appendCliOutput(`1. CodeRoast [PyTorch, LLM, AST Analysis] ★ Flagship\n2. OOP Purity Analyzer [Flask, Plotly, Research] ★ Research\n3. Text Emotion Classifier [NLP, Stacking Classifier, Streamlit]\n4. ML-Foundations [NumPy → Transformers]\n5. Generative AI with LangChain [LangChain, RAG, Agents]\n6. Kundali — Vedic Chart Platform [FastAPI, Swiss Ephemeris, Next.js]`);
+            appendCliOutput(`1. CodeRoast [PyTorch, LLM, AST Analysis] ★ Flagship\n2. Text Emotion Classifier [NLP, Stacking Classifier, Streamlit]\n3. ML-Foundations [NumPy → Transformers]\n4. Generative AI with LangChain [LangChain, RAG, Agents]\n5. Kundali — Vedic Chart Platform [FastAPI, Swiss Ephemeris]`);
             document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-            break;
-
-        case 'research':
-            appendCliOutput(`PAPER: A Quantitative Framework for Evaluating Object-Oriented Purity in Modern Programming Languages\nAUTHORS: Sirjan Dulal + 3 collaborators\nSTATUS: In Progress → Journal Submission (2026)`);
-            document.getElementById('research')?.scrollIntoView({ behavior: 'smooth' });
             break;
 
         case 'stats':

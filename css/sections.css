@@ -688,10 +688,10 @@ body.theme-light .graph-filter-btn {
     letter-spacing: 0.02em;
 }
 
-/* Tier 3: Compact Primary Row (03–05) */
+/* Tier 3: Compact Primary Row (03–04) */
 #projects .projects-compact-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.2rem;
 }
 
@@ -897,34 +897,7 @@ body.theme-light #projects .project-visual-frame {
     }
 }
 
-/* Section 5: Research */
-.paper-box {
-    background: rgba(22, 27, 34, 0.9);
-    border: 2px double var(--terminal-green);
-    padding: 1.8rem;
-    border-radius: 4px;
-    margin-bottom: 1.5rem;
-}
-
-.paper-title {
-    color: var(--accent-orange);
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-}
-
-.paper-meta {
-    color: var(--secondary-text);
-    font-size: 0.9rem;
-    line-height: 1.8;
-    margin-bottom: 1rem;
-}
-
-.paper-meta span {
-    color: var(--white-text);
-}
-
-/* Section 6: Stats */
+/* Section 5: Stats */
 .counter-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1607,19 +1580,6 @@ footer {
         font-size: 0.82rem;
         padding: 8px 12px;
         min-height: 40px;
-    }
-
-    /* ── Research ──────────────────── */
-    .paper-box {
-        padding: 1rem;
-    }
-
-    .paper-title {
-        font-size: 1rem;
-    }
-
-    .paper-meta {
-        font-size: 0.82rem;
     }
 
     /* ── Stats ─────────────────────── */

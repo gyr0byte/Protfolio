@@ -146,7 +146,7 @@
                 { id: 'statistics', label: 'Statistics', tooltip: 'Estimation, variance, correlation & data inference' },
                 { id: 'hypothesis-testing', label: 'Hypothesis Testing', tooltip: 'p-values, confidence intervals & statistical tests' },
                 { id: 'dsa', label: 'DSA', tooltip: 'Data Structures & Algorithms for algorithmic efficiency' },
-                { id: 'oop', label: 'OOP', tooltip: 'Object-Oriented design, encapsulation & purity metrics' },
+                { id: 'oop', label: 'OOP', tooltip: 'Object-Oriented design, encapsulation & class architecture' },
                 { id: 'numerical-methods', label: 'Numerical Methods', tooltip: 'Iterative optimization, approximation & solvers' }
             ]
         }

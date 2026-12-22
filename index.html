@@ -113,6 +113,7 @@
                 <li><a href="#whoami">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li class="nav-item-secondary"><a href="#stats" class="nav-link-secondary" title="GitHub &amp; coding activity">Activity</a></li>
                 <li class="nav-item-cv"><a href="resume/Sirjan_Dulal_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv-btn">Download CV</a></li>
@@ -214,10 +215,10 @@
         <!-- SECTION 2: ABOUT / WHOAMI -->
         <div class="section-divider"><span>cd ~/whoami</span></div>
         <section id="whoami">
-            <div class="command-header">
+            <h2 class="command-header">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
                 <span>whoami</span>
-            </div>
+            </h2>
 
             <div class="whoami-box">
                 <div class="whoami-row">
@@ -233,12 +234,8 @@
                     <span class="whoami-val">: Belbari, Morang, Nepal</span>
                 </div>
                 <div class="whoami-row">
-                    <span class="whoami-label">EDUCATION</span>
-                    <span class="whoami-val">: BSc (Hons) Computing — Itahari International College (London Metropolitan University) · Sep 2025 – May 2028 (expected) · Year 2, Sem 1</span>
-                </div>
-                <div class="whoami-row">
-                    <span class="whoami-label">ACADEMIC</span>
-                    <span class="whoami-val">: A grades in all five first-year modules</span>
+                    <span class="whoami-label">STUDY</span>
+                    <span class="whoami-val">: BSc (Hons) Computing · Year 2, Sem 1 (<a href="#education" style="color: var(--terminal-green);">education &amp; certs ↓</a>)</span>
                 </div>
                 <div class="whoami-row">
                     <span class="whoami-label">FOCUS</span>
@@ -251,7 +248,7 @@
             </div>
 
             <div class="whoami-bio">
-                <p>Second-year BSc (Hons) Computing student at Itahari International College (awarded by London Metropolitan University, Sep 2025 – May 2028 expected), with A grades in all five first-year modules. I build Python systems across Machine Learning, Deep Learning, NLP, Generative AI, RAG, and Agentic AI, and I am open to remote AI/ML internships.</p>
+                <p>Second-year computing student focused on Python systems across Machine Learning, Deep Learning, NLP, Generative AI, RAG, and Agentic AI. Open to remote AI/ML internships — see <a href="#education" style="color: var(--terminal-green);">Education &amp; Certifications</a> for academic details.</p>
             </div>
 
             <!-- GitHub Stats Progress Bars (LIVE) -->
@@ -275,58 +272,13 @@
         </section>
 
 
-        <!-- SECTION 3: SKILLS / ls -la skills/ -->
-        <div class="section-divider"><span>cd ~/skills</span></div>
-        <section id="skills">
-            <div class="command-header">
-                <span class="prompt-user">sirjan@gyr0byte:~$</span>
-                <span>ls -la skills/</span>
-            </div>
-
-            <div class="skills-controls" style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-                <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <span class="skills-controls-hint" style="color: var(--secondary-text); font-size: 0.85rem;">[Tree]:</span>
-                    <button class="nav-btn" onclick="expandAllSkills()">[+ All]</button>
-                    <button class="nav-btn" onclick="collapseAllSkills()">[- All]</button>
-                </div>
-                <div class="skills-view-toggle" style="display: flex; gap: 0.4rem;">
-                    <button class="chip-btn active" id="btnViewTree" onclick="switchSkillsView('tree')">[📂 Directory Tree View]</button>
-                    <button class="chip-btn" id="btnViewGraph" onclick="switchSkillsView('graph')">[🕸️ Neural Network Graph View]</button>
-                </div>
-            </div>
-
-            <div class="terminal-window">
-                <div class="terminal-body">
-                    <ul class="skills-tree" id="skillsTree"></ul>
-
-                    <!-- Neural Network Graph View Container -->
-                    <div id="skillsGraphContainer" style="display: none; position: relative; width: 100%;">
-                        <div class="skills-graph-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 0.8rem; color: var(--secondary-text); border-bottom: 1px dashed var(--border); padding-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-                            <span>🕸️ NEURAL_SKILL_GRAPH v3.0 (Interactive Physics · Drag &amp; Touch)</span>
-                            <span class="graph-status-badge">● LIVE SIMULATION</span>
-                        </div>
-                        <canvas id="skillsGraphCanvas" class="skills-graph-canvas"></canvas>
-                        
-                        <div class="skills-graph-cue" style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--secondary-text); font-family: var(--font-mono); flex-wrap: wrap; gap: 0.5rem;">
-                            <span>💡 Tip: Hover or tap nodes for details · Click filter pills below to isolate clusters · Drag nodes</span>
-                            <span id="graphFilterReset" onclick="filterGraphCategory('all')" style="cursor: pointer; color: var(--terminal-green); display: none;">[Reset Filter ↺]</span>
-                        </div>
-
-                        <!-- Interactive Category Filter Chips / Legend (Populated dynamically from SKILLS_DATA) -->
-                        <div class="skills-graph-legend" id="skillsGraphLegend" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.7rem; font-size: 0.75rem; color: var(--secondary-text); font-family: var(--font-mono); justify-content: center;"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- SECTION 4: PROJECTS / git log -->
+        <!-- SECTION 3: PROJECTS / ls -la ~/projects -->
         <div class="section-divider"><span>cd ~/projects</span></div>
         <section id="projects" aria-labelledby="projects-command-heading">
-            <div class="command-header" id="projects-command-heading">
+            <h2 class="command-header" id="projects-command-heading">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
                 <span>ls -la ~/projects --sort=priority</span>
-            </div>
+            </h2>
 
             <div class="projects-showcase">
 <!-- PROJECTS:START -->
@@ -691,15 +643,492 @@
         </section>
 
 
-        <!-- SECTION 5: GITHUB STATS / curl stats -->
-        <div class="section-divider"><span>cd ~/stats</span></div>
-        <section id="stats">
-            <div class="command-header">
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                    <span class="prompt-user">sirjan@gyr0byte:~$</span>
-                    <span>curl github.com/gyr0byte/stats</span>
+        <!-- SECTION 4: SKILLS / ls -la skills/ -->
+        <div class="section-divider"><span>cd ~/skills</span></div>
+        <section id="skills">
+            <h2 class="command-header">
+                <span class="prompt-user">sirjan@gyr0byte:~$</span>
+                <span>ls -la skills/</span>
+            </h2>
+
+<!-- SKILLS_SUMMARY:START -->
+            <div class="skills-overview-grid">
+                <div class="skills-overview-card overview-applied">
+                    <div class="skills-overview-header">
+                        <h3 class="skills-overview-title">Core AI/ML Stack</h3>
+                        <span class="stage-pill stage-applied">Applied</span>
+                    </div>
+                    <p class="skills-overview-sub">Primary languages, ML/DL libraries, vector tooling &amp; web frameworks</p>
+                    <div class="skills-chip-list">
+                        <span class="skills-summary-chip">Python</span>
+                        <span class="skills-summary-chip">SQL</span>
+                        <span class="skills-summary-chip">Scikit-learn</span>
+                        <span class="skills-summary-chip">PyTorch</span>
+                        <span class="skills-summary-chip">TensorFlow</span>
+                        <span class="skills-summary-chip">Keras</span>
+                        <span class="skills-summary-chip">NumPy</span>
+                        <span class="skills-summary-chip">Pandas</span>
+                        <span class="skills-summary-chip">Matplotlib</span>
+                        <span class="skills-summary-chip">Seaborn</span>
+                        <span class="skills-summary-chip">Plotly</span>
+                        <span class="skills-summary-chip">LangChain</span>
+                        <span class="skills-summary-chip">Hugging Face Transformers</span>
+                        <span class="skills-summary-chip">ChromaDB</span>
+                        <span class="skills-summary-chip">Ollama</span>
+                        <span class="skills-summary-chip">Streamlit</span>
+                        <span class="skills-summary-chip">FastAPI</span>
+                        <span class="skills-summary-chip">Git</span>
+                        <span class="skills-summary-chip">GitHub</span>
+                        <span class="skills-summary-chip">Jupyter Notebook</span>
+                    </div>
+                    <ul class="skills-evidence-list">
+                        <li>PyTorch &amp; CodeBERT -&gt; CodeRoast</li>
+                        <li>Scikit-learn &amp; TF-IDF -&gt; Emotion Classification Engine</li>
+                        <li>LangChain, ChromaDB &amp; Embeddings -&gt; PDF Question-Answering</li>
+                        <li>TensorFlow &amp; Keras -&gt; Next Word Prediction</li>
+                        <li>FastAPI &amp; Structured Validation -&gt; Kundali</li>
+                    </ul>
+                </div>
+                <div class="skills-overview-card overview-foundational">
+                    <div class="skills-overview-header">
+                        <h3 class="skills-overview-title">Generative AI &amp; Agentic AI</h3>
+                        <span class="stage-pill stage-foundational">Hands-on</span>
+                    </div>
+                    <p class="skills-overview-sub">Hands-on building blocks across LangChain &amp; retrieval workflows</p>
+                    <div class="skills-chip-list">
+                        <span class="skills-summary-chip">Chat Model Integration</span>
+                        <span class="skills-summary-chip">Structured Outputs</span>
+                        <span class="skills-summary-chip">Output Parsers</span>
+                        <span class="skills-summary-chip">Prompt Templates</span>
+                        <span class="skills-summary-chip">Tool Calling</span>
+                        <span class="skills-summary-chip">Custom Tools</span>
+                        <span class="skills-summary-chip">LangChain Chains &amp; Runnables</span>
+                        <span class="skills-summary-chip">Autonomous AI Agent Experiments</span>
+                        <span class="skills-summary-chip">RAG Pipelines</span>
+                        <span class="skills-summary-chip">Embeddings</span>
+                        <span class="skills-summary-chip">Conversation Memory</span>
+                    </div>
+                </div>
+                <div class="skills-overview-card overview-learning">
+                    <div class="skills-overview-header">
+                        <h3 class="skills-overview-title">Currently Learning</h3>
+                        <span class="stage-pill stage-learning">Learning</span>
+                    </div>
+                    <p class="skills-overview-sub">Active study topics — not yet applied in completed projects</p>
+                    <div class="skills-chip-list">
+                        <span class="skills-summary-chip">LangGraph</span>
+                        <span class="skills-summary-chip">Vectorless RAG</span>
+                    </div>
                 </div>
             </div>
+            <div class="skills-stage-legend" aria-label="Skill experience stage legend">
+                <span class="stage-pill stage-applied">Applied in Projects (46)</span>
+                <span class="stage-pill stage-foundational">Foundational / Hands-on (35)</span>
+                <span class="stage-pill stage-learning">Currently Learning (2)</span>
+                <span class="skills-total-badge" id="skillsTotalBadge">83 skills · 46 applied · 35 hands-on · 2 learning</span>
+            </div>
+<!-- SKILLS_SUMMARY:END -->
+
+            <div class="skills-controls" style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <span class="skills-controls-hint" style="color: var(--secondary-text); font-size: 0.85rem;">[Tree]:</span>
+                    <button class="nav-btn" onclick="expandAllSkills()">[+ All]</button>
+                    <button class="nav-btn" onclick="collapseAllSkills()">[- All]</button>
+                </div>
+                <div class="skills-view-toggle" style="display: flex; gap: 0.4rem;">
+                    <button class="chip-btn active" id="btnViewTree" onclick="switchSkillsView('tree')">[📂 Directory Tree View]</button>
+                    <button class="chip-btn" id="btnViewGraph" onclick="switchSkillsView('graph')">[🕸️ Neural Network Graph View]</button>
+                </div>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-body">
+                    <ul class="skills-tree" id="skillsTree">
+<!-- SKILLS_TREE_STATIC:START -->
+                        <li class="dir-item" data-cat="ml">
+                            <div class="dir-header" role="button" tabindex="0" aria-expanded="true">
+                                <span class="dir-icon" aria-hidden="true">📁</span>
+                                <span class="dir-name">drwxr-xr-x 01_Machine_Learning_&amp;_Data_Science/</span>
+                                <span class="dir-count">(19)</span>
+                            </div>
+                            <div class="dir-contents">
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="numpy" data-stage="applied" data-evidence="ML-Foundations, CodeRoast" title="N-dimensional arrays &amp; vectorized numerical computing · [Applied in Projects] · Evidence: ML-Foundations, CodeRoast">NumPy</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="pandas" data-stage="applied" data-evidence="ML-Foundations, Emotion Classification Engine" title="Tabular data manipulation, cleaning &amp; feature frames · [Applied in Projects] · Evidence: ML-Foundations, Emotion Classification Engine">Pandas</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="matplotlib" data-stage="foundational" data-evidence="ML-Foundations" title="2D plotting, diagnostics &amp; evaluation charts · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Matplotlib</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="seaborn" data-stage="foundational" data-evidence="ML-Foundations" title="Statistical visualizations &amp; correlation heatmaps · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Seaborn</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="plotly" data-stage="applied" data-evidence="CodeRoast" title="Interactive charts &amp; diagnostic dashboards · [Applied in Projects] · Evidence: CodeRoast">Plotly</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="scikit-learn" data-stage="applied" data-evidence="Emotion Classification Engine, CodeRoast, ML-Foundations" title="Classical ML estimators, pipelines &amp; preprocessing · [Applied in Projects] · Evidence: Emotion Classification Engine, CodeRoast, ML-Foundations">Scikit-learn</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="random-forest" data-stage="applied" data-evidence="CodeRoast, ML-Foundations" title="Bagged decision tree ensembles for tabular classification · [Applied in Projects] · Evidence: CodeRoast, ML-Foundations">Random Forest</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="svm" data-stage="applied" data-evidence="Emotion Classification Engine, ML-Foundations" title="Support Vector classifiers &amp; kernel margin models · [Applied in Projects] · Evidence: Emotion Classification Engine, ML-Foundations">SVC / SVM</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="logistic-regression" data-stage="applied" data-evidence="Emotion Classification Engine, ML-Foundations" title="Probabilistic linear classification &amp; meta-estimation · [Applied in Projects] · Evidence: Emotion Classification Engine, ML-Foundations">Logistic Regression</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="stacking-ensembles" data-stage="applied" data-evidence="Emotion Classification Engine" title="Meta-learning ensemble combining diverse base estimators · [Applied in Projects] · Evidence: Emotion Classification Engine">Stacking Classifier</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="feature-engineering" data-stage="applied" data-evidence="Emotion Classification Engine, ML-Foundations" title="Domain transforms, text vectorization &amp; signal extraction · [Applied in Projects] · Evidence: Emotion Classification Engine, ML-Foundations">Feature Engineering</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="xgboost" data-stage="foundational" data-evidence="ML-Foundations" title="Gradient boosted decision trees explored in ML coursework · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">XGBoost</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="linear-regression" data-stage="foundational" data-evidence="ML-Foundations" title="Ordinary least squares &amp; regularized linear models · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Linear Regression</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="voting-ensembles" data-stage="foundational" data-evidence="ML-Foundations" title="Hard &amp; soft prediction aggregation across models · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Voting Ensembles</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="k-means" data-stage="foundational" data-evidence="ML-Foundations" title="Centroid-based unsupervised partitioning &amp; clustering · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">K-Means</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="dbscan" data-stage="foundational" data-evidence="ML-Foundations" title="Density-based clustering with outlier detection · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">DBSCAN</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">└──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="pca" data-stage="foundational" data-evidence="ML-Foundations" title="Principal Component Analysis &amp; dimensionality reduction · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">PCA</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="cross-validation" data-stage="foundational" data-evidence="ML-Foundations" title="K-fold &amp; stratified evaluation for generalization · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Cross Validation</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="gridsearchcv" data-stage="foundational" data-evidence="ML-Foundations" title="Systematic hyperparameter search with cross-validation · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">GridSearchCV</span>
+                                </div>
+                            </div>
+                            </div>
+                        </li>
+                        <li class="dir-item" data-cat="dl_nlp">
+                            <div class="dir-header" role="button" tabindex="0" aria-expanded="true">
+                                <span class="dir-icon" aria-hidden="true">📁</span>
+                                <span class="dir-name">drwxr-xr-x 02_Deep_Learning_&amp;_NLP/</span>
+                                <span class="dir-count">(13)</span>
+                            </div>
+                            <div class="dir-contents">
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="pytorch" data-stage="applied" data-evidence="CodeRoast, ML-Foundations" title="Dynamic autograd, neural architectures &amp; sequence modeling · [Applied in Projects] · Evidence: CodeRoast, ML-Foundations">PyTorch</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="tensorflow" data-stage="applied" data-evidence="Next Word Prediction, ML-Foundations" title="Deep learning training workflows &amp; saved model artifacts · [Applied in Projects] · Evidence: Next Word Prediction, ML-Foundations">TensorFlow</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="keras" data-stage="applied" data-evidence="Next Word Prediction" title="High-level neural network modeling &amp; LSTM layer APIs · [Applied in Projects] · Evidence: Next Word Prediction">Keras</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="lstm" data-stage="applied" data-evidence="CodeRoast, Next Word Prediction" title="Gated recurrent networks for code severity &amp; text sequences · [Applied in Projects] · Evidence: CodeRoast, Next Word Prediction">LSTM</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="hugging-face" data-stage="applied" data-evidence="CodeRoast, PDF Question-Answering, ML-Foundations" title="Pretrained transformer models, embeddings &amp; tokenizers · [Applied in Projects] · Evidence: CodeRoast, PDF Question-Answering, ML-Foundations">Hugging Face Transformers</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="codebert" data-stage="applied" data-evidence="CodeRoast" title="Pretrained bimodal transformer for source code analysis · [Applied in Projects] · Evidence: CodeRoast">CodeBERT</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="tf-idf" data-stage="applied" data-evidence="Emotion Classification Engine, CodeRoast" title="Sparse lexical weighting for text &amp; code feature extraction · [Applied in Projects] · Evidence: Emotion Classification Engine, CodeRoast">TF-IDF</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="text-classification" data-stage="applied" data-evidence="Emotion Classification Engine" title="Multi-class NLP emotion categorization pipelines · [Applied in Projects] · Evidence: Emotion Classification Engine">Text Classification</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="ast-analysis" data-stage="applied" data-evidence="CodeRoast" title="Static source code inspection &amp; quality metric extraction · [Applied in Projects] · Evidence: CodeRoast">Static AST Analysis</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="transformers" data-stage="foundational" data-evidence="ML-Foundations" title="Self-attention architectures &amp; sequence fundamentals · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Transformers</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="ann" data-stage="foundational" data-evidence="ML-Foundations" title="Multi-layer perceptrons &amp; feedforward neural networks · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">ANN</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="cnn" data-stage="foundational" data-evidence="ML-Foundations" title="Convolutional architectures for spatial feature learning · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">CNN</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">└──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="rnn" data-stage="foundational" data-evidence="ML-Foundations" title="Recurrent sequence modeling with temporal hidden state · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">RNN</span>
+                                </div>
+                            </div>
+                            </div>
+                        </li>
+                        <li class="dir-item" data-cat="genai">
+                            <div class="dir-header" role="button" tabindex="0" aria-expanded="true">
+                                <span class="dir-icon" aria-hidden="true">📁</span>
+                                <span class="dir-name">drwxr-xr-x 03_Generative_AI_&amp;_Retrieval/</span>
+                                <span class="dir-count">(18)</span>
+                            </div>
+                            <div class="dir-contents">
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="langchain" data-stage="applied" data-evidence="PDF Question-Answering, Generative AI Experiments" title="Composable LLM chains, prompts &amp; retrieval workflows · [Applied in Projects] · Evidence: PDF Question-Answering, Generative AI Experiments">LangChain</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="rag" data-stage="applied" data-evidence="PDF Question-Answering, Generative AI Experiments" title="Retrieval-Augmented Generation grounding LLM answers · [Applied in Projects] · Evidence: PDF Question-Answering, Generative AI Experiments">RAG Pipelines</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="embeddings" data-stage="applied" data-evidence="PDF Question-Answering, Generative AI Experiments" title="Dense semantic vector representations for document retrieval · [Applied in Projects] · Evidence: PDF Question-Answering, Generative AI Experiments">Embeddings</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="chromadb" data-stage="applied" data-evidence="PDF Question-Answering, Generative AI Experiments" title="Local vector database for semantic chunk storage &amp; MMR search · [Applied in Projects] · Evidence: PDF Question-Answering, Generative AI Experiments">ChromaDB</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="prompt-templates" data-stage="applied" data-evidence="PDF Question-Answering, Generative AI Experiments" title="Reusable parameterized prompts &amp; abstention instructions · [Applied in Projects] · Evidence: PDF Question-Answering, Generative AI Experiments">Prompt Templates</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="ollama" data-stage="applied" data-evidence="CodeRoast, Generative AI Experiments" title="Local runtime for serving open-weight LLMs during inference · [Applied in Projects] · Evidence: CodeRoast, Generative AI Experiments">Ollama</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="gemini-api" data-stage="applied" data-evidence="CodeRoast, Generative AI Experiments" title="Hosted Gemini inference &amp; multi-model fallback chains · [Applied in Projects] · Evidence: CodeRoast, Generative AI Experiments">Gemini API</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="mistral-api" data-stage="applied" data-evidence="PDF Question-Answering, Generative AI Experiments" title="Hosted Mistral LLM inference in conversational RAG · [Applied in Projects] · Evidence: PDF Question-Answering, Generative AI Experiments">Mistral API</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="chat-models" data-stage="foundational" data-evidence="Generative AI Experiments" title="Provider-agnostic chat model wiring in Python &amp; LangChain · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">Chat Model Integration</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="structured-outputs" data-stage="foundational" data-evidence="Generative AI Experiments" title="Schema-constrained LLM responses for downstream code · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">Structured Outputs</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="output-parsers" data-stage="foundational" data-evidence="Generative AI Experiments" title="Post-processing raw model text into typed Python objects · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">Output Parsers</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="langchain-runnables" data-stage="foundational" data-evidence="Generative AI Experiments" title="Declarative composition of prompts, models &amp; parsers · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">LangChain Chains &amp; Runnables</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="tool-calling" data-stage="foundational" data-evidence="Generative AI Experiments" title="Schema-bound function execution in LLM workflows · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">Tool Calling</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="custom-tools" data-stage="foundational" data-evidence="Generative AI Experiments" title="Python tool wrappers exposed to tool-using LLM agents · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">Custom Tools</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="ai-agents" data-stage="foundational" data-evidence="Generative AI Experiments" title="Hands-on experiments orchestrating multi-step tool agents · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">Autonomous AI Agent Experiments</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="conversation-memory" data-stage="foundational" data-evidence="Generative AI Experiments" title="Retaining multi-turn message history across LLM calls · [Foundational / Hands-on Learning] · Evidence: Generative AI Experiments">Conversation Memory</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">└──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-learning" data-skill-id="langgraph" data-stage="learning" title="Currently learning: stateful cyclic agent graphs (not yet applied in a completed project) · [Currently Learning]">LangGraph<span class="skill-learning-tag">LEARNING</span></span>
+                                    <span class="tech-item skill-stage-learning" data-skill-id="vectorless-rag" data-stage="learning" title="Currently learning: non-vector retrieval approaches (planned study topic) · [Currently Learning]">Vectorless RAG<span class="skill-learning-tag">LEARNING</span></span>
+                                </div>
+                            </div>
+                            </div>
+                        </li>
+                        <li class="dir-item" data-cat="lang">
+                            <div class="dir-header" role="button" tabindex="0" aria-expanded="true">
+                                <span class="dir-icon" aria-hidden="true">📁</span>
+                                <span class="dir-name">drwxr-xr-x 04_Programming_Languages/</span>
+                                <span class="dir-count">(8)</span>
+                            </div>
+                            <div class="dir-contents">
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="python" data-stage="applied" data-evidence="CodeRoast, Kundali, FlyBot IoT, Emotion Classification Engine, PDF Question-Answering, Next Word Prediction" title="Primary language for ML, NLP, RAG, APIs &amp; simulation tooling · [Applied in Projects] · Evidence: CodeRoast, Kundali, FlyBot IoT, Emotion Classification Engine, PDF Question-Answering, Next Word Prediction">Python</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="sql" data-stage="applied" data-evidence="FlyBot IoT" title="Relational queries, schemas &amp; embedded telemetry logging · [Applied in Projects] · Evidence: FlyBot IoT">SQL</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="javascript" data-stage="applied" title="Interactive web frontends, DOM logic &amp; canvas visuals · [Applied in Projects]">JavaScript</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="typescript" data-stage="applied" data-evidence="Physics Lab, Kundali, FlyBot IoT" title="Statically typed web &amp; dashboard applications · [Applied in Projects] · Evidence: Physics Lab, Kundali, FlyBot IoT">TypeScript</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">└──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="html5" data-stage="applied" title="Semantic markup, accessibility &amp; structured metadata · [Applied in Projects]">HTML5</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="css3" data-stage="applied" title="Responsive Grid/Flexbox layouts &amp; design tokens · [Applied in Projects]">CSS3</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="java" data-stage="foundational" title="Object-oriented coursework &amp; software architecture fundamentals · [Foundational / Hands-on Learning]">Java</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="c" data-stage="foundational" title="Foundational procedural programming, pointers &amp; memory basics · [Foundational / Hands-on Learning]">C</span>
+                                </div>
+                            </div>
+                            </div>
+                        </li>
+                        <li class="dir-item" data-cat="backend">
+                            <div class="dir-header" role="button" tabindex="0" aria-expanded="true">
+                                <span class="dir-icon" aria-hidden="true">📁</span>
+                                <span class="dir-name">drwxr-xr-x 05_Backend_&amp;_Application_Engineering/</span>
+                                <span class="dir-count">(9)</span>
+                            </div>
+                            <div class="dir-contents">
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="streamlit" data-stage="applied" data-evidence="CodeRoast, Emotion Classification Engine, PDF Question-Answering, Next Word Prediction" title="Interactive web interfaces for ML, NLP &amp; RAG applications · [Applied in Projects] · Evidence: CodeRoast, Emotion Classification Engine, PDF Question-Answering, Next Word Prediction">Streamlit</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="fastapi" data-stage="applied" data-evidence="Kundali" title="Typed Python REST backend powering deterministic chart APIs · [Applied in Projects] · Evidence: Kundali">FastAPI</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="pydantic" data-stage="applied" data-evidence="Kundali" title="Runtime schema validation &amp; strict API data contracts · [Applied in Projects] · Evidence: Kundali">Structured Validation / Pydantic</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="rest-apis" data-stage="applied" data-evidence="Kundali" title="Stateless HTTP endpoints, routing &amp; JSON contracts · [Applied in Projects] · Evidence: Kundali">REST APIs</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="nextjs" data-stage="applied" data-evidence="Kundali, FlyBot IoT" title="Frontend &amp; live monitoring dashboards for web prototypes · [Applied in Projects] · Evidence: Kundali, FlyBot IoT">Next.js</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="mqtt" data-stage="applied" data-evidence="FlyBot IoT" title="Pub/sub messaging connecting neural controller, simulator &amp; dashboard · [Applied in Projects] · Evidence: FlyBot IoT">MQTT</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="sqlite" data-stage="applied" data-evidence="FlyBot IoT" title="Embedded relational database for sensor &amp; event logging · [Applied in Projects] · Evidence: FlyBot IoT">SQLite</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="flask" data-stage="foundational" title="Lightweight Python web service fundamentals · [Foundational / Hands-on Learning]">Flask</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">└──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="sqlalchemy" data-stage="foundational" title="Python SQL toolkit &amp; ORM fundamentals · [Foundational / Hands-on Learning]">SQLAlchemy</span>
+                                </div>
+                            </div>
+                            </div>
+                        </li>
+                        <li class="dir-item" data-cat="testing">
+                            <div class="dir-header" role="button" tabindex="0" aria-expanded="true">
+                                <span class="dir-icon" aria-hidden="true">📁</span>
+                                <span class="dir-name">drwxr-xr-x 06_Testing,_Tools_&amp;_Deployment/</span>
+                                <span class="dir-count">(9)</span>
+                            </div>
+                            <div class="dir-contents">
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="git" data-stage="applied" title="Distributed version control, branching &amp; commit history · [Applied in Projects]">Git</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="github" data-stage="applied" title="Repository hosting, documentation &amp; project workflows · [Applied in Projects]">GitHub</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="jupyter" data-stage="applied" data-evidence="ML-Foundations, CodeRoast, Emotion Classification Engine, Next Word Prediction" title="Interactive notebooks for experiments, EDA &amp; model training · [Applied in Projects] · Evidence: ML-Foundations, CodeRoast, Emotion Classification Engine, Next Word Prediction">Jupyter Notebook</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="streamlit-cloud" data-stage="applied" data-evidence="CodeRoast, Next Word Prediction" title="Managed hosting for Streamlit ML web demos · [Applied in Projects] · Evidence: CodeRoast, Next Word Prediction">Streamlit Cloud</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-applied" data-skill-id="pytest" data-stage="applied" data-evidence="Next Word Prediction" title="Automated unit tests for Python prediction pipelines · [Applied in Projects] · Evidence: Next Word Prediction">pytest</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="vitest" data-stage="applied" data-evidence="Physics Lab" title="Automated unit tests for TypeScript simulation models · [Applied in Projects] · Evidence: Physics Lab">Vitest</span>
+                                    <span class="tech-item skill-stage-applied" data-skill-id="vs-code" data-stage="applied" title="Primary IDE for Python ML, web &amp; firmware development · [Applied in Projects]">VS Code</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="uv" data-stage="foundational" title="Fast Python dependency &amp; virtual environment tooling · [Foundational / Hands-on Learning]">uv</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">└──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="postman" data-stage="foundational" title="API endpoint testing, payloads &amp; request inspection · [Foundational / Hands-on Learning]">Postman</span>
+                                </div>
+                            </div>
+                            </div>
+                        </li>
+                        <li class="dir-item" data-cat="math">
+                            <div class="dir-header" role="button" tabindex="0" aria-expanded="true">
+                                <span class="dir-icon" aria-hidden="true">📁</span>
+                                <span class="dir-name">drwxr-xr-x 07_Mathematics_&amp;_Computational_Foundations/</span>
+                                <span class="dir-count">(7)</span>
+                            </div>
+                            <div class="dir-contents">
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">├──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="linear-algebra" data-stage="foundational" data-evidence="ML-Foundations" title="Vectors, matrices, eigenvalues &amp; tensor operations · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Linear Algebra</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="probability" data-stage="foundational" data-evidence="ML-Foundations" title="Random variables, Bayes theorem &amp; distributions · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Probability</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="statistics" data-stage="foundational" data-evidence="ML-Foundations" title="Estimation, variance, correlation &amp; data inference · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Statistics</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="hypothesis-testing" data-stage="foundational" data-evidence="ML-Foundations" title="p-values, confidence intervals &amp; statistical tests · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Hypothesis Testing</span>
+                                </div>
+                            </div>
+                            <div class="file-line">
+                                <span class="tree-branch" aria-hidden="true">└──</span>
+                                <div class="tech-items-group">
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="dsa" data-stage="foundational" title="Data Structures &amp; Algorithms for algorithmic problem solving · [Foundational / Hands-on Learning]">DSA</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="oop" data-stage="foundational" title="Object-Oriented design, encapsulation &amp; modular architecture · [Foundational / Hands-on Learning]">OOP</span>
+                                    <span class="tech-item skill-stage-foundational" data-skill-id="numerical-methods" data-stage="foundational" data-evidence="ML-Foundations" title="Iterative optimization, approximation &amp; numerical solvers · [Foundational / Hands-on Learning] · Evidence: ML-Foundations">Numerical Methods</span>
+                                </div>
+                            </div>
+                            </div>
+                        </li>
+<!-- SKILLS_TREE_STATIC:END -->
+                    </ul>
+
+                    <!-- Neural Network Graph View Container -->
+                    <div id="skillsGraphContainer" style="display: none; position: relative; width: 100%;">
+                        <div class="skills-graph-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 0.8rem; color: var(--secondary-text); border-bottom: 1px dashed var(--border); padding-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                            <span>🕸️ NEURAL_SKILL_GRAPH v3.1 (Interactive Physics · Drag &amp; Touch)</span>
+                            <span class="graph-status-badge">● LIVE SIMULATION</span>
+                        </div>
+                        <canvas id="skillsGraphCanvas" class="skills-graph-canvas"></canvas>
+                        
+                        <div class="skills-graph-cue" style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--secondary-text); font-family: var(--font-mono); flex-wrap: wrap; gap: 0.5rem;">
+                            <span>💡 Tip: Hover or tap nodes for details · Dashed amber ring = Currently Learning · Click filter pills to isolate clusters</span>
+                            <span id="graphFilterReset" onclick="filterGraphCategory('all')" style="cursor: pointer; color: var(--terminal-green); display: none;">[Reset Filter ↺]</span>
+                        </div>
+
+                        <!-- Interactive Category Filter Chips / Legend (Populated dynamically from SKILLS_DATA) -->
+                        <div class="skills-graph-legend" id="skillsGraphLegend" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.7rem; font-size: 0.75rem; color: var(--secondary-text); font-family: var(--font-mono); justify-content: center;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 5: EDUCATION & CERTIFICATIONS -->
+        <div class="section-divider"><span>cd ~/education</span></div>
+        <section id="education" aria-labelledby="education-command-heading">
+            <h2 class="command-header" id="education-command-heading">
+                <span class="prompt-user">sirjan@gyr0byte:~$</span>
+                <span>cat education.md</span>
+            </h2>
+
+<!-- EDUCATION:START -->
+            <div class="education-layout">
+                <div class="education-group">
+                    <div class="education-subhead">
+                        <span class="prompt-user" aria-hidden="true">$</span>
+                        <h3 class="education-subhead-title">ACADEMIC EDUCATION</h3>
+                    </div>
+                    <article class="education-degree-card">
+                        <div class="degree-topline">
+                            <span class="degree-status-badge">Year 2, Semester 1</span>
+                            <span class="degree-period">September 2025 – May 2028 (Expected)</span>
+                        </div>
+                        <h4 class="degree-title">BSc (Hons) Computing</h4>
+                        <dl class="degree-meta-grid">
+                            <div>
+                                <dt>Institution</dt>
+                                <dd>Itahari International College</dd>
+                            </div>
+                            <div>
+                                <dt>Awarding University</dt>
+                                <dd>London Metropolitan University</dd>
+                            </div>
+                        </dl>
+                        <div class="degree-achievement-banner">
+                            <span class="achievement-label">ACADEMIC ACHIEVEMENT</span>
+                            <span class="achievement-text">A grades in all five first-year modules</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="education-group">
+                    <div class="education-subhead">
+                        <span class="prompt-user" aria-hidden="true">$</span>
+                        <h3 class="education-subhead-title">CERTIFICATIONS &amp; COURSE CERTIFICATES</h3>
+                        <span class="education-subhead-note">Separate from degree coursework</span>
+                    </div>
+                    <div class="certifications-grid">
+                    <article class="cert-card cert-card-institutional">
+                        <div class="cert-topline">
+                            <span class="cert-type-badge cert-type-institutional">Institutional Certificate</span>
+                            <span class="cert-issued">August 2026</span>
+                        </div>
+                        <h4 class="cert-title">Data Analysis and AI</h4>
+                        <p class="cert-issuer">Issued by Itahari International College</p>
+                        <p class="cert-credential-id">Credential ID: <code>ICC26LAMU7z85QPU7</code></p>
+                        <div class="cert-actions">
+                            <a href="https://certify-api.ingtech.io/validate-certificate/?code=ICC26LAMU7z85QPU7" target="_blank" rel="noopener noreferrer" class="btn-link btn-compact cert-verify-link">Verify Credential ↗</a>
+                        </div>
+                    </article>
+                    <article class="cert-card">
+                        <div class="cert-topline">
+                            <span class="cert-type-badge">Course Certificate</span>
+                            <span class="cert-issued">June 2026</span>
+                        </div>
+                        <h4 class="cert-title">Data Visualization with Matplotlib and Seaborn</h4>
+                        <p class="cert-issuer">Issued by LinkedIn Learning</p>
+                    </article>
+                    <article class="cert-card">
+                        <div class="cert-topline">
+                            <span class="cert-type-badge">Course Certificate</span>
+                            <span class="cert-issued">June 2026</span>
+                        </div>
+                        <h4 class="cert-title">pandas Essential Training</h4>
+                        <p class="cert-issuer">Issued by LinkedIn Learning</p>
+                    </article>
+                    <article class="cert-card">
+                        <div class="cert-topline">
+                            <span class="cert-type-badge">Course Certificate</span>
+                            <span class="cert-issued">June 2026</span>
+                        </div>
+                        <h4 class="cert-title">NumPy Essential Training: 1 Foundations of NumPy</h4>
+                        <p class="cert-issuer">Issued by LinkedIn Learning</p>
+                    </article>
+                    </div>
+                </div>
+            </div>
+<!-- EDUCATION:END -->
+        </section>
+
+        <!-- SECTION 6: GITHUB STATS / curl stats -->
+        <div class="section-divider"><span>cd ~/stats</span></div>
+        <section id="stats">
+            <h2 class="command-header">
+                <span class="prompt-user">sirjan@gyr0byte:~$</span>
+                <span>curl github.com/gyr0byte/stats</span>
+            </h2>
 
             <div class="counter-grid">
                 <div class="counter-card">
@@ -749,10 +1178,10 @@
         <!-- SECTION 7: CONTACT / send --message -->
         <div class="section-divider"><span>cd ~/contact</span></div>
         <section id="contact">
-            <div class="command-header">
+            <h2 class="command-header">
                 <span class="prompt-user">sirjan@gyr0byte:~$</span>
                 <span>send --message --to=sirjan</span>
-            </div>
+            </h2>
 
             <!-- Telemetry Header Badges -->
             <div class="contact-telemetry-header">
@@ -901,11 +1330,12 @@
     <script src="js/matrix.js"></script>
     <script src="js/boot.js"></script>
     <script src="js/typewriter.js"></script>
-    <script src="js/skills-data.js?v=3.0.0"></script>
-    <script src="js/skills.js?v=3.0.0"></script>
-    <script src="js/skills-graph.js?v=3.0.0"></script>
-    <script src="js/stats.js"></script>
     <script src="js/projects-data.js"></script>
+    <script src="js/skills-data.js?v=4.0.0"></script>
+    <script src="js/education-data.js"></script>
+    <script src="js/skills.js?v=4.0.0"></script>
+    <script src="js/skills-graph.js?v=4.0.0"></script>
+    <script src="js/stats.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/cli.js"></script>
     <script src="js/main.js"></script>

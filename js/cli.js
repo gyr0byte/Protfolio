@@ -78,6 +78,154 @@ function formatCliProjectsList() {
     return lines.join('\n');
 }
 
+// ─── Canonical Skills & Education Helpers ────────────────────────────────
+function getSkillsDataRef() {
+    if (typeof window !== 'undefined' && window.SKILLS_DATA && Array.isArray(window.SKILLS_DATA.categories)) {
+        return window.SKILLS_DATA;
+    }
+    return { stages: {}, categories: [], conceptualLinks: [] };
+}
+
+function getEducationDataRef() {
+    if (typeof window !== 'undefined' && window.PORTFOLIO_EDUCATION) {
+        return window.PORTFOLIO_EDUCATION;
+    }
+    return { education: null, certifications: [] };
+}
+
+function buildSkillsVfsEntries() {
+    const data = getSkillsDataRef();
+    const { projects } = getPortfolioProjectsData();
+    const projectMap = {};
+    projects.forEach(p => { projectMap[p.id] = p.name; });
+
+    const entries = {};
+    data.categories.forEach(cat => {
+        const lines = [
+            `# ${cat.name} (${cat.skills.length} skills)`,
+            ''
+        ];
+        cat.skills.forEach(sk => {
+            const stageMeta = (data.stages && data.stages[sk.stage]) ? data.stages[sk.stage] : { shortLabel: 'Hands-on' };
+            const ev = Array.isArray(sk.evidence) && sk.evidence.length
+                ? ` | Evidence: ${sk.evidence.map(id => projectMap[id] || id).join(', ')}`
+                : '';
+            lines.push(`- ${sk.label} [${stageMeta.shortLabel}]${ev}`);
+            lines.push(`  ${sk.tooltip}`);
+        });
+        entries[`${cat.id}.txt`] = {
+            type: 'file',
+            content: lines.join('\n')
+        };
+    });
+    return entries;
+}
+
+function formatCliSkillsList() {
+    const data = getSkillsDataRef();
+    if (!data.categories.length) {
+        return 'Skills dataset not loaded. Scroll to #skills to inspect.';
+    }
+    const counts = typeof data.getStageCounts === 'function' ? data.getStageCounts() : null;
+    const total = typeof data.getTotalSkillCount === 'function' ? data.getTotalSkillCount() : 0;
+    const lines = [
+        counts
+            ? `Skills Summary (${total} total: ${counts.applied} applied, ${counts.foundational} hands-on, ${counts.learning} currently learning)`
+            : `Skills Summary (${total} total)`,
+        ''
+    ];
+    data.categories.forEach(cat => {
+        const preview = cat.skills.slice(0, 6).map(s => s.stage === 'learning' ? `${s.label} [learning]` : s.label).join(', ');
+        const more = cat.skills.length > 6 ? `, +${cat.skills.length - 6} more` : '';
+        lines.push(`drwxr-xr-x ${cat.dirName} (${cat.skills.length}) — ${preview}${more}`);
+    });
+    const learning = [];
+    data.categories.forEach(cat => {
+        cat.skills.forEach(sk => {
+            if (sk.stage === 'learning') learning.push(sk.label);
+        });
+    });
+    if (learning.length) {
+        lines.push('');
+        lines.push(`Currently Learning: ${learning.join(', ')} (not yet applied in completed projects)`);
+    }
+    lines.push("Tip: run 'ls skills' and 'cat skills/<category>.txt' for full details.");
+    return lines.join('\n');
+}
+
+function buildEducationVfsEntries() {
+    const data = getEducationDataRef();
+    const entries = {};
+    if (data.education) {
+        const e = data.education;
+        entries['degree.txt'] = {
+            type: 'file',
+            content: [
+                `Degree: ${e.degree}`,
+                `Institution: ${e.institution}`,
+                `Awarding University: ${e.awardingUniversity}`,
+                `Study Period: ${e.period}`,
+                `Current Status: ${e.status}`,
+                `Academic Achievement: ${e.achievement}`
+            ].join('\n')
+        };
+    }
+    if (Array.isArray(data.certifications) && data.certifications.length) {
+        const lines = ['# Certifications & Course Certificates', ''];
+        data.certifications.forEach((c, idx) => {
+            lines.push(`${idx + 1}. ${c.title} [${c.type}]`);
+            lines.push(`   Issuer: ${c.issuer} | Issued: ${c.issued}`);
+            if (c.credentialId) lines.push(`   Credential ID: ${c.credentialId}`);
+            if (c.verifyUrl) lines.push(`   Verify: ${c.verifyUrl}`);
+        });
+        entries['certifications.txt'] = {
+            type: 'file',
+            content: lines.join('\n')
+        };
+    }
+    return entries;
+}
+
+function formatCliEducation() {
+    const data = getEducationDataRef();
+    const lines = [];
+    if (data.education) {
+        const e = data.education;
+        lines.push('[ACADEMIC EDUCATION]');
+        lines.push(`${e.degree} — ${e.status}`);
+        lines.push(`Institution: ${e.institution}`);
+        lines.push(`Awarding University: ${e.awardingUniversity}`);
+        lines.push(`Period: ${e.period}`);
+        lines.push(`Achievement: ${e.achievement}`);
+    }
+    if (Array.isArray(data.certifications) && data.certifications.length) {
+        lines.push('');
+        lines.push(`[CERTIFICATIONS & COURSE CERTIFICATES (${data.certifications.length})]`);
+        data.certifications.forEach((c, idx) => {
+            lines.push(`${idx + 1}. ${c.title} — ${c.issuer} (${c.issued})`);
+            if (c.credentialId) lines.push(`   ID: ${c.credentialId} | Verify: ${c.verifyUrl}`);
+        });
+    }
+    lines.push('');
+    lines.push("Tip: run 'ls education' and 'cat education/degree.txt' or 'cat education/certifications.txt'.");
+    return lines.join('\n');
+}
+
+function formatCliCertifications() {
+    const data = getEducationDataRef();
+    if (!Array.isArray(data.certifications) || !data.certifications.length) {
+        return 'No certifications loaded. Scroll to #education to view.';
+    }
+    const lines = [`Certifications & Course Certificates (${data.certifications.length}):`, ''];
+    data.certifications.forEach((c, idx) => {
+        lines.push(`${idx + 1}. ${c.title} [${c.type}]`);
+        lines.push(`   Issuer: ${c.issuer} | Issued: ${c.issued}`);
+        if (c.credentialId) lines.push(`   Credential ID: ${c.credentialId}`);
+        if (c.verifyUrl) lines.push(`   Verify: ${c.verifyUrl}`);
+    });
+    return lines.join('\n');
+}
+
 // ─── Virtual File System (VFS) ───────────────────────────────────────────
 const virtualFileSystem = {
     "~": {
@@ -91,7 +239,33 @@ const virtualFileSystem = {
                 type: "file",
                 get content() {
                     const streakVal = window.liveCurrentStreak || (typeof localStorage !== 'undefined' && localStorage.getItem('cached_gh_streak')) || '233+';
-                    return `{\n  "name": "Sirjan Dulal",\n  "alias": "gyr0byte",\n  "title": "AI/ML Developer & Computing Student",\n  "location": "Belbari, Morang, Nepal",\n  "education": {\n    "degree": "BSc (Hons) Computing",\n    "institution": "Itahari International College",\n    "awarding_university": "London Metropolitan University",\n    "period": "September 2025 – May 2028 (expected)",\n    "status": "Year 2, Semester 1",\n    "achievement": "A grades in all five first-year modules"\n  },\n  "focus": ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI"],\n  "availability": "Open to remote AI/ML internships",\n  "languages": ["Python", "Java", "JavaScript", "SQL"],\n  "ml_stack": ["PyTorch", "Scikit-learn", "XGBoost", "TensorFlow", "Keras"],\n  "nlp": ["TF-IDF", "LSTM", "AST Parsing", "Stacking Ensembles", "Transformers"],\n  "tools": ["Git", "Streamlit", "FastAPI", "Flask", "Jupyter", "Plotly"],\n  "deploy": ["Render", "Streamlit Cloud", "Cloudflare"],\n  "repositories": "32+ public on GitHub",\n  "contributions": "3,784+",\n  "streak": "${streakVal} days",\n  "linkedin": "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",\n  "cv": "resume/Sirjan_Dulal_CV.pdf",\n  "email": "gqurav69@gmail.com"\n}`;
+                    const edu = getEducationDataRef();
+                    const certNames = (edu.certifications || []).map(c => c.title);
+                    return JSON.stringify({
+                        name: "Sirjan Dulal",
+                        alias: "gyr0byte",
+                        title: "AI/ML Developer & Computing Student",
+                        location: "Belbari, Morang, Nepal",
+                        education: edu.education || {
+                            degree: "BSc (Hons) Computing",
+                            institution: "Itahari International College",
+                            awardingUniversity: "London Metropolitan University",
+                            period: "September 2025 – May 2028 (Expected)",
+                            status: "Year 2, Semester 1",
+                            achievement: "A grades in all five first-year modules"
+                        },
+                        certifications: certNames,
+                        focus: ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI"],
+                        availability: "Open to remote AI/ML internships",
+                        primary_ai_ml_stack: ["Python", "SQL", "Scikit-learn", "PyTorch", "TensorFlow", "Keras", "NumPy", "Pandas", "Matplotlib", "Seaborn", "Plotly", "LangChain", "Hugging Face Transformers", "ChromaDB", "Ollama", "Streamlit", "FastAPI", "Git", "GitHub", "Jupyter Notebook"],
+                        currently_learning: ["LangGraph", "Vectorless RAG"],
+                        repositories: "32+ public on GitHub",
+                        contributions: "3,784+",
+                        streak: `${streakVal} days`,
+                        linkedin: "https://www.linkedin.com/in/gaurav-dulal-gyrobyte/",
+                        cv: "resume/Sirjan_Dulal_CV.pdf",
+                        email: "gqurav69@gmail.com"
+                    }, null, 2);
                 }
             },
             ".bashrc": {
@@ -111,37 +285,11 @@ alias gitstat='curl github.com/gyr0byte/stats'`
             },
             "skills": {
                 type: "dir",
-                children: {
-                    "machine_learning.txt": {
-                        type: "file",
-                        content: `Machine Learning Stack:
-- NumPy, Pandas, Scikit-Learn, XGBoost, Random Forest
-- Linear/Logistic Regression, SVM, Decision Trees, K-Means, DBSCAN, PCA
-- 10-fold Stratified Cross-Validation, Feature Engineering, GridSearchCV`
-                    },
-                    "deep_learning.txt": {
-                        type: "file",
-                        content: `Deep Learning, NLP & GenAI Stack [IN PROGRESS]:
-- PyTorch, TensorFlow, Keras, Hugging Face
-- ANN, CNN, RNN, LSTM architectures, Transformers
-- LangChain, RAG Pipelines, Tool-Using AI Agents, ChromaDB / Vector DBs
-- TF-IDF, Word2Vec, AST Parsing, Stacking Ensembles`
-                    },
-                    "languages.txt": {
-                        type: "file",
-                        content: `Languages & Foundations:
-- Core: Python 3.12, Java, C++, C, JavaScript (ES6+), SQL, Bash
-- Math: Linear Algebra, Probability & Statistics, Hypothesis Testing
-- Architecture: Object-Oriented Design, Data Structures & Algorithms`
-                    },
-                    "tools.txt": {
-                        type: "file",
-                        content: `Engineering & Deployment Tools:
-- Git, GitHub Actions, Linux (Fedora / Debian / Ubuntu)
-- FastAPI, Streamlit, Flask, Jupyter Lab, Plotly, Postman
-- Cloud & DB: Cloudflare Workers, PostgreSQL / pgvector, Render, Streamlit Cloud`
-                    }
-                }
+                children: buildSkillsVfsEntries()
+            },
+            "education": {
+                type: "dir",
+                children: buildEducationVfsEntries()
             },
             "repositories": {
                 type: "dir",
@@ -245,6 +393,8 @@ function executeCd(targetPath) {
     // Contextual scroll link
     if (resolved.includes('skills')) {
         document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (resolved.includes('education')) {
+        document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' });
     } else if (resolved.includes('repositories')) {
         document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
     } else if (resolved === '~') {
@@ -356,6 +506,7 @@ function executeCat(fileName) {
 // ─── Tab Autocompletion Engine ───────────────────────────────────────────
 const baseCommands = [
     'help', 'neofetch', 'fastfetch', 'whoami', 'skills', 'projects', 'repositories',
+    'education', 'edu', 'certifications', 'certs',
     'stats', 'curl', 'contact', 'send', 'theme', 'audio', 'sound',
     'matrix', 'cowsay', 'sudo', 'play', 'clear', 'exit', 'close', 'top', 'home',
     'pwd', 'cd', 'ls', 'tree', 'cat', 'nvtop', 'btop', 'gpu'
@@ -775,8 +926,10 @@ function processCommand(rawCmd) {
   nvtop / btop    Launch simulated GPU & PyTorch training demo (demo data)
   neofetch        Display system & developer architecture info
   whoami          Display profile information
-  skills          List engineering skills & tools
+  skills          List engineering skills & tools (synced with SKILLS_DATA)
   projects / repo List featured projects & repositories
+  education / edu Display academic degree & certifications
+  certifications  Display verified certifications & course certificates
   stats           View GitHub stats & contribution metrics
   contact         Open contact channel
   theme [name]    Switch color theme [green | amber | cyan | matrix]
@@ -857,8 +1010,20 @@ Focus: ML, DL, NLP, GenAI, RAG, Agentic AI`
             break;
 
         case 'skills':
-            appendCliOutput(`drwxr-xr-x Machine_Learning/ (numpy, pandas, sklearn, xgboost, cv, feature-eng)\ndrwxr-xr-x Deep_Learning_&_NLP/ [IN PROGRESS] (pytorch, tensorflow, lstm, tf-idf, transformers)\ndrwxr-xr-x Languages/ (python, java, javascript, c, c++, sql, html5, css3, bash)\ndrwxr-xr-x Math_&_Foundations/ (linear-algebra, stats, probability, oop-design, dsa)\ndrwxr-xr-x Tools_&_Deployment/ (git, streamlit, flask, jupyter, linux, plotly, render)`);
+            appendCliOutput(formatCliSkillsList());
             document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+            break;
+
+        case 'education':
+        case 'edu':
+            appendCliOutput(formatCliEducation());
+            document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' });
+            break;
+
+        case 'certifications':
+        case 'certs':
+            appendCliOutput(formatCliCertifications());
+            document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' });
             break;
 
         case 'projects':

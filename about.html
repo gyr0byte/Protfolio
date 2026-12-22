@@ -143,6 +143,88 @@
             color: var(--green);
         }
 
+        .skills-summary-line {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .skills-group-title {
+            font-size: 0.82rem;
+            color: var(--cyan);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-top: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-badge-foundational {
+            color: var(--blue);
+        }
+
+        .skill-badge-learning {
+            color: #d29922;
+            border-style: dashed;
+            border-color: rgba(210, 153, 34, 0.55);
+        }
+
+        .edu-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--green);
+            border-radius: 4px;
+            padding: 1rem 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .edu-box h3 {
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-box p {
+            font-size: 0.88rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-achievement {
+            color: var(--green);
+            margin-bottom: 0 !important;
+        }
+
+        .cert-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.75rem 0.95rem;
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        .cert-type {
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 400;
+        }
+
+        .cert-meta {
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .cert-meta code {
+            color: var(--white);
+        }
+
         .repo-tier-title {
             font-size: 0.85rem;
             color: var(--green);
@@ -247,30 +329,135 @@
         open to remote AI/ML internships.
     </p>
     <p>
-        Currently in <strong>Year 2, Semester 1</strong> of the <strong>BSc (Hons) Computing</strong>
-        degree at <strong>Itahari International College</strong>, awarded by
-        <strong>London Metropolitan University</strong> (September 2025 – May 2028 expected), with
-        <strong>A grades in all five first-year modules</strong>.
+        Currently studying <strong>BSc (Hons) Computing</strong> (Year 2, Semester 1). Full degree details,
+        academic achievement, and certifications are listed in the education section below.
     </p>
 
     <h2>$ cat skills.txt</h2>
+<!-- SKILLS:START -->
+    <p class="skills-summary-line">83 skills across 7 categories — 46 applied in projects, 35 foundational / hands-on learning, and 2 currently learning.</p>
+    <h3 class="skills-group-title">Applied in Projects (46)</h3>
     <div class="badge-list">
-        <span class="badge">Python</span>
-        <span class="badge">PyTorch</span>
-        <span class="badge">Scikit-Learn</span>
-        <span class="badge">XGBoost</span>
-        <span class="badge">NLP</span>
-        <span class="badge">TF-IDF</span>
-        <span class="badge">LSTM</span>
-        <span class="badge">Transformers</span>
-        <span class="badge">AST Parsing</span>
-        <span class="badge">Stacking Ensembles</span>
-        <span class="badge">Deep Learning</span>
-        <span class="badge">C</span>
-        <span class="badge">JavaScript</span>
-        <span class="badge">Pandas</span>
         <span class="badge">NumPy</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">Plotly</span>
+        <span class="badge">Scikit-learn</span>
+        <span class="badge">Random Forest</span>
+        <span class="badge">SVC / SVM</span>
+        <span class="badge">Logistic Regression</span>
+        <span class="badge">Stacking Classifier</span>
+        <span class="badge">Feature Engineering</span>
+        <span class="badge">PyTorch</span>
+        <span class="badge">TensorFlow</span>
+        <span class="badge">Keras</span>
+        <span class="badge">LSTM</span>
+        <span class="badge">Hugging Face Transformers</span>
+        <span class="badge">CodeBERT</span>
+        <span class="badge">TF-IDF</span>
+        <span class="badge">Text Classification</span>
+        <span class="badge">Static AST Analysis</span>
+        <span class="badge">LangChain</span>
+        <span class="badge">RAG Pipelines</span>
+        <span class="badge">Embeddings</span>
+        <span class="badge">ChromaDB</span>
+        <span class="badge">Prompt Templates</span>
+        <span class="badge">Ollama</span>
+        <span class="badge">Gemini API</span>
+        <span class="badge">Mistral API</span>
+        <span class="badge">Python</span>
+        <span class="badge">SQL</span>
+        <span class="badge">JavaScript</span>
+        <span class="badge">TypeScript</span>
+        <span class="badge">HTML5</span>
+        <span class="badge">CSS3</span>
+        <span class="badge">Streamlit</span>
+        <span class="badge">FastAPI</span>
+        <span class="badge">Structured Validation / Pydantic</span>
+        <span class="badge">REST APIs</span>
+        <span class="badge">Next.js</span>
+        <span class="badge">MQTT</span>
+        <span class="badge">SQLite</span>
+        <span class="badge">Git</span>
+        <span class="badge">GitHub</span>
+        <span class="badge">Jupyter Notebook</span>
+        <span class="badge">Streamlit Cloud</span>
+        <span class="badge">pytest</span>
+        <span class="badge">Vitest</span>
+        <span class="badge">VS Code</span>
     </div>
+    <h3 class="skills-group-title">Foundational / Hands-on Learning (35)</h3>
+    <div class="badge-list">
+        <span class="badge skill-badge-foundational">Matplotlib</span>
+        <span class="badge skill-badge-foundational">Seaborn</span>
+        <span class="badge skill-badge-foundational">XGBoost</span>
+        <span class="badge skill-badge-foundational">Linear Regression</span>
+        <span class="badge skill-badge-foundational">Voting Ensembles</span>
+        <span class="badge skill-badge-foundational">K-Means</span>
+        <span class="badge skill-badge-foundational">DBSCAN</span>
+        <span class="badge skill-badge-foundational">PCA</span>
+        <span class="badge skill-badge-foundational">Cross Validation</span>
+        <span class="badge skill-badge-foundational">GridSearchCV</span>
+        <span class="badge skill-badge-foundational">Transformers</span>
+        <span class="badge skill-badge-foundational">ANN</span>
+        <span class="badge skill-badge-foundational">CNN</span>
+        <span class="badge skill-badge-foundational">RNN</span>
+        <span class="badge skill-badge-foundational">Chat Model Integration</span>
+        <span class="badge skill-badge-foundational">Structured Outputs</span>
+        <span class="badge skill-badge-foundational">Output Parsers</span>
+        <span class="badge skill-badge-foundational">LangChain Chains &amp; Runnables</span>
+        <span class="badge skill-badge-foundational">Tool Calling</span>
+        <span class="badge skill-badge-foundational">Custom Tools</span>
+        <span class="badge skill-badge-foundational">Autonomous AI Agent Experiments</span>
+        <span class="badge skill-badge-foundational">Conversation Memory</span>
+        <span class="badge skill-badge-foundational">Java</span>
+        <span class="badge skill-badge-foundational">C</span>
+        <span class="badge skill-badge-foundational">Flask</span>
+        <span class="badge skill-badge-foundational">SQLAlchemy</span>
+        <span class="badge skill-badge-foundational">uv</span>
+        <span class="badge skill-badge-foundational">Postman</span>
+        <span class="badge skill-badge-foundational">Linear Algebra</span>
+        <span class="badge skill-badge-foundational">Probability</span>
+        <span class="badge skill-badge-foundational">Statistics</span>
+        <span class="badge skill-badge-foundational">Hypothesis Testing</span>
+        <span class="badge skill-badge-foundational">DSA</span>
+        <span class="badge skill-badge-foundational">OOP</span>
+        <span class="badge skill-badge-foundational">Numerical Methods</span>
+    </div>
+    <h3 class="skills-group-title">Currently Learning (Not Yet Applied in Completed Projects) (2)</h3>
+    <div class="badge-list">
+        <span class="badge skill-badge-learning">LangGraph</span>
+        <span class="badge skill-badge-learning">Vectorless RAG</span>
+    </div>
+<!-- SKILLS:END -->
+
+    <h2>$ cat education.md</h2>
+<!-- EDUCATION:START -->
+    <div class="edu-box">
+        <h3>BSc (Hons) Computing</h3>
+        <p>Itahari International College · Awarded by London Metropolitan University</p>
+        <p>September 2025 – May 2028 (Expected) · Year 2, Semester 1</p>
+        <p class="edu-achievement"><strong>Academic Achievement:</strong> A grades in all five first-year modules</p>
+    </div>
+    <h3 class="skills-group-title">Certifications &amp; Course Certificates</h3>
+    <ul class="cert-list">
+        <li class="cert-item">
+            <strong>Data Analysis and AI</strong> <span class="cert-type">(Institutional Certificate)</span><br>
+            <span class="cert-meta">Itahari International College · August 2026 · Credential ID: <code>ICC26LAMU7z85QPU7</code> · <a href="https://certify-api.ingtech.io/validate-certificate/?code=ICC26LAMU7z85QPU7">Verify Credential</a></span>
+        </li>
+        <li class="cert-item">
+            <strong>Data Visualization with Matplotlib and Seaborn</strong> <span class="cert-type">(Course Certificate)</span><br>
+            <span class="cert-meta">LinkedIn Learning · June 2026</span>
+        </li>
+        <li class="cert-item">
+            <strong>pandas Essential Training</strong> <span class="cert-type">(Course Certificate)</span><br>
+            <span class="cert-meta">LinkedIn Learning · June 2026</span>
+        </li>
+        <li class="cert-item">
+            <strong>NumPy Essential Training: 1 Foundations of NumPy</strong> <span class="cert-type">(Course Certificate)</span><br>
+            <span class="cert-meta">LinkedIn Learning · June 2026</span>
+        </li>
+    </ul>
+<!-- EDUCATION:END -->
 
     <h2>$ ls ~/repositories</h2>
 <!-- REPOSITORIES:START -->

@@ -377,7 +377,146 @@ body.theme-light .hero-alias-tag {
     font-size: 0.88rem;
 }
 
-/* Section 3: Skills Tree */
+/* Section 3: Skills Overview, Stage Distinction & Directory Tree */
+.skills-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.skills-overview-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.skills-overview-card.overview-applied {
+    border-color: rgba(63, 185, 80, 0.45);
+}
+
+.skills-overview-card.overview-foundational {
+    border-color: rgba(88, 166, 255, 0.4);
+}
+
+.skills-overview-card.overview-learning {
+    border-color: rgba(210, 153, 34, 0.55);
+    border-style: dashed;
+}
+
+.skills-overview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.skills-overview-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--white-text);
+}
+
+.skills-overview-sub {
+    font-size: 0.77rem;
+    line-height: 1.45;
+    color: var(--secondary-text);
+}
+
+.skills-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.skills-summary-chip {
+    font-size: 0.73rem;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: rgba(48, 54, 61, 0.38);
+    color: var(--white-text);
+}
+
+.overview-learning .skills-summary-chip {
+    color: var(--amber-yellow);
+    border-color: rgba(210, 153, 34, 0.5);
+    background: rgba(210, 153, 34, 0.1);
+    font-weight: 600;
+}
+
+.skills-evidence-list {
+    list-style: none;
+    padding: 0.45rem 0 0;
+    margin: 0.15rem 0 0;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    font-size: 0.72rem;
+    color: var(--secondary-text);
+}
+
+.skills-evidence-list li::before {
+    content: '▸ ';
+    color: var(--terminal-green);
+}
+
+.skills-stage-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.76rem;
+    color: var(--secondary-text);
+}
+
+.stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.stage-pill.stage-applied {
+    color: var(--terminal-green);
+    border-color: rgba(63, 185, 80, 0.5);
+    background: rgba(63, 185, 80, 0.12);
+}
+
+.stage-pill.stage-foundational {
+    color: var(--cyan-blue);
+    border-color: rgba(88, 166, 255, 0.45);
+    background: rgba(88, 166, 255, 0.1);
+}
+
+.stage-pill.stage-learning {
+    color: var(--amber-yellow);
+    border-color: rgba(210, 153, 34, 0.55);
+    background: rgba(210, 153, 34, 0.12);
+    border-style: dashed;
+}
+
+.skills-total-badge {
+    margin-left: auto;
+    font-size: 0.73rem;
+    color: var(--secondary-text);
+}
+
 .skills-tree {
     list-style: none;
 }
@@ -475,11 +614,95 @@ body.theme-light .hero-alias-tag {
     overflow-wrap: break-word;
     transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     cursor: default;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.file-line .tech-item.skill-stage-applied {
+    border-color: rgba(63, 185, 80, 0.48);
+    background: rgba(63, 185, 80, 0.08);
+}
+
+.file-line .tech-item.skill-stage-learning {
+    border-color: rgba(210, 153, 34, 0.65);
+    border-style: dashed;
+    background: rgba(210, 153, 34, 0.11);
+    color: var(--amber-yellow);
+}
+
+.skill-learning-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0 4px;
+    border-radius: 2px;
+    color: var(--amber-yellow);
+    border: 1px solid rgba(210, 153, 34, 0.55);
+    background: rgba(210, 153, 34, 0.14);
+    line-height: 1.4;
 }
 
 body.theme-light .file-line .tech-item {
     background: rgba(175, 184, 193, 0.2);
-    color: var(--text);
+    color: var(--white-text);
+}
+
+body.theme-light .file-line .tech-item.skill-stage-applied {
+    background: rgba(26, 127, 55, 0.08);
+    border-color: rgba(26, 127, 55, 0.42);
+}
+
+body.theme-light .file-line .tech-item.skill-stage-learning {
+    background: rgba(212, 167, 44, 0.16);
+    border-color: rgba(154, 103, 0, 0.55);
+    color: #9a6700;
+}
+
+body.theme-light .skill-learning-tag {
+    color: #9a6700;
+    border-color: rgba(154, 103, 0, 0.48);
+    background: rgba(212, 167, 44, 0.2);
+}
+
+body.theme-light .skills-summary-chip {
+    background: rgba(175, 184, 193, 0.22);
+    border-color: rgba(175, 184, 193, 0.72);
+}
+
+body.theme-light .overview-learning .skills-summary-chip {
+    color: #9a6700;
+    border-color: rgba(154, 103, 0, 0.5);
+    background: rgba(212, 167, 44, 0.16);
+}
+
+body.theme-light .stage-pill.stage-applied {
+    color: #1a7f37;
+    border-color: rgba(26, 127, 55, 0.45);
+    background: rgba(26, 127, 55, 0.09);
+}
+
+body.theme-light .stage-pill.stage-foundational {
+    color: #0969da;
+    border-color: rgba(9, 105, 218, 0.42);
+    background: rgba(9, 105, 218, 0.08);
+}
+
+body.theme-light .stage-pill.stage-learning {
+    color: #9a6700;
+    border-color: rgba(154, 103, 0, 0.5);
+    background: rgba(212, 167, 44, 0.16);
+}
+
+@media (max-width: 900px) {
+    .skills-overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .skills-total-badge {
+        margin-left: 0;
+        width: 100%;
+    }
 }
 
 @media (hover: hover) {

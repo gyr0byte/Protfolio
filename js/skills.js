@@ -1,9 +1,35 @@
 // Skills Directory Interactive Controls & Shared-Data Tree Renderer
+function buildProjectNameLookup() {
+    const map = {};
+    const projectData = window.PORTFOLIO_PROJECTS;
+    if (projectData && Array.isArray(projectData.projects)) {
+        projectData.projects.forEach((p) => {
+            map[p.id] = p.name;
+        });
+    }
+    return map;
+}
+
+function formatSkillEvidenceNames(evidenceIds, projectMap) {
+    if (!Array.isArray(evidenceIds) || evidenceIds.length === 0) return [];
+    return evidenceIds.map((id) => {
+        if (projectMap[id]) return projectMap[id];
+        return id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    });
+}
+
+function getStageMeta(stageId, data) {
+    const fallback = { id: 'foundational', label: 'Foundational / Hands-on Learning', shortLabel: 'Hands-on' };
+    if (data && data.stages && data.stages[stageId]) return data.stages[stageId];
+    return fallback;
+}
+
 function renderSkillsTree() {
     const treeEl = document.getElementById('skillsTree') || document.querySelector('.skills-tree');
     const data = window.SKILLS_DATA;
     if (!treeEl || !data || !Array.isArray(data.categories)) return;
 
+    const projectMap = buildProjectNameLookup();
     treeEl.innerHTML = '';
     const CHUNK_SIZE = 4;
 
@@ -64,11 +90,30 @@ function renderSkillsTree() {
             group.className = 'tech-items-group';
 
             chunk.forEach((skill) => {
+                const stageMeta = getStageMeta(skill.stage, data);
+                const evidenceNames = formatSkillEvidenceNames(skill.evidence, projectMap);
+
                 const item = document.createElement('span');
-                item.className = 'tech-item';
+                item.className = `tech-item skill-stage-${stageMeta.id}`;
                 item.setAttribute('data-skill-id', skill.id);
-                item.setAttribute('title', skill.tooltip);
+                item.setAttribute('data-stage', stageMeta.id);
+
+                let tooltipText = `${skill.tooltip} · [${stageMeta.label}]`;
+                if (evidenceNames.length > 0) {
+                    const evidenceStr = evidenceNames.join(', ');
+                    item.setAttribute('data-evidence', evidenceStr);
+                    tooltipText += ` · Evidence: ${evidenceStr}`;
+                }
+                item.setAttribute('title', tooltipText);
                 item.textContent = skill.label;
+
+                if (stageMeta.id === 'learning') {
+                    const badge = document.createElement('span');
+                    badge.className = 'skill-learning-tag';
+                    badge.textContent = 'LEARNING';
+                    item.appendChild(badge);
+                }
+
                 group.appendChild(item);
             });
 
@@ -81,6 +126,14 @@ function renderSkillsTree() {
         li.appendChild(contents);
         treeEl.appendChild(li);
     });
+
+    const totalBadge = document.getElementById('skillsTotalBadge');
+    if (totalBadge && typeof data.getTotalSkillCount === 'function') {
+        const counts = typeof data.getStageCounts === 'function' ? data.getStageCounts() : null;
+        totalBadge.textContent = counts
+            ? `${data.getTotalSkillCount()} skills · ${counts.applied} applied · ${counts.foundational} hands-on · ${counts.learning} learning`
+            : `${data.getTotalSkillCount()} skills`;
+    }
 }
 
 function toggleDir(headerElem) {

@@ -1,5 +1,5 @@
-// Interactive Neural Skill Network Graph Visualizer v3.0
-// Driven by shared window.SKILLS_DATA (7 categories, 76 skills + 7 category hubs)
+// Interactive Neural Skill Network Graph Visualizer v3.1
+// Driven by shared window.SKILLS_DATA (7 categories + dynamic skill nodes & stage labels)
 (function() {
     'use strict';
 
@@ -65,6 +65,13 @@
         nodeById.clear();
         neighborsMap.clear();
 
+        const projectMap = {};
+        if (window.PORTFOLIO_PROJECTS && Array.isArray(window.PORTFOLIO_PROJECTS.projects)) {
+            window.PORTFOLIO_PROJECTS.projects.forEach((p) => {
+                projectMap[p.id] = p.name;
+            });
+        }
+
         // Count conceptual link degree for subtle visual sizing of heavily connected nodes
         const degreeCount = new Map();
         (data.conceptualLinks || []).forEach(([a, b]) => {
@@ -102,10 +109,26 @@
 
             cat.skills.forEach((skill, idx) => {
                 const deg = degreeCount.get(skill.id) || 0;
+                const stageId = skill.stage || 'foundational';
+                const stageMeta = (data.stages && data.stages[stageId])
+                    ? data.stages[stageId]
+                    : { id: stageId, label: 'Foundational / Hands-on Learning', shortLabel: 'Hands-on' };
+                const evidenceNames = Array.isArray(skill.evidence)
+                    ? skill.evidence.map(id => projectMap[id] || id)
+                    : [];
+                const tooltipParts = [skill.tooltip];
+                if (evidenceNames.length > 0) {
+                    tooltipParts.push(`Evidence: ${evidenceNames.join(', ')}`);
+                }
+
                 const skillNode = {
                     id: skill.id,
                     isHub: false,
                     label: skill.label,
+                    stage: stageMeta.id,
+                    stageLabel: stageMeta.label,
+                    stageShortLabel: stageMeta.shortLabel,
+                    evidence: evidenceNames,
                     category: cat.id,
                     categoryName: cat.name,
                     color: cat.color,
@@ -114,7 +137,7 @@
                     r: 9,
                     indexInCat: idx,
                     catSize: cat.skills.length,
-                    tooltip: skill.tooltip,
+                    tooltip: tooltipParts.join(' · '),
                     x: 0,
                     y: 0,
                     vx: 0,
@@ -268,7 +291,7 @@
                 const ryMax = Math.max(115, h * 0.35);
 
                 if (total > 10) {
-                    const innerCount = total === 18 ? 6 : 5;
+                    const innerCount = Math.max(5, Math.min(7, Math.round(total / 3)));
                     const outerCount = total - innerCount;
 
                     skills.forEach((node, idx) => {
@@ -297,7 +320,7 @@
                 const clusterRadius = Math.min(w, h) * (isMobileWidth ? 0.135 : 0.145);
 
                 if (total > 10) {
-                    const innerCount = total === 18 ? 6 : 5;
+                    const innerCount = Math.max(5, Math.min(7, Math.round(total / 3)));
                     const outerCount = total - innerCount;
 
                     skills.forEach((node, idx) => {
@@ -841,7 +864,7 @@
 
         const catLine = node.isHub
             ? `CATEGORY HUB`
-            : node.categoryName.toUpperCase();
+            : `${node.categoryName.toUpperCase()} · ${(node.stage === 'learning' ? 'CURRENTLY LEARNING' : (node.stageShortLabel || 'HANDS-ON')).toUpperCase()}`;
         const titleLine = node.isHub ? node.fullCategoryName : node.label;
         const descLines = wrapTextLines(node.tooltip || '', innerMaxW, descFont);
         const catLines = wrapTextLines(catLine, innerMaxW, catFont);
@@ -1009,7 +1032,7 @@
                 ctx.globalAlpha = alpha;
             }
 
-            // Hub subtle outer dashed orbit ring
+            // Hub or currently-learning dashed outer indicator ring
             if (node.isHub && !isDimmed) {
                 ctx.beginPath();
                 ctx.arc(node.x, node.y, r + 4, 0, Math.PI * 2);
@@ -1017,6 +1040,16 @@
                 ctx.globalAlpha = Math.min(alpha, 0.45);
                 ctx.lineWidth = 1.1;
                 ctx.setLineDash([3, 3]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.globalAlpha = alpha;
+            } else if (node.stage === 'learning' && !isDimmed) {
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, r + 3.5, 0, Math.PI * 2);
+                ctx.strokeStyle = palette.isLight ? '#9a6700' : '#d29922';
+                ctx.globalAlpha = Math.min(alpha, 0.85);
+                ctx.lineWidth = 1.3;
+                ctx.setLineDash([2, 2]);
                 ctx.stroke();
                 ctx.setLineDash([]);
                 ctx.globalAlpha = alpha;
@@ -1093,13 +1126,13 @@
                 const aboveY = node.y - node.r - 11;
 
                 drawPillLabel(
-                    node.label,
+                    node.stage === 'learning' ? `${node.label} (learning)` : node.label,
                     node.x,
                     belowY,
                     `500 ${labelFontSize}px JetBrains Mono, monospace`,
                     palette.labelText,
                     palette.labelBg,
-                    node === activeNode ? nodeColor : null,
+                    node === activeNode ? nodeColor : (node.stage === 'learning' ? (palette.isLight ? '#9a6700' : '#d29922') : null),
                     drawnBoxes,
                     aboveY,
                     false

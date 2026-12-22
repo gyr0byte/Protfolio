@@ -139,8 +139,14 @@ function generateIndexSkillsSummaryHtml() {
         const stageMeta = skillsData.stages[group.stage];
         const chips = group.skillIds.map((id) => {
             const sk = skillMap[id];
-            return `                        <span class="skills-summary-chip">${escapeHtml(sk ? sk.label : id)}</span>`;
+            const stageCls = sk ? ` chip-stage-${escapeHtml(sk.stage)}` : '';
+            const tip = sk ? ` title="${escapeHtml(skillsData.stages[sk.stage].label)}"` : '';
+            return `                        <span class="skills-summary-chip${stageCls}"${tip}>${escapeHtml(sk ? sk.label : id)}</span>`;
         }).join('\n');
+
+        const badgeText = group.id === 'primary-aiml'
+            ? 'Core Stack'
+            : (group.id === 'hands-on-genai' ? 'Applied & Hands-on' : stageMeta.shortLabel);
 
         const evidenceBlock = (group.evidenceNotes && group.evidenceNotes.length)
             ? [
@@ -154,7 +160,7 @@ function generateIndexSkillsSummaryHtml() {
             `                <div class="skills-overview-card overview-${escapeHtml(group.stage)}">`,
             `                    <div class="skills-overview-header">`,
             `                        <h3 class="skills-overview-title">${escapeHtml(group.title)}</h3>`,
-            `                        <span class="stage-pill stage-${escapeHtml(group.stage)}">${escapeHtml(stageMeta.shortLabel)}</span>`,
+            `                        <span class="stage-pill stage-${escapeHtml(group.stage)}">${escapeHtml(badgeText)}</span>`,
             `                    </div>`,
             `                    <p class="skills-overview-sub">${escapeHtml(group.subtitle)}</p>`,
             `                    <div class="skills-chip-list">`,

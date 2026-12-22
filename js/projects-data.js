@@ -116,7 +116,7 @@
             summary: 'Six-class text emotion classification application powered by TF-IDF feature extraction, a stacking ensemble classifier, and a Streamlit interface.',
             tech: ['Python', 'Scikit-learn', 'TF-IDF', 'Stacking Classifier', 'Streamlit'],
             highlights: [
-                'Six-class emotion classification trained on 16,000 text samples with a 13,361-feature TF-IDF vectorizer',
+                'Six-class emotion classification built on a 16,000-sample source dataset (80/20 train/test split: 12,800 training / 3,200 test samples) with 13,361 TF-IDF features',
                 'Stacking classifier combining Decision Tree, SVC, and Logistic Regression estimators with a Logistic Regression meta-estimator',
                 'Reported 88.75% test accuracy on the documented evaluation split, served through an interactive Streamlit application'
             ],

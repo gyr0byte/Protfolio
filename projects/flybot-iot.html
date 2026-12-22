@@ -136,9 +136,9 @@ Mosquitto MQTT Broker (contract + topic ACLs)
         <section class="cs-section" id="decisions">
             <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
             <ul class="cs-list">
-                <li>Keeping fast reflexes (looming escape and obstacle stop) on the edge guarantees safety-critical responses never wait on network round trips.</li>
-                <li>Using an identical MQTT contract for both the Python simulator and ESP32 firmware enabled complete development and automated testing (<code>brain/tests/</code>) before physical hardware arrived.</li>
-                <li>Short TTL motor commands and Wi-Fi-loss fallback prevent runaway motion if broker connectivity drops.</li>
+                <li>Keeping fast reflexes (looming escape and obstacle stop) on the edge is intended to let obstacle-avoidance reflexes execute locally without waiting on network round trips; these behaviors have been exercised in simulation while physical hardware safety remains unverified.</li>
+                <li>Using an identical MQTT contract for both the Python simulator and ESP32 firmware enabled end-to-end software development and unit/simulation testing (<code>brain/tests/</code>) before physical hardware arrived.</li>
+                <li>Short TTL motor commands and Wi-Fi-loss fallback are designed to stop or fall back to local wandering if broker connectivity drops; timeout behavior has been tested in software and simulation and awaits verification on physical hardware.</li>
                 <li>Streaming browser telemetry over authenticated SSE with same-origin HTTP controls avoids exposing raw MQTT broker credentials to the browser.</li>
             </ul>
         </section>

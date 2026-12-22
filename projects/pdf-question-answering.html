@@ -139,7 +139,7 @@
                 <li>SHA-256 file hashing prevents redundant PDF parsing and re-embedding on every Streamlit rerun during multi-turn chat.</li>
                 <li>Using MMR (<code>k=3, fetch_k=10, lambda_mult=0.5</code>) reduces duplicate or near-identical overlapping chunks in the compact context window compared to pure top-k similarity.</li>
                 <li>Normalizing <code>all-MiniLM-L6-v2</code> embeddings keeps cosine similarity comparisons consistent across CPU and CUDA devices.</li>
-                <li>Temporary file scoping via <code>TemporaryDirectory()</code> ensures uploaded PDFs are cleaned up immediately after ingestion rather than accumulating on disk.</li>
+                <li>Temporary file scoping via <code>TemporaryDirectory()</code> scopes temporary PDF files to the ingestion call so they are removed once loading finishes.</li>
             </ul>
         </section>
 

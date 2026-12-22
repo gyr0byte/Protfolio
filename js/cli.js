@@ -26,7 +26,7 @@ function buildProjectVfsEntries() {
             `Status: ${p.status}`,
             `Ownership: ${p.ownership}`
         ];
-        if (p.metric) lines.push(`Verified Metric: ${p.metric}`);
+        if (p.metric) lines.push(`Documented Metric: ${p.metric}`);
         lines.push(`Summary: ${p.summary}`);
         lines.push(`Stack: ${(p.tech || []).join(', ')}`);
         if (Array.isArray(p.highlights) && p.highlights.length) {

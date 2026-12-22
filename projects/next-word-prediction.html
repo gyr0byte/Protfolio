@@ -134,10 +134,10 @@
         <section class="cs-section" id="decisions">
             <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat decisions.md</h2>
             <ul class="cs-list">
-                <li>Zeroing out <code>predictions[0] = 0</code> prevents the padding token index from ever being sampled as a predicted word.</li>
+                <li>Zeroing out <code>predictions[0] = 0</code> masks the padding token index so it is excluded during sampling.</li>
                 <li>Subtracting <code>np.max(logits)</code> before exponentiation keeps temperature-scaled softmax numerically stable across both low and high temperatures.</li>
                 <li>Stopping generation immediately when <code>&lt;unk&gt;</code> appears prevents repetitive unknown-token artifacts in short continuations.</li>
-                <li>Saving <code>tokenizer.pkl</code> and <code>max_len.pkl</code> alongside <code>lstm_model.h5</code> guarantees exact vocabulary and sequence-length alignment between training and serving.</li>
+                <li>Saving <code>tokenizer.pkl</code> and <code>max_len.pkl</code> alongside <code>lstm_model.h5</code> preserves consistent vocabulary and sequence-length configuration between training and inference.</li>
             </ul>
         </section>
 

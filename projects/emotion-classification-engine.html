@@ -104,9 +104,9 @@
 
         <section class="cs-section" id="architecture">
             <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat architecture.md</h2>
-            <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Raw Input Text (data/train.txt · 16,000 semicolon-delimited samples · 6 emotion classes)
+            <pre class="cs-pipeline" tabindex="0" aria-label="System architecture pipeline">Raw Input Text (data/train.txt · 16,000-sample source dataset · 6 emotion classes)
   └─► clean_text() (lowercase → strip punctuation → strip digits → strip non-ASCII → NLTK stopwords)
-        └─► 80/20 train_test_split (random_state=42)
+        └─► 80/20 train_test_split (random_state=42 → 12,800 train / 3,200 test samples)
               └─► TfidfVectorizer() (13,361 sparse features)
                     └─► StackingClassifier (Decision Tree + SVC + Logistic Regression → Meta: Logistic Regression)
                           └─► EmotionPredictor → Streamlit Web UI (emotion label + probabilities)</pre>
@@ -117,7 +117,7 @@
                 </article>
                 <article class="cs-card">
                     <h3 class="cs-card-title">TF-IDF Training &amp; Alignment Pipeline</h3>
-                    <p class="cs-card-text"><code>src/train_pipeline.py</code> loads <code>data/train.txt</code>, performs an 80/20 split with <code>random_state=42</code>, fits <code>TfidfVectorizer()</code> on the training split (producing 13,361 features), and explicitly verifies <code>stacking_clf.n_features_in_</code> matches before saving <code>tfidf_vectorizer.pkl</code> and <code>emotion_mapping.pkl</code>.</p>
+                    <p class="cs-card-text"><code>src/train_pipeline.py</code> loads <code>data/train.txt</code> (16,000-sample source dataset), performs an 80/20 split with <code>random_state=42</code> (12,800 training / 3,200 test samples), fits <code>TfidfVectorizer()</code> on the training subset (producing 13,361 features), and checks <code>stacking_clf.n_features_in_</code> matches before saving <code>tfidf_vectorizer.pkl</code> and <code>emotion_mapping.pkl</code>.</p>
                 </article>
                 <article class="cs-card">
                     <h3 class="cs-card-title">Stacking Ensemble Classifier</h3>
@@ -143,7 +143,7 @@
         <section class="cs-section" id="evidence">
             <h2 class="cs-section-heading"><span class="prompt-user">$</span> cat evidence.md</h2>
             <ul class="cs-list">
-                <li>Dataset: 16,000 labeled text samples in <code>data/train.txt</code> across 6 emotion classes (<code>joy</code>, <code>sadness</code>, <code>anger</code>, <code>fear</code>, <code>love</code>, <code>surprise</code>).</li>
+                <li>Dataset: 16,000-sample source dataset in <code>data/train.txt</code> across 6 emotion classes (<code>joy</code>, <code>sadness</code>, <code>anger</code>, <code>fear</code>, <code>love</code>, <code>surprise</code>), partitioned via an 80/20 split (<code>random_state=42</code>) into 12,800 training samples and 3,200 test samples.</li>
                 <li>Feature representation: <code>13,361</code> TF-IDF features documented in <code>README.md</code> and enforced by <code>train_pipeline.py</code> feature-count check.</li>
                 <li>Performance: <strong>88.75% reported test accuracy</strong> on the documented 80/20 holdout split (<code>random_state=42</code>). This is reported from the repository documentation and serialized model notes — it was not independently re-executed during this portfolio audit.</li>
             </ul>

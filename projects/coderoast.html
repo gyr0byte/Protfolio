@@ -138,7 +138,7 @@
             <ul class="cs-list">
                 <li>Character n-gram TF-IDF (<code>char_wb</code>, 2–4) captures syntax tokens, indentation cues, and operator patterns across multiple programming languages better than whitespace word tokenization.</li>
                 <li>Lazy-importing PyTorch keeps Streamlit startup lightweight when running paths that do not invoke the LSTM scorer.</li>
-                <li>Refusal detection (<code>is_refusal()</code>) prevents canned safety refusals from degrading output quality, enabling automatic fallback across providers or curated templates.</li>
+                <li>Refusal detection (<code>is_refusal()</code>) helps detect common refusal phrases and trigger fallback across providers or curated templates.</li>
                 <li>Separating deterministic static metrics from generative LLM commentary keeps grading grounded even if an upstream LLM API fails or hits quota limits.</li>
             </ul>
         </section>

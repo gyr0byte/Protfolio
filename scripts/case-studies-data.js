@@ -55,7 +55,7 @@ const caseStudies = [
         decisions: [
             'Character n-gram TF-IDF (`char_wb`, 2–4) captures syntax tokens, indentation cues, and operator patterns across multiple programming languages better than whitespace word tokenization.',
             'Lazy-importing PyTorch keeps Streamlit startup lightweight when running paths that do not invoke the LSTM scorer.',
-            'Refusal detection (`is_refusal()`) prevents canned safety refusals from degrading output quality, enabling automatic fallback across providers or curated templates.',
+            'Refusal detection (`is_refusal()`) helps detect common refusal phrases and trigger fallback across providers or curated templates.',
             'Separating deterministic static metrics from generative LLM commentary keeps grading grounded even if an upstream LLM API fails or hits quota limits.'
         ],
         evidence: [
@@ -127,8 +127,8 @@ const caseStudies = [
             }
         ],
         decisions: [
-            'Separating deterministic computation from interpretation ensures astronomical calculations remain testable and independent from linguistic or generative uncertainty.',
-            'Defaulting ordinary serving to approved citations and explicit abstention prevents unsupported astrological interpretations from being fabricated as factual claims.',
+            'Separating deterministic computation from interpretation keeps deterministic astronomical calculations testable and separate from interpretive text.',
+            'Defaulting ordinary serving to approved citations and explicit abstention reduces unsupported interpretive claims by limiting ordinary responses to approved citations or abstention.',
             'Enforcing synthetic-data-only academic demonstration boundaries avoids handling real personal birth records prior to production security audits and practitioner clearance.',
             'Supporting explicit exact, approximate, and unknown birth-time modes avoids pretending missing time-of-birth data produces exact ascendant/house calculations.'
         ],
@@ -202,9 +202,9 @@ const caseStudies = [
             }
         ],
         decisions: [
-            'Keeping fast reflexes (looming escape and obstacle stop) on the edge guarantees safety-critical responses never wait on network round trips.',
-            'Using an identical MQTT contract for both the Python simulator and ESP32 firmware enabled complete development and automated testing (`brain/tests/`) before physical hardware arrived.',
-            'Short TTL motor commands and Wi-Fi-loss fallback prevent runaway motion if broker connectivity drops.',
+            'Keeping fast reflexes (looming escape and obstacle stop) on the edge is intended to let obstacle-avoidance reflexes execute locally without waiting on network round trips; these behaviors have been exercised in simulation while physical hardware safety remains unverified.',
+            'Using an identical MQTT contract for both the Python simulator and ESP32 firmware enabled end-to-end software development and unit/simulation testing (`brain/tests/`) before physical hardware arrived.',
+            'Short TTL motor commands and Wi-Fi-loss fallback are designed to stop or fall back to local wandering if broker connectivity drops; timeout behavior has been tested in software and simulation and awaits verification on physical hardware.',
             'Streaming browser telemetry over authenticated SSE with same-origin HTTP controls avoids exposing raw MQTT broker credentials to the browser.'
         ],
         evidence: [
@@ -248,9 +248,9 @@ const caseStudies = [
             'Implemented the preprocessing module (`src/text_preprocessor.py`), artifact generation/verification pipeline (`src/train_pipeline.py`), inference handler (`src/model_handler.py`), and Streamlit UI (`app.py`).'
         ],
         pipeline: [
-            'Raw Input Text (data/train.txt · 16,000 semicolon-delimited samples · 6 emotion classes)',
+            'Raw Input Text (data/train.txt · 16,000-sample source dataset · 6 emotion classes)',
             '  └─► clean_text() (lowercase → strip punctuation → strip digits → strip non-ASCII → NLTK stopwords)',
-            '        └─► 80/20 train_test_split (random_state=42)',
+            '        └─► 80/20 train_test_split (random_state=42 → 12,800 train / 3,200 test samples)',
             '              └─► TfidfVectorizer() (13,361 sparse features)',
             '                    └─► StackingClassifier (Decision Tree + SVC + Logistic Regression → Meta: Logistic Regression)',
             '                          └─► EmotionPredictor → Streamlit Web UI (emotion label + probabilities)'
@@ -262,7 +262,7 @@ const caseStudies = [
             },
             {
                 title: 'TF-IDF Training & Alignment Pipeline',
-                text: '`src/train_pipeline.py` loads `data/train.txt`, performs an 80/20 split with `random_state=42`, fits `TfidfVectorizer()` on the training split (producing 13,361 features), and explicitly verifies `stacking_clf.n_features_in_` matches before saving `tfidf_vectorizer.pkl` and `emotion_mapping.pkl`.'
+                text: '`src/train_pipeline.py` loads `data/train.txt` (16,000-sample source dataset), performs an 80/20 split with `random_state=42` (12,800 training / 3,200 test samples), fits `TfidfVectorizer()` on the training subset (producing 13,361 features), and checks `stacking_clf.n_features_in_` matches before saving `tfidf_vectorizer.pkl` and `emotion_mapping.pkl`.'
             },
             {
                 title: 'Stacking Ensemble Classifier',
@@ -280,7 +280,7 @@ const caseStudies = [
             'Stacking Decision Tree, SVC, and Logistic Regression leverages complementary bias/variance profiles on sparse TF-IDF matrices without GPU requirements.'
         ],
         evidence: [
-            'Dataset: 16,000 labeled text samples in `data/train.txt` across 6 emotion classes (`joy`, `sadness`, `anger`, `fear`, `love`, `surprise`).',
+            'Dataset: 16,000-sample source dataset in `data/train.txt` across 6 emotion classes (`joy`, `sadness`, `anger`, `fear`, `love`, `surprise`), partitioned via an 80/20 split (`random_state=42`) into 12,800 training samples and 3,200 test samples.',
             'Feature representation: `13,361` TF-IDF features documented in `README.md` and enforced by `train_pipeline.py` feature-count check.',
             'Performance: **88.75% reported test accuracy** on the documented 80/20 holdout split (`random_state=42`). This is reported from the repository documentation and serialized model notes — it was not independently re-executed during this portfolio audit.'
         ],
@@ -351,7 +351,7 @@ const caseStudies = [
             'SHA-256 file hashing prevents redundant PDF parsing and re-embedding on every Streamlit rerun during multi-turn chat.',
             'Using MMR (`k=3, fetch_k=10, lambda_mult=0.5`) reduces duplicate or near-identical overlapping chunks in the compact context window compared to pure top-k similarity.',
             'Normalizing `all-MiniLM-L6-v2` embeddings keeps cosine similarity comparisons consistent across CPU and CUDA devices.',
-            'Temporary file scoping via `TemporaryDirectory()` ensures uploaded PDFs are cleaned up immediately after ingestion rather than accumulating on disk.'
+            'Temporary file scoping via `TemporaryDirectory()` scopes temporary PDF files to the ingestion call so they are removed once loading finishes.'
         ],
         evidence: [
             'Full 129-line implementation verified directly at `github.com/gyr0byte/Generative-AI/blob/main/RAG/app.py`.',
@@ -421,10 +421,10 @@ const caseStudies = [
             }
         ],
         decisions: [
-            'Zeroing out `predictions[0] = 0` prevents the padding token index from ever being sampled as a predicted word.',
+            'Zeroing out `predictions[0] = 0` masks the padding token index so it is excluded during sampling.',
             'Subtracting `np.max(logits)` before exponentiation keeps temperature-scaled softmax numerically stable across both low and high temperatures.',
             'Stopping generation immediately when `<unk>` appears prevents repetitive unknown-token artifacts in short continuations.',
-            'Saving `tokenizer.pkl` and `max_len.pkl` alongside `lstm_model.h5` guarantees exact vocabulary and sequence-length alignment between training and serving.'
+            'Saving `tokenizer.pkl` and `max_len.pkl` alongside `lstm_model.h5` preserves consistent vocabulary and sequence-length configuration between training and inference.'
         ],
         evidence: [
             'Genuine application screenshot verified at `docs/screenshot.png` (`1920×970`, embedded above).',

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="kundali-title kundali-desc">
+  <title id="kundali-title">Kundali Architecture Schematic</title>
+  <desc id="kundali-desc">Three-layer architecture diagram separating deterministic Swiss Ephemeris computation, rule-and-evidence-grounded ordinary serving, and isolated experimental LLM evaluation pilots.</desc>
+  <defs>
+    <marker id="kd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#39d353"/>
+    </marker>
+    <marker id="kd-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="380" rx="6" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="639" height="379" rx="5.5" fill="none" stroke="#263040"/>
+
+  <!-- Top Header -->
+  <rect x="0" y="0" width="640" height="34" rx="6" fill="#121822"/>
+  <line x1="0" y1="34" x2="640" y2="34" stroke="#263040"/>
+  <circle cx="18" cy="17" r="4" fill="#ff5f56"/>
+  <circle cx="32" cy="17" r="4" fill="#ffbd2e"/>
+  <circle cx="46" cy="17" r="4" fill="#27c93f"/>
+  <text x="68" y="21" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">SCHEMATIC // KUNDALI — COMPUTE FIRST, INTERPRET SECOND</text>
+  <rect x="526" y="8" width="96" height="18" rx="3" fill="#162230" stroke="#58a6ff"/>
+  <text x="574" y="20" text-anchor="middle" fill="#58a6ff" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">PROTOTYPE</text>
+
+  <!-- Frontend Layer -->
+  <rect x="24" y="54" width="592" height="62" rx="4" fill="#121822" stroke="#58a6ff" stroke-width="1.4"/>
+  <text x="40" y="76" fill="#58a6ff" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="bold">BILINGUAL NEXT.JS FRONTEND (EN / NE)</text>
+  <text x="40" y="96" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5">North &amp; South Indian SVG Charts  ·  Placement Table  ·  3 Roles (User / Astrologer / Admin)</text>
+  <text x="600" y="76" text-anchor="end" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">Synthetic data only</text>
+
+  <line x1="220" y1="116" x2="220" y2="142" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#kd-arrow-blue)"/>
+  <line x1="420" y1="116" x2="420" y2="142" stroke="#39d353" stroke-width="1.8" marker-end="url(#kd-arrow)"/>
+
+  <!-- FastAPI + Engine Layer -->
+  <rect x="24" y="146" width="286" height="122" rx="4" fill="#0b1017" stroke="#39d353" stroke-width="1.5"/>
+  <text x="40" y="169" fill="#39d353" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2" font-weight="bold">01. DETERMINISTIC ENGINE</text>
+  <line x1="40" y1="177" x2="294" y2="177" stroke="#1e2736"/>
+  <text x="40" y="198" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.3">FastAPI (67 HTTP ops) + Pydantic</text>
+  <text x="40" y="216" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">• Swiss Ephemeris sidereal charts</text>
+  <text x="40" y="233" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">• Whole Sign, Dasha &amp; BS conversion</text>
+  <text x="40" y="250" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">• Exact / approx / unknown time modes</text>
+
+  <!-- Grounded Ordinary Assistant -->
+  <rect x="330" y="146" width="286" height="122" rx="4" fill="#0b1017" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="346" y="169" fill="#58a6ff" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2" font-weight="bold">02. GROUNDED ASSISTANT</text>
+  <line x1="346" y1="177" x2="600" y2="177" stroke="#1e2736"/>
+  <text x="346" y="198" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.3">Ordinary Serving Path (Local Rules)</text>
+  <text x="346" y="216" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">• Approved evidence &amp; citations</text>
+  <text x="346" y="233" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">• 332 revisions / 163 bilingual targets</text>
+  <text x="346" y="250" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">• Abstains when unsupported</text>
+
+  <!-- Arrow between 01 and 02 -->
+  <line x1="310" y1="207" x2="328" y2="207" stroke="#39d353" stroke-width="1.8" marker-end="url(#kd-arrow)"/>
+
+  <!-- Bottom Row: Database & Isolated Experimental LLM -->
+  <rect x="24" y="290" width="286" height="68" rx="4" fill="#121822" stroke="#263040"/>
+  <text x="40" y="313" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="bold">POSTGRESQL + ALEMBIC</text>
+  <text x="40" y="332" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">19 app tables · Encrypted profiles</text>
+  <text x="40" y="347" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">Account JSON export &amp; erasure</text>
+
+  <rect x="330" y="290" width="286" height="68" rx="4" fill="#191610" stroke="#d29922" stroke-dasharray="5 4" stroke-width="1.4"/>
+  <text x="346" y="313" fill="#d29922" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="bold">03. ISOLATED LLM PILOTS</text>
+  <text x="346" y="332" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">Evaluation-only Gemini / vector tests</text>
+  <text x="346" y="347" fill="#d29922" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.8">Outside ordinary serving path</text>
+
+  <line x1="167" y1="268" x2="167" y2="288" stroke="#39d353" stroke-width="1.5" marker-end="url(#kd-arrow)"/>
+</svg>

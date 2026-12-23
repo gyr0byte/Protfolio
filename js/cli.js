@@ -1274,8 +1274,9 @@ function escapeHtml(str) {
 }
 
 function setTheme(theme) {
-    document.body.className = '';
-    document.documentElement.className = '';
+    const themeClasses = ['theme-light', 'theme-amber', 'theme-cyan', 'theme-matrix'];
+    document.body.classList.remove(...themeClasses);
+    document.documentElement.classList.remove(...themeClasses);
     if (theme === 'light') {
         document.body.classList.add('theme-light');
         document.documentElement.classList.add('theme-light');

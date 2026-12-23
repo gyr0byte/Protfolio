@@ -177,7 +177,31 @@ async function runTests() {
     assert.deepStrictEqual(cal.cells[2], { date: '2026-12-20', count: 4, level: 2, missing: false });
     assert.strictEqual((cal.startDayOfWeek + 2) % 7, 0, '2026-12-20 lands on Sunday column (0)');
 
-    console.log('OK: All 9 activity data integrity test groups passed.');
+    // 10. Concurrent retries coalesce into a single in-flight request; sequential retries re-fetch cleanly
+    global.localStorage.clear();
+    let retryCounts = { profile: 0, contributions: 0, leetcode: 0 };
+    global.fetch = async (url) => {
+        await new Promise((r) => setTimeout(r, 15));
+        if (url.includes('api.github.com')) {
+            retryCounts.profile++;
+            return { ok: true, json: async () => ({ public_repos: 30 }) };
+        }
+        if (url.includes('github-contributions-api')) {
+            retryCounts.contributions++;
+            return { ok: true, json: async () => liveContribPayload };
+        }
+        if (url.includes('leetcode')) {
+            retryCounts.leetcode++;
+            return { ok: true, json: async () => ({ solvedProblem: 81, easySolved: 51, mediumSolved: 25, hardSolved: 5 }) };
+        }
+        throw new Error('Unexpected URL: ' + url);
+    };
+    await Promise.all([loadActivityData({ force: true }), loadActivityData({ force: true })]);
+    assert.deepStrictEqual(retryCounts, { profile: 1, contributions: 1, leetcode: 1 }, 'Concurrent retries must coalesce');
+    await loadActivityData({ force: true });
+    assert.deepStrictEqual(retryCounts, { profile: 2, contributions: 2, leetcode: 2 }, 'Sequential retry must fetch fresh data');
+
+    console.log('OK: All 10 activity data integrity test groups passed.');
 }
 
 runTests().catch((err) => {

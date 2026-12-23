@@ -308,9 +308,9 @@
     }
 
     // ─── Single-Flight Loader ─────────────────────────────────────────────
-    async function loadActivityData(options) {
-        const force = Boolean(options && options.force);
-        if (inFlightPromise && !force) {
+    async function loadActivityData() {
+        // Coalesce concurrent requests (including rapid Retry Sync clicks) while allowing sequential retries.
+        if (inFlightPromise) {
             return inFlightPromise;
         }
 

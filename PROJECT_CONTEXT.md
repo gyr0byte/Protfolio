@@ -78,7 +78,16 @@
 
 ---
 
-## 8. Key Files Reference
+## 8. Completed in Phase 8 — Final Audit & Production Release (Dec 2026)
+- **Comprehensive Production Audit:** Verified all 8 canonical URLs (`/`, `/about`, and 6 `/projects/<slug>` case studies) returning `HTTP 200` on Cloudflare, all 8 `.html` legacy paths returning `307` to clean URLs, all 7 `1200×630` PNG social previews returning `HTTP 200` (`image/png`), `resume/Sirjan_Dulal_CV.pdf` byte-for-byte intact since commit `fcba33d` (`88,075 B`), all excluded paths (`.git/HEAD`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `README.md`, `wrangler.jsonc`, `scripts/`, `.assetsignore`, removed `assets/og-preview.png`) returning `404`, `0` broken internal refs, `0` console errors, and `0` horizontal overflow across `1280×800`, `768×1024`, `360×780`, `320×568`, and `667×375`.
+- **Two Confirmed Defects Fixed:**
+  1. `js/cli.js` (`setTheme()`): Replaced `className = ''` with targeted removal of `theme-light`, `theme-amber`, `theme-cyan`, and `theme-matrix` so `modal-open` / `form-input-focused` are preserved when switching themes inside the open CLI modal.
+  2. `js/stats.js` (`loadActivityData()`): Removed the `!force` bypass on the single-flight `inFlightPromise` guard so rapid concurrent `Retry Sync` triggers coalesce cleanly into a single request while sequential retries still re-fetch fresh data. Added Test Group 10 in `scripts/test-activity-integrity.js` (`10/10` passing).
+- **Roadmap Complete:** Phases 0–8 are complete. Manual owner follow-ups remain Google Search Console sitemap/URL inspection and LinkedIn Post Inspector cache refresh.
+
+---
+
+## 9. Key Files Reference
 - `index.html`: Primary landing page (terminal UI, boot sequence, projects, skills, education, stats, contact form, Gyr0shell modal)
 - `about.html`: Standalone text-based profile page for crawlers & recruiters (projects, skills, and education synced via scripts)
 - `projects/*.html`: Six standalone evidence-backed case studies generated from `scripts/case-studies-data.js`

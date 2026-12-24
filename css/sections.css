@@ -80,6 +80,13 @@
     margin: 0.1rem 0 0 0;
 }
 
+.hero-identity-note {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--secondary-text);
+    margin: -0.55rem 0 0 0;
+}
+
 .hero-headline {
     font-size: clamp(1.05rem, 2.2vw, 1.32rem);
     font-weight: 600;
@@ -340,6 +347,11 @@ body.theme-light .hero-alias-tag {
     margin-bottom: 2rem;
     border-left: 2px solid var(--terminal-green);
     padding-left: 1rem;
+}
+
+.whoami-bio strong {
+    color: var(--white-text);
+    font-weight: 600;
 }
 
 .stats-bars {

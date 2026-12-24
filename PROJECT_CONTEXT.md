@@ -1,7 +1,7 @@
 # Portfolio Context & Memory Handover
 **Repository:** `D:\Python\Protfolio`
 **Live Site:** https://www.sirjan-dulal.com.np/
-**Owner:** Sirjan Dulal (`gyr0byte`)
+**Owner:** Sirjan Dulal (also known publicly as Gaurav Dulal; alias `gyr0byte`)
 **Positioning:** AI/ML Developer & Computing Student
 **Location:** Belbari, Morang, Nepal
 **Education:** BSc (Hons) Computing — Itahari International College (awarded by London Metropolitan University) · Sep 2025 – May 2028 (expected) · Year 2, Semester 1 · A grades in all five first-year modules
@@ -87,7 +87,15 @@
 
 ---
 
-## 9. Key Files Reference
+## 9. Completed in Phase 9 — Identity SEO & AI Discoverability (Dec 2026)
+- **Unified Public Identity (`index.html`, `about.html`, `css/sections.css`):** Preserved **Sirjan Dulal** as the primary professional name while adding **Gaurav Dulal** as an alternative public name and retaining **gyr0byte** as the developer alias. Added concise visible identity statements on the homepage (`#hero` note + `#whoami` `ALT NAME` row and bio) and About page (subtitle + `#whoami` intro).
+- **Metadata & Structured Data (`index.html`, `about.html`, `sitemap.xml`, `scripts/validate-seo.js`):** Updated titles, meta descriptions, Open Graph / Twitter titles, descriptions, and image alt text, plus `ProfilePage` name/description, to naturally connect Sirjan Dulal, Gaurav Dulal, and gyr0byte. Extended the existing `Person` JSON-LD entity (`@id: https://www.sirjan-dulal.com.np/#person`) with `"alternateName": ["Gaurav Dulal", "gyr0byte"]` while preserving canonical URLs, `affiliation`, `sameAs` links, and all project/skills/education synced blocks. Updated `sitemap.xml` `<lastmod>` to `2026-12-24` for `/` and `/about` only.
+- **Crawler Accessibility & Cloudflare Audit (`robots.txt`):** Added explicit `Allow: /` blocks for `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, and `*` while keeping the `Sitemap:` directive. Live production probes confirmed all four crawlers receive `HTTP 200 OK` on `/robots.txt`, `/`, `/about`, and `/sitemap.xml`. Observed Cloudflare's prepended Managed `robots.txt` block (`Content-Signal: search=yes,ai-train=no,use=reference`, omitting `ai-input`, and disallowing ~28 training crawlers including `GPTBot`, `ClaudeBot`, `Claude-Web`, `anthropic-ai`, `Google-Extended`, `Applebot-Extended`, `meta-externalagent`, `GoogleOther`, `cohere-ai`, and `MistralAI-Training`); no Cloudflare production settings were changed without owner approval.
+- **Validation & Guardrails:** Extended `scripts/validate-seo.js` to assert `Person.alternateName`, identity presence in titles/descriptions/visible `<main>`, `ProfilePage` parity, explicit `robots.txt` allowances, and updated `sitemap.xml` dates. Left `resume/Sirjan_Dulal_CV.pdf`, all six case studies, JS/CLI features, and GitHub/LinkedIn profile settings untouched.
+
+---
+
+## 10. Key Files Reference
 - `index.html`: Primary landing page (terminal UI, boot sequence, projects, skills, education, stats, contact form, Gyr0shell modal)
 - `about.html`: Standalone text-based profile page for crawlers & recruiters (projects, skills, and education synced via scripts)
 - `projects/*.html`: Six standalone evidence-backed case studies generated from `scripts/case-studies-data.js`

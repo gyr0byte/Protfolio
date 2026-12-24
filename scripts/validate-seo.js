@@ -122,7 +122,7 @@ function main() {
             assert.ok(person, `${p.file}: missing Person entity`);
             assert.strictEqual(person['@id'], EXPECTED_PERSON_ID);
             assert.strictEqual(person.name, 'Sirjan Dulal');
-            assert.strictEqual(person.alternateName, 'gyr0byte');
+            assert.deepStrictEqual(person.alternateName, ['Gaurav Dulal', 'gyr0byte'], `${p.file}: Person.alternateName must list Gaurav Dulal and gyr0byte`);
             assert.strictEqual(person.image, undefined, `${p.file}: Person must not use social banner as image`);
             assert.ok(Array.isArray(person.sameAs) && person.sameAs.includes(EXPECTED_LINKEDIN), `${p.file}: missing LinkedIn URL in sameAs`);
             assert.ok(Array.isArray(person.affiliation) && person.affiliation.length === 2, `${p.file}: expected attending & awarding institutions`);
@@ -130,8 +130,21 @@ function main() {
             assert.ok(instNames.includes('Itahari International College'));
             assert.ok(instNames.includes('London Metropolitan University'));
 
+            for (const identityName of ['Sirjan Dulal', 'Gaurav Dulal', 'gyr0byte']) {
+                assert.ok(title.includes(identityName), `${p.file}: <title> missing identity name "${identityName}"`);
+                assert.ok(desc.includes(identityName), `${p.file}: meta description missing identity name "${identityName}"`);
+            }
+            const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+            assert.ok(mainMatch, `${p.file}: missing <main> content`);
+            const visibleMainText = mainMatch[1].replace(/<[^>]+>/g, ' ');
+            for (const identityName of ['Sirjan Dulal', 'Gaurav Dulal', 'gyr0byte']) {
+                assert.ok(visibleMainText.includes(identityName), `${p.file}: visible <main> missing identity name "${identityName}"`);
+            }
+
             const profilePage = parsed['@graph'].find((n) => n['@type'] === 'ProfilePage');
             assert.ok(profilePage && profilePage.mainEntity && profilePage.mainEntity['@id'] === EXPECTED_PERSON_ID, `${p.file}: invalid ProfilePage`);
+            assert.strictEqual(profilePage.name, title.replace(/&amp;/g, '&'), `${p.file}: ProfilePage.name mismatch`);
+            assert.strictEqual(profilePage.description, desc.replace(/&amp;/g, '&'), `${p.file}: ProfilePage.description mismatch`);
             if (p.file === 'index.html') {
                 const ws = parsed['@graph'].find((n) => n['@type'] === 'WebSite');
                 assert.ok(ws && ws['@id'] === EXPECTED_WEBSITE_ID, `${p.file}: missing WebSite entity`);
@@ -153,10 +166,19 @@ function main() {
     const expectedLocs = PAGES.map((p) => p.canonical);
     assert.deepStrictEqual(locs, expectedLocs, 'sitemap.xml <loc> entries must match the 8 canonical URLs');
     assert.ok(!sitemap.includes('.html'), 'sitemap.xml must use clean canonical URLs without .html');
+    const urlEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+    for (const updatedLoc of [`${ORIGIN}/`, `${ORIGIN}/about`]) {
+        const entry = urlEntries.find((u) => u.includes(`<loc>${updatedLoc}</loc>`));
+        assert.ok(entry && entry.includes('<lastmod>2026-12-24</lastmod>'), `sitemap.xml ${updatedLoc} must have <lastmod>2026-12-24</lastmod>`);
+    }
 
     // robots.txt validation
     const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+    for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot', '*']) {
+        assert.ok(new RegExp(`^User-agent:\\s*${agent.replace('*', '\\*')}$`, 'm').test(robots), `robots.txt missing User-agent: ${agent}`);
+    }
     assert.ok(/Allow:\s*\//i.test(robots), 'robots.txt missing Allow: /');
+    assert.ok(!/^\s*Disallow:\s*\//im.test(robots), 'robots.txt must not contain Disallow: /');
     assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`), 'robots.txt missing Sitemap directive');
 
     console.log(`OK: All ${PAGES.length} public pages, ${checkedImages.size} PNG previews (1200x630), JSON-LD graphs, sitemap.xml, robots.txt, and CV PDF validated.`);

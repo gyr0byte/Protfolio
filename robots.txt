@@ -1,5 +1,17 @@
-# Sirjan Dulal (gyr0byte) — Portfolio
+# Sirjan Dulal (Gaurav Dulal / gyr0byte) — Portfolio
 # https://www.sirjan-dulal.com.np
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 User-agent: *
 Allow: /
